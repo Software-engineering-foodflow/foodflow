@@ -3,7 +3,7 @@ title: 食序 FoodFlow－A 專案管理規劃
 version: "2.0"
 status: final
 updated: 2026-11-13
-owner: 郭明儒（westgwa）
+owner: 郭明儒（Westgvva）
 ---
 
 # 食序 FoodFlow：A 專案管理規劃
@@ -88,10 +88,10 @@ owner: 郭明儒（westgwa）
 
 | 成員／GitHub 帳號 | 負責文件與簡報部分 | 負責程式模組範圍 | 目前實作與文件進度 |
 | --- | --- | --- | --- |
-| **黃予岑 Ken**（`@mintguesss`） | **C 軟體設計**；簡報負責架構圖、子系統切割與領用 Demo | 專案骨架與 12 張表 Schema、儲存位置（FR-05）、FEFO 領用（FR-10～11）、系統整合與 CI | C 文件定稿；前後端架構、Schema、`StockLedger`、`storage_location` 與 `issue` 模組已建立 |
+| **黃予岑**（`@mintguesss`） | **C 軟體設計**；簡報負責架構圖、子系統切割與領用 Demo | 專案骨架與 12 張表 Schema、儲存位置（FR-05）、FEFO 領用（FR-10～11）、系統整合與 CI | C 文件定稿；前後端架構、Schema、`StockLedger`、`storage_location` 與 `issue` 模組已建立 |
 | **謝文佳**（`@JOYJOY0122`） | **B 需求分析前半**（系統概述、功能清單、Use Case 圖與規格、泳道圖）；簡報負責 Use Case 與泳道圖 | 帳號權限（FR-01～02）、基本資料（FR-03～04）、效期與低庫存預警（FR-12～14） | B 前半文件與圖表完成；前後端 `auth`、`master_data`、`alerts` 模組已建立 |
-| **ChiaJungTien**（`@ChiaJungTien`） | **B 需求分析後半**（ER 圖、資料字典、類別圖、循序圖）、**D 物件設計**；簡報負責循序圖與類別圖 | 進貨與批次（FR-06～07）、批次庫存查詢（FR-08～09） | B 後半與 D 文件（含軟體架構圖）完成；前後端 `goods_receipt`、`inventory` 模組已建立 |
-| **郭明儒**（`@westgwa`） | **A 專案管理規劃**、**G AI 使用紀錄**；簡報負責開場系統描述與結尾 AI 使用總結 | 報廢（FR-15）、盤點調整（FR-16）、異動查詢與統計報表（FR-17～18） | A 文件定稿；`waste`、`stocktake`、`reports` 前後端與 189 後端／125 前端單元測試通過；G 文件彙整中 |
+| **田珈榕**（`@ChiaJungTien`） | **B 需求分析後半**（ER 圖、資料字典、類別圖、循序圖）、**D 物件設計**；簡報負責循序圖與類別圖 | 進貨與批次（FR-06～07）、批次庫存查詢（FR-08～09） | B 後半與 D 文件（含軟體架構圖）完成；前後端 `goods_receipt`、`inventory` 模組已建立 |
+| **郭明儒**（`@Westgvva`） | **A 專案管理規劃**、**G AI 使用紀錄**；簡報負責開場系統描述與結尾 AI 使用總結 | 報廢（FR-15）、盤點調整（FR-16）、異動查詢與統計報表（FR-17～18） | A 文件定稿；`waste`、`stocktake`、`reports` 前後端與 189 後端／125 前端單元測試通過；G 文件彙整中 |
 
 ## 6. 專案時程與里程碑
 
@@ -140,7 +140,7 @@ owner: 郭明儒（westgwa）
 
 ## 8. 交付與驗收基準
 
-依據 [SRS v3.0](srs.md) 第 9 節與各模組驗證紀錄（如 [westgwa 驗證紀錄](westgvva-verification.md)），本專案階段性驗收準則如下：
+依據 [SRS v3.0](srs.md) 第 9 節與各模組驗證紀錄（如 [Westgvva 驗證紀錄](westgvva-verification.md)），本專案階段性驗收準則如下：
 
 1. **期中檢核基準（11/18）：**
    - 完成 A、B、C、D、G 五份期中文件定稿與統一格式彙整。

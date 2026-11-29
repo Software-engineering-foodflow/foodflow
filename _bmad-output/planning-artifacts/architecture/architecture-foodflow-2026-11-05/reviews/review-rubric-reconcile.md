@@ -180,11 +180,11 @@ frontmatter 宣告綁定全部 FR 與 NFR，但 **NFR-01、NFR-06、NFR-07 沒�
 - **嚴重度：** high
 - **位置：** AD-2、AD-4、AD-5、AD-6、AD-7；原始碼結構 `inventory/ledger.py`；分層表
 - **問題：**
-  - ChiaJungTien（進貨）、Ken（領用、位置）、郭明儒（報廢、盤點）都要呼叫它，而且 11/10 前要平行完成，但主幹沒有方法簽章。
+  - 田珈榕（進貨）、黃予岑（領用、位置）、郭明儒（報廢、盤點）都要呼叫它，而且 11/10 前要平行完成，但主幹沒有方法簽章。
   - 誰負責取列鎖也不清楚。AD-5 只說「必須已上鎖」，如果各模組各寫鎖定查詢，AD-7 的順序規則就要靠每個人自己遵守。
   - 層級也未定。分層表沒有 Ledger 這一列，AD-6 暗示它直接操作 Session，AD-2 又要求注入介面；是否有 ABC、單元測試的 fake 放哪裡都沒有答案。
   - AD-5 的欄位清單漏了 SRS 第 8 節與 FR-17 需要的 `reason`、`is_non_fefo`、`operation_group_id`。
-- **修法：** 在 AD-5 固定下列介面，由 Ken 在骨架提供實作與 `tests/fakes/fake_stock_ledger.py`：
+- **修法：** 在 AD-5 固定下列介面，由黃予岑在骨架提供實作與 `tests/fakes/fake_stock_ledger.py`：
 
   ```python
   class StockLedger(ABC):
@@ -206,7 +206,7 @@ frontmatter 宣告綁定全部 FR 與 NFR，但 **NFR-01、NFR-06、NFR-07 沒�
 - **嚴重度：** high
 - **位置：** AD-11（只涵蓋效期）、AD-13、Capability Map；SRS FR-08、FR-13、第 5 節第 4 點、SM-3
 - **問題：**
-  - 謝文佳的 `LowStockRule` 在 Python 裡判定；ChiaJungTien 的庫存總覽要顯示低庫存，還要用它篩選（多半寫成 SQL）。AD-4 又禁止模組互相呼叫，所以一定會有兩份實作，也沒有規定要對照。
+  - 謝文佳的 `LowStockRule` 在 Python 裡判定；田珈榕的庫存總覽要顯示低庫存，還要用它篩選（多半寫成 SQL）。AD-4 又禁止模組互相呼叫，所以一定會有兩份實作，也沒有規定要對照。
   - 這正是 AD-11 要防止的分歧，只是換了一個概念。
   - 三個容易出錯的地方沒有寫明：
     1. 從未進貨或批次全部耗盡的食材也必須觸發（SM-3 的零庫存）。只查 `inventory_batch` 就會漏掉，必須從 `ingredient` 做 `LEFT JOIN`。
@@ -339,7 +339,7 @@ frontmatter 宣告綁定全部 FR 與 NFR，但 **NFR-01、NFR-06、NFR-07 沒�
 
 - **嚴重度：** medium
 - **位置：** Deferred「頁面結構與視覺」、AD-14、AD-17；FR-01、FR-14
-- **問題：** 預警頁（謝文佳）要連到領用（Ken）、報廢（郭明儒）、建立進貨單（ChiaJungTien），路由和帶入參數是真實的跨人契約。「一鍵報廢」由哪個 feature 的 hook 提供、登入狀態與角色如何取得（`/auth/me`？）、401 如何導回登入頁、頁面如何依角色隱藏，也都未定。若等 11/11 整合才對，會集中爆發。
+- **問題：** 預警頁（謝文佳）要連到領用（黃予岑）、報廢（郭明儒）、建立進貨單（田珈榕），路由和帶入參數是真實的跨人契約。「一鍵報廢」由哪個 feature 的 hook 提供、登入狀態與角色如何取得（`/auth/me`？）、401 如何導回登入頁、頁面如何依角色隱藏，也都未定。若等 11/11 整合才對，會集中爆發。
 - **修法：** 只把「視覺」留在 Deferred，把路由表移入主幹（在 `app/router` 集中宣告），至少固定：
   - `/`（預警首頁）
   - `/issues/new?ingredient_id=`
@@ -412,9 +412,9 @@ frontmatter 宣告綁定全部 FR 與 NFR，但 **NFR-01、NFR-06、NFR-07 沒�
 #### L1. 主幹引用了非指定的需求來源，待確認事項也會影響他人當日工作
 
 - **嚴重度：** low
-- **位置：** frontmatter `sources`；待確認第 1 點；`docs/team-tasks.md` 的 Ken 與謝文佳段落
+- **位置：** frontmatter `sources`；待確認第 1 點；`docs/team-tasks.md` 的黃予岑與謝文佳段落
 - **問題：** `sources` 列了 `_bmad-output/planning-artifacts/prd.md`，但需求來源只有 SRS；該檔仍存在，後人可能誤以為它有效。待確認第 1 點的結論正確（依 SRS 不做排程），但 `team-tasks.md` 還要求 use case 圖加入「系統排程」、架構圖加入「每日預警排程」，而謝文佳的 use case 圖 11/6 就要交。
-- **修法：** 從 `sources` 移除 `prd.md`。11/6 前由 Ken 通知小組並更新 `team-tasks.md`：移除首版的排程角色與排程元件。
+- **修法：** 從 `sources` 移除 `prd.md`。11/6 前由黃予岑通知小組並更新 `team-tasks.md`：移除首版的排程角色與排程元件。
 
 #### L2. 盤點 `expected_quantity` 的邊界行為
 
@@ -458,7 +458,7 @@ frontmatter 宣告綁定全部 FR 與 NFR，但 **NFR-01、NFR-06、NFR-07 沒�
 - **問題：**
   - Deferred 寫 CI 不影響模組間一致性，但 AD-1、AD-17 的強制力都來自 CI。約定也要求列鎖測試連真實 PostgreSQL，CI 必須有資料庫服務。
   - 待確認第 2 點把損失金額限管理者，但沒有處理員工可存取的 `/waste-records` 回應是否含 `loss_amount`。
-- **修法：** 把 CI 從 Deferred 移到骨架交付項目，指定 Ken 在 11/6 完成，內容包含 PostgreSQL service、Ruff、import-linter、pytest、`tsc`、ESLint、Alembic 單一 head 檢查。在待確認第 2 點補上欄位層級的決定，例如員工回應不含 `loss_amount`。
+- **修法：** 把 CI 從 Deferred 移到骨架交付項目，指定黃予岑在 11/6 完成，內容包含 PostgreSQL service、Ruff、import-linter、pytest、`tsc`、ESLint、Alembic 單一 head 檢查。在待確認第 2 點補上欄位層級的決定，例如員工回應不含 `loss_amount`。
 
 ---
 

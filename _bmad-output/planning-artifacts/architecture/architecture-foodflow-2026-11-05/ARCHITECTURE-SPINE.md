@@ -234,7 +234,7 @@ class Alert:
 
 - **Binds:** `goods_receipt`、`issue`、`waste`、`stocktake`、`storage_location`；AD-5、AD-7
 - **Prevents:** 四個模組對誰上鎖、數量正負、回傳值的理解不同，造成沒有上鎖或領用變加庫存。
-- **Rule:** 介面如下，由 Ken 在骨架提供實作與 `tests/fakes/fake_stock_ledger.py`。`quantity` 一律大於 0，正負由 Ledger 決定；鎖定方法是批次唯一的鎖定入口；實例記住本次鎖過的 id，`deduct`、`adjust`、`reverse`、`move` 遇到未鎖定的批次直接丟例外；結果小於 0 時丟 `INSUFFICIENT_STOCK`。Ledger 不注入 Clock，時間由 `StockOp` 傳入。
+- **Rule:** 介面如下，由黃予岑在骨架提供實作與 `tests/fakes/fake_stock_ledger.py`。`quantity` 一律大於 0，正負由 Ledger 決定；鎖定方法是批次唯一的鎖定入口；實例記住本次鎖過的 id，`deduct`、`adjust`、`reverse`、`move` 遇到未鎖定的批次直接丟例外；結果小於 0 時丟 `INSUFFICIENT_STOCK`。Ledger 不注入 Clock，時間由 `StockOp` 傳入。
 
 ```python
 @dataclass(frozen=True)
@@ -426,7 +426,7 @@ erDiagram
 
 `employee` 需有 `token_version`（AD-15）。
 
-### 骨架交付清單（11/6，Ken）
+### 骨架交付清單（11/6，黃予岑）
 
 其他三人當天開工需要這些，缺一項就會各做一份：
 
@@ -444,10 +444,10 @@ erDiagram
 | --- | --- | --- | --- |
 | FR-01、FR-02 | `auth` ／ `/auth`、`/employees` | 謝文佳 | AD-7、AD-15 |
 | FR-03、FR-04 | `master_data` ／ `/ingredient-categories`、`/ingredients`、`/suppliers` | 謝文佳 | AD-4 |
-| FR-05 | `storage_location` ／ `/storage-locations`、`POST /inventory-batches/{id}/location` | Ken | AD-4、AD-5、AD-20 |
-| FR-06、FR-07 | `goods_receipt` ／ `/goods-receipts` | ChiaJungTien | AD-5～AD-8、AD-20 |
-| FR-08、FR-09 | `inventory` ／ `/inventory` | ChiaJungTien（`StockLedger` 由 Ken 負責） | AD-5、AD-11、AD-21 |
-| FR-10、FR-11 | `issue` ／ `/issues`、`/issues/suggestions` | Ken | AD-5～AD-8、AD-12、AD-20 |
+| FR-05 | `storage_location` ／ `/storage-locations`、`POST /inventory-batches/{id}/location` | 黃予岑 | AD-4、AD-5、AD-20 |
+| FR-06、FR-07 | `goods_receipt` ／ `/goods-receipts` | 田珈榕 | AD-5～AD-8、AD-20 |
+| FR-08、FR-09 | `inventory` ／ `/inventory` | 田珈榕（`StockLedger` 由黃予岑負責） | AD-5、AD-11、AD-21 |
+| FR-10、FR-11 | `issue` ／ `/issues`、`/issues/suggestions` | 黃予岑 | AD-5～AD-8、AD-12、AD-20 |
 | FR-12、FR-13、FR-14 | `alerts` ／ `/alerts`、`/alert-settings` | 謝文佳 | AD-10、AD-11、AD-13、AD-14、AD-21、AD-23 |
 | FR-15 | `waste` ／ `/waste-records` | 郭明儒 | AD-5、AD-8、AD-9、AD-20 |
 | FR-16 | `stocktake` ／ `/stocktakes`、`/stocktakes/preview` | 郭明儒 | AD-5、AD-7、AD-8、AD-20 |
@@ -455,12 +455,12 @@ erDiagram
 
 | 跨功能需求 | 落實方式 | 負責人 |
 | --- | --- | --- |
-| NFR-01 | AD-23、`StatusBadge` | 各 feature；`StatusBadge` 由 Ken 提供 `[ASSUMPTION]` |
-| NFR-02、NFR-03 | AD-5～AD-8、AD-20、`verify-stock` | Ken `[ASSUMPTION]` |
+| NFR-01 | AD-23、`StatusBadge` | 各 feature；`StatusBadge` 由黃予岑提供 `[ASSUMPTION]` |
+| NFR-02、NFR-03 | AD-5～AD-8、AD-20、`verify-stock` | 黃予岑 `[ASSUMPTION]` |
 | NFR-04 | AD-15 | 謝文佳 |
 | NFR-05 | AD-16、AD-18 | 各 feature |
-| NFR-06 | 備份與還原腳本（Story 9.1） | Ken |
-| NFR-07 | 期末壓力測試（見 Deferred） | 待指派 |
+| NFR-06 | 備份與還原腳本（Story 9.1） | 黃予岑 |
+| NFR-07 | 期末壓力測試（見 Deferred） | 謝文佳（2026-11-23 指派） |
 | NFR-08 | AD-1、AD-2、AD-12～AD-14 | 全組 |
 
 ## 變更檢驗表（C1～C5）
@@ -490,7 +490,7 @@ erDiagram
 | 交易更正、FEFO 遵循率報表、外部通知、CSV 匯出 | SRS 第 7.2 節期末延伸；資料結構已預留（`is_non_fefo`、`reverses_transaction_id`、`Notifier`） |
 | 背景排程器 | 首版無背景工作；做 C3 時才選工具 |
 | 對外網路部署與 HTTPS | 期中只在本機與區網 demo；對外部署前必須處理（NFR-04） |
-| NFR-07 負載測試（`seed-load-test`、工具選型） | 已確認排在期末；負責人待定 |
+| NFR-07 負載測試（`seed-load-test`、工具選型） | 已確認排在期末；負責人謝文佳（2026-11-23 指派） |
 | 其他「檢查後寫入」競態（例如停用位置） | 機率低、可人工更正；列入測試報告的已知限制 |
 | 欄位細節與索引 | 由 11/6 的 migration 決定；索引依 NFR-07 測試結果調整 |
 | ~~視覺設計~~ | 已完成：視覺規範為 `docs/design/DESIGN.md`，實作為 `frontend/src/app/theme.ts`；色碼只能寫在主題，`src/features/**` 由 ESLint 擋住寫死的色碼；共用元件見 `frontend/src/shared/ui/` |
@@ -502,4 +502,4 @@ erDiagram
 1. **每日預警排程：** 首版不做，預警在查詢時即時計算（AD-13）。`docs/team-tasks.md` 已同步。
 2. **統計權限：** 報廢分布與損失金額只給管理者（AD-22）。SRS 第 4.1 節權限表已同步。
 3. **停用食材：** 不提醒低庫存（AD-21）。
-4. **NFR-07 負載測試：** 放期末，負責人待定。SRS 第 7.1 節已同步。
+4. **NFR-07 負載測試：** 放期末。負責人 2026-11-23 指派為謝文佳。

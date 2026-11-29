@@ -162,7 +162,7 @@ inputDocuments:
 
 ### Epic 3: 進貨與確認入庫
 
-**負責人：** ChiaJungTien（`goods_receipt` 模組，分支 `feat/goods-receipt`）
+**負責人：** 田珈榕（`goods_receipt` 模組，分支 `feat/goods-receipt`）
 
 收貨人員建立進貨草稿，確認後每筆明細產生批次與進貨異動；員工可查詢進貨，管理者可沖銷尚無後續異動的錯誤進貨。
 
@@ -170,7 +170,7 @@ inputDocuments:
 
 ### Epic 4: 庫存總覽與批次明細
 
-**負責人：** ChiaJungTien（`inventory` 模組的查詢，分支 `feat/inventory-query`）
+**負責人：** 田珈榕（`inventory` 模組的查詢，分支 `feat/inventory-query`）
 
 員工查看每項食材的實體量、可用量、過期量與安全庫存量，展開批次追查來源進貨與相關異動。
 
@@ -414,7 +414,7 @@ inputDocuments:
 
 ## Epic 3: 進貨與確認入庫
 
-**負責人：** ChiaJungTien（`goods_receipt` 模組，分支 `feat/goods-receipt`）
+**負責人：** 田珈榕（`goods_receipt` 模組，分支 `feat/goods-receipt`）
 
 收貨人員建立進貨草稿，確認後每筆明細產生批次與進貨異動；員工可查詢進貨，管理者可沖銷尚無後續異動的錯誤進貨。
 
@@ -548,7 +548,7 @@ inputDocuments:
 
 ## Epic 4: 庫存總覽與批次明細
 
-**負責人：** ChiaJungTien（`inventory` 模組的查詢，分支 `feat/inventory-query`）
+**負責人：** 田珈榕（`inventory` 模組的查詢，分支 `feat/inventory-query`）
 
 員工查看每項食材的實體量、可用量、過期量與安全庫存量，展開批次追查來源進貨與相關異動。
 

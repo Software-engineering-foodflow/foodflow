@@ -27,7 +27,7 @@ context: []
 - `routes` 既有鍵值與 `alertActionPath` 不變；路由集中在 `router.tsx`，不用 loader／action（AD-17、AD-23）。
 - 空白頁只顯示標題、「此功能由 OOO 負責，開發中」與 FR 編號；負責人照 `docs/team-tasks.md`。
 - 角色判斷只影響顯示，尚未取得角色時視為非管理者。
-- 決定（Ken，2026-11-06）：一般員工看得到「基本資料」四項（SRS 4.1「僅查詢」）；只隱藏盤點與員工帳號。基本資料的新增與修改按鈕日後由各頁只對管理者顯示。
+- 決定（黃予岑，2026-11-06）：一般員工看得到「基本資料」四項（SRS 4.1「僅查詢」）；只隱藏盤點與員工帳號。基本資料的新增與修改按鈕日後由各頁只對管理者顯示。
 - commit 不加 AI 署名，不 push。
 
 **Never:**
@@ -74,16 +74,16 @@ context: []
 | 頁面 | 位置 | 負責人 | FR |
 |---|---|---|---|
 | 預警首頁 `AlertsPage` | `alerts` | 謝文佳 | FR-12、FR-13、FR-14 |
-| 庫存 `InventoryPage` | `inventory` | ChiaJungTien | FR-08、FR-09 |
-| 進貨 `GoodsReceiptsPage` | `goods_receipt` | ChiaJungTien | FR-06、FR-07 |
-| 領用 `IssuesPage` | `issue` | 黃予岑 Ken | FR-10、FR-11 |
+| 庫存 `InventoryPage` | `inventory` | 田珈榕 | FR-08、FR-09 |
+| 進貨 `GoodsReceiptsPage` | `goods_receipt` | 田珈榕 | FR-06、FR-07 |
+| 領用 `IssuesPage` | `issue` | 黃予岑 | FR-10、FR-11 |
 | 報廢 `WasteRecordsPage` | `waste` | 郭明儒 | FR-15 |
 | 盤點 `StocktakesPage` | `stocktake` | 郭明儒 | FR-16 |
 | 異動與統計 `ReportsPage` | `reports` | 郭明儒 | FR-17、FR-18 |
 | 食材 `IngredientsPage` | `master_data` | 謝文佳 | FR-03 |
 | 分類 `IngredientCategoriesPage` | `master_data` | 謝文佳 | FR-03 |
 | 供應商 `SuppliersPage` | `master_data` | 謝文佳 | FR-04 |
-| 儲存位置 `StorageLocationsPage` | `storage_location` | 黃予岑 Ken | FR-05 |
+| 儲存位置 `StorageLocationsPage` | `storage_location` | 黃予岑 | FR-05 |
 
 **Acceptance Criteria:**
 - Given 任一導覽頁，when 檢視目前項目，then 該項標示為作用中（`/` 僅精確比對，其他含子路徑）。
@@ -93,7 +93,7 @@ context: []
 
 ## Implementation Notes
 
-- 未另開實作 subagent，依 spec 直接實作；review 的 3 個 subagent 經 Ken 同意後執行。
+- 未另開實作 subagent，依 spec 直接實作；review 的 3 個 subagent 經黃予岑同意後執行。
 - `router.tsx` 另外匯出 `appRoutes`，讓測試以 `createMemoryRouter` 渲染完整路由表；測試共用 `src/test/renderApp.tsx`。
 - `HomePage` 標題是 h2「系統狀態」，放在預警首頁的 h1 下方，層級正確，所以沒有改動。
 - 以 Edge headless 實測 1024×768（管理者）、1366×768（一般員工）、390px：觸控目標都是 44px，沒有水平捲軸，收合後導覽列帶 `inert`。
