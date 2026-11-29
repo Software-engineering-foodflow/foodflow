@@ -28,7 +28,7 @@
 - 併發測試開兩條資料庫連線同時操作，確認列鎖讓第二個請求等待，不會超領（見「貳、整合測試計畫」的「三、自動化測試」）。
 - 併發、盤點、報廢與 demo 資料的測試（`test_concurrency.py`、`test_stocktake.py`、`test_waste_reports.py`、`test_seed_demo.py`）結尾會跑 `verify-stock`，確認批次剩餘量與異動紀錄一致；`test_verify_stock.py` 另外驗證這個檢查本身能抓到不一致。其他整合測試直接斷言數量與異動，不另跑 `verify-stock`。
 
-**前端元件測試**（`frontend/src/**/*.test.{ts,tsx}` 21 個檔案，加上 `frontend/tests/eslint-rules.test.ts`，共 22 個檔案、341 個測試；2026-11-29 `npx vitest run` 結果）
+**前端元件測試**（`frontend/src/**/*.test.{ts,tsx}` 21 個檔案，加上 `frontend/tests/eslint-rules.test.ts`，共 22 個檔案、342 個測試；2026-11-29 `npx vitest run` 結果）
 
 - 用 Testing Library 依角色與 label 找元素，模擬使用者操作，不依賴 CSS class。
 - API 回應用假資料替代，檢查畫面依後端回傳顯示狀態，前端不自己計算。
@@ -41,11 +41,16 @@ cd backend
 uv run pytest                 # 單元＋整合全部
 uv run pytest tests/unit      # 只跑單元測試
 uv run pytest -k issue        # 只跑名稱含 issue 的測試
+uv run pytest --cov=app --cov-branch   # 加上敘述與分支覆蓋率
+uv run pytest -m ops          # 備份還原演練，只能在獨立 compose 環境執行（見伍、備份還原演練）
 
 # 前端
 cd frontend
 npm test
+npm run test:coverage         # 加上覆蓋率
 ```
+
+`backend/tests/ops/` 的備份還原測試會覆蓋資料庫，預設不執行（`pyproject.toml` 的 `addopts` 有 `-m "not ops"`，pytest 會把它們列為 deselected），CI 與一般的 `uv run pytest` 都不會執行。命令列自己加 `-m` 時會蓋掉這個設定，要排除 ops 請寫成 `-m "not ops and ..."`。
 
 ### （四）持續整合流程
 
@@ -64,9 +69,16 @@ npm test
 
 ### （六）覆蓋率
 
-<!-- TODO 黃予岑：加入 pytest-cov 與 @vitest/coverage-v8 後，跑一次並把結果填在這裡 -->
+後端用 pytest-cov（coverage.py）量測 `app/`，前端用 @vitest/coverage-v8 量測 `src/`（不含測試檔與 `*.d.ts`）。CI 目前不檢查覆蓋率門檻。
+
+```bash
+cd backend && uv run pytest --cov=app --cov-branch   # 不含 ops（備份還原演練）
+cd frontend && npm run test:coverage
+```
+
+2026-11-29 量測結果（後端 800 個測試通過、11 個 ops 未執行（deselected）；前端 22 個檔案、342 個測試通過）：
 
 | 範圍 | 敘述覆蓋率 | 分支覆蓋率 |
 | --- | --- | --- |
-| 後端 | （待量測） | （待量測） |
-| 前端 | （待量測） | （待量測） |
+| 後端 | 98.4%（4,072／4,139） | 93.7%（538／574） |
+| 前端 | 92.4%（1,956／2,117） | 88.4%（1,885／2,133） |

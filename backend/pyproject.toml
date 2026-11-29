@@ -22,6 +22,7 @@ dev = [
     "httpx2==2.16.0",
     "ruff==0.17.3",
     "import-linter==2.15",
+    "pytest-cov==7.1.0",
 ]
 
 [tool.uv]
@@ -30,7 +31,10 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra"
+# ops 是備份還原演練（會覆蓋資料庫），預設 deselect 不執行；演練時用 uv run pytest -m ops。
+# 命令列另給 -m 會蓋掉這裡的 -m，要排除 ops 請寫成 -m "not ops and ..."。
+addopts = "-ra -m 'not ops'"
+markers = ["ops: 備份還原演練，只在獨立 compose 環境（foodflow-opstest）執行"]
 filterwarnings = ["error"]
 
 [tool.ruff]

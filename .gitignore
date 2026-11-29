@@ -9,6 +9,9 @@ dist/
 build/
 .next/
 coverage/
+.coverage
+.coverage.*
+htmlcov/
 .venv/
 venv/
 __pycache__/

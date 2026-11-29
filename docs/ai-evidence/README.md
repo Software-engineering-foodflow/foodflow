@@ -34,3 +34,4 @@
 | 2026-11-09 21:01 | 謝文佳 | feat/alerts-expiry-low-stock | FR-12～14 效期與低庫存預警實作及驗收 | 9 | [20261109-user-01a1c066](20261109-user-01a1c066/) |
 | 2026-11-12～11-13 | ChiaJungTien | docs/b-d-diagrams-20261113 | B／D 文件、整合類別圖、循序圖與八大模組局部圖（已確認） | 12 | [20261113-chiajungtien-b-d-diagrams-01a1ac49](20261113-chiajungtien-b-d-diagrams-01a1ac49/) |
 | 2026-11-23 00:15 | 黃予岑 | docs/test-plan-e | 測試範圍要涵蓋所有 FR，以及 NFR-06 備份還原、NFR-07 負載測試。… | 13 | [20261123-mintguesss-7d7ecf31](20261123-mintguesss-7d7ecf31/) |
+| 2026-11-29 20:11 | 黃予岑 | test/f-ken-cases | 依據 _bmad-output/test-artifacts/test-desi… | 3 | [20261129-mintguesss-ecdc4e25](20261129-mintguesss-ecdc4e25/) |

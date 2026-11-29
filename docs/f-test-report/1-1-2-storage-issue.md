@@ -149,7 +149,7 @@
 | 實際結果 | （執行後填） |
 | 通過與否 | 未執行；執行者：；日期： |
 
-備註：**新增個案，測試程式尚未撰寫**，12/5 前加在 `int/test_issues.py`。
+備註：對應自動化測試：`int/test_issues.py::test_suggestion_lines_carry_batch_location_expiry_and_quantities`。
 
 #### TC-FR10-04：偏離建議須填原因，並標記非 FEFO
 
