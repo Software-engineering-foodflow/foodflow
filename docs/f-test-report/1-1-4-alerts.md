@@ -44,7 +44,7 @@
 | 實際結果 | （執行後填） |
 | 通過與否 | 未執行；執行者：；日期： |
 
-備註：對應自動化測試：`unit/test_alerts.py::test_expiry_boundaries_and_actions`（檢查剩餘量與剩餘天數）、`int/test_alerts.py::test_real_stock_matrix_location_and_expiry_order`。**待核對**：整合測試目前只斷言狀態與排序，沒有逐一檢查批號、位置、到期日欄位，12/5 前補上斷言。
+備註：對應自動化測試：`unit/test_alerts.py::test_expiry_boundaries_and_actions`（檢查剩餘量與剩餘天數）、`int/test_alerts.py::test_real_stock_matrix_location_and_expiry_order`（逐筆斷言過期、今日到期、即期預警的批號、位置、剩餘量、單位、到期日、剩餘天數）。預警項目的位置欄位是 `location_id` 與 `location_name`，不含位置代碼。
 
 #### TC-FR12-02：效期分類邊界：D＝-1／0／1／T／T+1 與 T＝0
 
@@ -89,7 +89,7 @@
 | 實際結果 | （執行後填） |
 | 通過與否 | 未執行；執行者：；日期： |
 
-備註：**新增個案，測試程式尚未撰寫**，12/5 前加在 `int/test_alerts.py`。
+備註：對應自動化測試：`int/test_alerts.py::test_expired_batch_is_not_deducted_automatically`（經 `GET /api/v1/alerts` 查詢，Clock 推到 11/07 10:00）。
 
 #### TC-FR12-05：以台北時間的日期判定效期
 
@@ -263,10 +263,10 @@
 | 個案編號 | TC-FR14-06 |
 | 需求編號 | FR-14 本文 |
 | 優先級／層級 | P2／Component |
-| 前置條件 | 1. 預警清單有：雞蛋（ingredient_id 2）低庫存；鮮奶 B-9（batch_id 9）過期，剩 2.125 L；一個即期批次。 |
-| 測試步驟 | 1. 查看雞蛋的「建立進貨單」連結。<br>2. 對鮮奶按「全數報廢」，查看對話框並送出。<br>3. 查看即期批次的「領用」連結。 |
-| 預期結果 | 1. 連結為 `/goods-receipts/new?ingredient_id=2`。<br>2. 對話框顯示「本次核對數量：2.125 L」；送出內容為 `batch_id` 9、`quantity` "2.125"、`reason` "EXPIRED"。<br>3. 連結帶食材與批次參數，導向領用頁。 |
+| 前置條件 | 1. 預警清單有：雞蛋（ingredient_id 2）低庫存；鮮奶 B-9（batch_id 9）過期，剩 2.125 L；豆腐 B-10（ingredient_id 3、batch_id 10）即期。 |
+| 測試步驟 | 1. 查看雞蛋的「建立進貨單」連結。<br>2. 對鮮奶按「全數報廢」，查看對話框並送出。<br>3. 查看豆腐 B-10 的「領用」與「報廢」連結。 |
+| 預期結果 | 1. 連結為 `/goods-receipts/new?ingredient_id=2`。<br>2. 對話框顯示「本次核對數量：2.125 L」；送出內容為 `batch_id` 9、`quantity` "2.125"、`reason` "EXPIRED"。<br>3. 「領用 豆腐 B-10」連結為 `/issues/new?ingredient_id=3`，只帶食材，由領用頁依 FEFO 重新建議批次（AD-23）；「報廢 豆腐 B-10」連結為 `/waste-records/new?batch_id=10`；即期批次沒有「全數報廢」按鈕。 |
 | 實際結果 | （執行後填） |
 | 通過與否 | 未執行；執行者：；日期： |
 
-備註：對應自動化測試：`alerts.test.tsx`「顯示後端量…補貨連結…」「過期全數報廢使用預警快照，失敗保留錯誤且不顯示完成」。**待核對**：第 3 步（領用連結的參數）目前沒有斷言，12/5 前補上。
+備註：對應自動化測試：`alerts.test.tsx`「顯示後端量…補貨連結…」「過期全數報廢使用預警快照，失敗保留錯誤且不顯示完成」「即期批次的領用與報廢連結依 AD-23 帶食材與批次參數」。路徑對應另見 `frontend/src/shared/shared.test.tsx` 的 `alertActionPath`。

@@ -111,6 +111,7 @@ def world():
             "chicken": chicken.id,
             "pork": pork.id,
             "location_code": location.code,
+            "location_name": location.name,
             "a": a,
             "b": b,
             "p": p,
@@ -238,6 +239,58 @@ def test_section_nine_issue_flow(client, clock, world) -> None:
     later = client.post(f"{URL}/suggestions", json={"ingredient_id": chicken, "quantity": "1"})
     assert [item["batch_id"] for item in later.json()["candidates"]] == [b]
     assert len(_issue_transactions()) == 2
+
+
+def test_suggestion_lines_carry_batch_location_expiry_and_quantities(client, world) -> None:
+    """TC-FR10-03：需求 7 跨兩批，每行建議都帶批號、位置、效期與數量（FR-10 AC3）。"""
+    with get_session_factory()() as session:
+        numbers = {
+            batch_id: session.get_one(InventoryBatch, batch_id).batch_number
+            for batch_id in (world["a"], world["b"])
+        }
+
+    response = client.post(
+        f"{URL}/suggestions", json={"ingredient_id": world["chicken"], "quantity": "7"}
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert (body["requested_quantity"], body["available_quantity"]) == ("7.000", "13.000")
+    assert [
+        (
+            line["batch_id"],
+            line["batch_number"],
+            line["location_code"],
+            line["location_name"],
+            line["expiry_date"],
+            line["expiry_status"],
+            line["remaining_quantity"],
+            line["quantity"],
+        )
+        for line in body["candidates"]
+    ] == [
+        (
+            world["a"],
+            numbers[world["a"]],
+            world["location_code"],
+            world["location_name"],
+            "2026-11-01",
+            "EXPIRING_SOON",
+            "5.000",
+            "5.000",
+        ),
+        (
+            world["b"],
+            numbers[world["b"]],
+            world["location_code"],
+            world["location_name"],
+            "2026-11-07",
+            "NORMAL",
+            "8.000",
+            "2.000",
+        ),
+    ]
+    assert all(line["batch_number"] for line in body["candidates"])
 
 
 def test_suggestion_over_available_is_insufficient_stock(client, world) -> None:

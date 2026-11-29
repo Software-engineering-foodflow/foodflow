@@ -43,6 +43,26 @@ it("顯示後端量、狀態、時間及補貨連結，員工沒有設定入口�
     .toBe("/goods-receipts/new?ingredient_id=2");
 });
 
+it("即期批次的領用與報廢連結依 AD-23 帶食材與批次參數", async () => {
+  const soon = { ...expired, status: "EXPIRING_SOON", ingredient_id: 3, ingredient_name: "豆腐",
+    batch_id: 10, batch_number: "B-10", days_until_expiry: 2,
+    actions: [{ type: "ISSUE", ingredient_id: 3, batch_id: 10 },
+      { type: "WASTE", ingredient_id: 3, batch_id: 10, quantity: "2.125", reason: null }] };
+  mount("STAFF", async (url) => {
+    if (url.includes("/auth/me")) return json({ id: 1, role: "STAFF" });
+    if (url.includes("/storage-locations")) return json({ items: [], total: 0 });
+    return json({ items: [soon], generated_at: "2026-11-09T01:02:03Z", warning_days: 3 });
+  });
+  const issue = await screen.findByRole("link", { name: "領用 豆腐 B-10" });
+  const issueUrl = new URL(issue.getAttribute("href")!, "http://localhost");
+  expect(issueUrl.pathname).toBe("/issues/new");
+  // AD-23：領用只帶食材，批次由領用頁依 FEFO 重新建議，不沿用預警當下的批次。
+  expect(Object.fromEntries(issueUrl.searchParams)).toEqual({ ingredient_id: "3" });
+  expect(screen.getByRole("link", { name: "報廢 豆腐 B-10" }).getAttribute("href"))
+    .toBe("/waste-records/new?batch_id=10");
+  expect(screen.queryByRole("button", { name: "全數報廢 豆腐 B-10" })).toBeNull();
+});
+
 it("狀態篩選送後端並顯示篩選後清單", async () => {
   const { fetch } = mount();
   await screen.findByText("鮮奶");

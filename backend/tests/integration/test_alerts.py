@@ -3,12 +3,14 @@ from decimal import Decimal
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
+from sqlalchemy import func, select
 
 from app.core.clock import FixedClock
 from app.core.config import get_settings
 from app.core.dependencies import get_clock
 from app.core.enums import EmployeeRole, WasteReason
 from app.core.uow import SqlAlchemyUnitOfWork
+from app.db.models import InventoryBatch, InventoryTransaction
 from app.main import create_app
 from app.modules.alerts.notifier import InAppNotifier
 from app.modules.alerts.repository_sqlalchemy import SqlAlchemyAlertRepository
@@ -78,6 +80,43 @@ def test_real_stock_matrix_location_and_expiry_order(session):
         "LOW_STOCK",
         "LOW_STOCK",
     ]
+    # TC-FR12-01：效期預警逐筆帶批號、位置、剩餘量、單位、到期日與剩餘天數（FR-12 AC1）。
+    batches = {batch_id: session.get_one(InventoryBatch, batch_id) for batch_id in ids}
+    own = [item for item in result.items if item.ingredient_id == ingredient.id]
+    assert [
+        (
+            item.status,
+            item.batch_id,
+            item.batch_number,
+            item.location_id,
+            item.location_name,
+            item.remaining_quantity,
+            item.unit,
+            item.expiry_date,
+            item.days_until_expiry,
+        )
+        for item in own
+        if item.status != "LOW_STOCK"
+    ] == [
+        (
+            status,
+            ids[index],
+            batches[ids[index]].batch_number,
+            location.id,
+            location.name,
+            Decimal("1"),
+            "kg",
+            TODAY + timedelta(days=days),
+            days,
+        )
+        for status, index, days in [
+            ("EXPIRED", 3, -1),
+            ("EXPIRES_TODAY", 2, 0),
+            ("EXPIRING_SOON", 1, 3),
+        ]
+    ]
+    assert all(batch.batch_number for batch in batches.values())
+    assert all(item.ingredient_name == ingredient.name for item in own)
     low = next(
         item
         for item in result.items
@@ -130,6 +169,53 @@ def test_expired_waste_refresh_and_taipei_midnight(session):
     waste.approve(request.id, admin.id)
     refreshed = service(session, after_midnight + timedelta(seconds=1)).list_alerts()
     assert refreshed.items == () and refreshed.generated_at > before.generated_at
+
+
+def test_expired_batch_is_not_deducted_automatically(session):
+    """TC-FR12-04：過期只改預警狀態，不自動扣庫存、不寫異動（FR-12 AC4）。"""
+    employee, location, ingredient = (
+        add_employee(session),
+        add_location(session),
+        add_ingredient(session),
+    )
+    batch = receive_batch(
+        session,
+        ingredient_id=ingredient.id,
+        location_id=location.id,
+        operator_id=employee.id,
+        quantity="10",
+        expiry_date=TODAY,
+    )
+    session.commit()
+    batch_id = batch.id
+
+    def transaction_count() -> int:
+        return session.scalar(
+            select(func.count())
+            .select_from(InventoryTransaction)
+            .where(InventoryTransaction.batch_id == batch_id)
+        )
+
+    before = transaction_count()
+    next_day = NOW + timedelta(days=1)  # 台北 11/07 10:00
+    app = create_app()
+    app.dependency_overrides[get_clock] = lambda: FixedClock(next_day)
+    client = TestClient(app)
+    token = make_token(employee.id, expires_at=next_day + timedelta(hours=12))
+    cookie = f"{get_settings().auth_cookie_name}={token}"
+
+    response = client.get("/api/v1/alerts", headers={"Cookie": cookie})
+
+    assert response.status_code == 200
+    [item] = [entry for entry in response.json()["items"] if entry["batch_id"] == batch_id]
+    assert (item["status"], item["remaining_quantity"], item["days_until_expiry"]) == (
+        "EXPIRED",
+        "10.000",
+        -1,
+    )
+    session.expire_all()
+    assert session.get_one(InventoryBatch, batch_id).remaining_quantity == Decimal("10")
+    assert transaction_count() == before
 
 
 def test_alert_api_permissions_and_setting_audit(session):

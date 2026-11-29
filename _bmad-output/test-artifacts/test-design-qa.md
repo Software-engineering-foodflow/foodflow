@@ -41,12 +41,12 @@ inputDocuments:
 | 優先級 | 個案數 | 既有 | 新增 |
 | --- | --- | --- | --- |
 | P0 | 40 | 36 | 4 |
-| P1 | 58 | 43 | 15 |
-| P2 | 19 | 15 | 4 |
+| P1 | 58 | 44 | 14 |
+| P2 | 19 | 16 | 3 |
 | P3 | 3 | 1 | 2 |
-| **合計** | **120** | **95** | **25** |
+| **合計** | **120** | **97** | **23** |
 
-新增 25 個個案約需 1.5～3 週（四人兼任）。
+原計畫新增 25 個個案，估計約需 1.5～3 週（四人兼任）；11/29 已完成 TC-FR10-03、TC-FR12-04，剩 23 個。
 
 ### 個案編號與欄位說明
 
@@ -266,7 +266,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-FR16-04** | §4.1 | 一般員工不能預覽或確認盤點 | Unit | R-06 | 既有 | `unit/test_stocktake.py::test_all_routes_enforce_admin` |
 | **TC-FR16-05** | FR-16、§5.5 | 多批次盤點中任一筆失敗，全部回滾 | Int | R-04 | 既有 | `int/test_stocktake.py::test_failure_after_second_flush_rolls_back_all` |
 | **TC-SM-01** | SRS §9（SM-1～SM-3）；FR-06、10、11、12、13、15、16、§4.1 | 依 SRS 第 9 節端到端示例 11 個步驟，切換系統日期 10/31、11/01、11/02，依序操作並斷言每列預期結果（見附錄 B） | E2E | R-08、R-05、R-07、R-01 | **新增** | F 文件參、情境 B。Playwright，以 `APP_FIXED_NOW` 切換日期。既有 `test_issues.py::test_section_nine_issue_flow` 只涵蓋領用段。第 7 步要等報廢修正（D-1）後才能通過 |
-| **TC-NFR06-03** | NFR-06 | 還原往返：備份 → 再新增一筆領用 → 還原 → 批次與異動筆數等於 `.counts`，`verify-stock` exit 0，新增的領用消失 | Ops | R-02 | **新增** | 新檔 `ops/test_backup_restore.py`，在獨立 compose 環境（D-2）執行 |
+| **TC-NFR06-03** | NFR-06 | 還原往返：備份 → 再新增一筆領用 → 還原 → 批次與異動筆數等於 `.counts`，`verify-stock` exit 0，新增的領用消失 | Ops | R-02 | **新增** | 新檔 `ops/test_backup_restore.py`，在獨立 compose 環境（D-2）執行；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
 
 **P0 合計：** 40（既有 36、新增 4）
 
@@ -302,9 +302,9 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-FR08-04** | FR-08、§5.2 | 跨午夜後狀態與可用量隨之改變 | Int | R-05 | 既有 | `int/test_inventory_queries.py::test_cross_midnight_changes_today_and_stock` |
 | **TC-FR09-03** | FR-09 AC3 | 已耗盡批次保留歷史，但不計入可用量與待處理預警 | Unit＋Int | — | 既有 | `int/test_stock_levels.py::test_depleted_batch_contributes_nothing`、`unit/test_alerts.py::test_zero_remaining_batch_never_alerts` |
 | **TC-FR11-06** | FR-11、§5.5 | 領用缺 `Idempotency-Key` 或格式錯誤回 422 | Int | R-10 | 既有 | `int/test_issues.py::test_missing_idempotency_key_is_validation_error`、`int/test_idempotency.py::test_malformed_key_returns_422` |
-| **TC-FR12-01** | FR-12 AC1 | 預警清單含食材、批號、位置、數量、單位、到期日、剩餘天數 | Int | — | 既有（待核對） | `int/test_alerts.py::test_real_stock_matrix_location_and_expiry_order`；整合測試只斷言狀態與排序，批號、位置等欄位要補斷言 |
+| **TC-FR12-01** | FR-12 AC1 | 預警清單含食材、批號、位置、數量、單位、到期日、剩餘天數 | Int | — | 既有 | `int/test_alerts.py::test_real_stock_matrix_location_and_expiry_order`（11/29 補上逐筆欄位斷言） |
 | **TC-FR12-03** | FR-12 AC3 | 已用完或全數報廢的批次不再出現 | Int | — | 既有 | `int/test_alerts.py::test_expired_waste_refresh_and_taipei_midnight` |
-| **TC-FR12-04** | FR-12 AC4 | 過期不自動扣庫存：Clock 推到到期次日，剩餘量不變、沒有新異動 | Int | R-05 | **新增** | 放在 `int/test_alerts.py` |
+| **TC-FR12-04** | FR-12 AC4 | 過期不自動扣庫存：Clock 推到到期次日，剩餘量不變、沒有新異動 | Int | R-05 | 既有 | `int/test_alerts.py::test_expired_batch_is_not_deducted_automatically`（11/29 新增） |
 | **TC-FR13-01** | FR-13 AC1 | 低庫存提醒含名稱、可用量、安全量、缺口量 | Unit | — | 既有 | `unit/test_alerts.py::test_low_stock_matrix` |
 | **TC-FR13-03** | FR-13 AC3 | 進貨、領用、報廢、盤點後提醒同步更新；補貨後高於安全量即解除 | Int | R-08 | **新增** | 每次操作後呼叫 `GET /alerts` 檢查 `LOW_STOCK` 出現或消失；可與 TC-SM-01 共用資料 |
 | **TC-FR13-05** | FR-13 本文 | 首頁與庫存總覽的低庫存判定一致 | Int | — | 既有 | `int/test_alerts.py::test_equal_safety_and_location_uses_store_quantity` |
@@ -324,11 +324,11 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-FR18-04** | FR-18 AC3 | 報廢分布不同單位分列；只加總有單價的金額並標示未知筆數；可展開明細 | Unit＋Int | R-07 | 既有 | `unit/test_reports.py::test_units_known_total_unknown_event_count_and_details`、`int/test_waste_reports.py::test_real_distribution_unknown_reversal_and_units` |
 | **TC-FR18-05** | §4.1 | 報廢分布與損失金額限管理者；期初期末統計全員可看 | Unit | R-06 | 既有 | `unit/test_waste.py::test_staff_cannot_read_waste_distribution`、`unit/test_reports.py::test_api_invalid_dates_422_and_staff_stock_allowed` |
 | **TC-SM-02** | §4.1；FR-03、04、05、06、08、09、16、18 | 管理者後台流程：管理者建立食材、供應商、儲存位置 → 建立並確認進貨單 → 查看庫存總覽與批次 → 盤點調整 → 查看期初期末統計與報廢分布；每步斷言資料與前一步一致，最後 `verify-stock` exit 0 | E2E | R-08、R-06 | **新增** | F 文件參、情境 A。Playwright |
-| **TC-NFR06-01** | NFR-06 | 重啟資料庫與後端後，先前成功的進貨與領用仍存在 | Ops | R-02 | **新增** | `docker compose restart db`，重新連線後查詢筆數不變 |
-| **TC-NFR06-02** | NFR-06 | `backup.sh` 產生 `.dump` 與 `.counts`（`batches=`、`transactions=`、`alembic=`），exit 0 | Ops | R-02 | **新增** | 斷言 `.counts` 的筆數等於資料庫實際筆數 |
-| **TC-NFR06-04** | NFR-06 | `.counts` 的 alembic 版本與資料庫不同時拒絕，exit 1，資料庫未變 | Ops | R-02 | **新增** | 複製 `.counts` 改成 `alembic=deadbeef` |
-| **TC-NFR06-05** | NFR-06 | 資料庫有其他連線（後端未停）時拒絕，exit 1 | Ops | R-02 | **新增** | 測試內保持一條 psycopg 連線 |
-| **TC-NFR06-06** | NFR-06 | `.dump` 損壞時 `pg_restore --single-transaction` 失敗，資料庫維持原狀 | Ops | R-02 | **新增** | 截斷 `.dump` 後半段；還原後筆數不變 |
+| **TC-NFR06-01** | NFR-06 | 重啟資料庫與後端後，先前成功的進貨與領用仍存在 | Ops | R-02 | **新增** | `docker compose restart db`，重新連線後查詢筆數不變；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
+| **TC-NFR06-02** | NFR-06 | `backup.sh` 產生 `.dump` 與 `.counts`（`batches=`、`transactions=`、`alembic=`），exit 0 | Ops | R-02 | **新增** | 斷言 `.counts` 的筆數等於資料庫實際筆數；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
+| **TC-NFR06-04** | NFR-06 | `.counts` 的 alembic 版本與資料庫不同時拒絕，exit 1，資料庫未變 | Ops | R-02 | **新增** | 複製 `.counts` 改成 `alembic=deadbeef`；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
+| **TC-NFR06-05** | NFR-06 | 資料庫有其他連線（後端未停）時拒絕，exit 1 | Ops | R-02 | **新增** | 測試內保持一條 psycopg 連線；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
+| **TC-NFR06-06** | NFR-06 | `.dump` 損壞時 `pg_restore --single-transaction` 失敗，資料庫維持原狀 | Ops | R-02 | **新增** | 截斷 `.dump` 後半段；還原後筆數不變；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
 | **TC-NFR06-09** | NFR-06、NFR-03 | `verify-stock` 能偵測剩餘量不符、最後一筆 `quantity_after` 不符、報廢異動缺紀錄 | Int | R-02 | 既有 | `int/test_verify_stock.py` 6 案 |
 | **TC-NFR07-01** | NFR-07（A8） | `seed-load-test` 建立 500 食材、5,000 批次（四種效期狀態、低庫存都有）、20,000 異動，`verify-stock` 通過；production 拒絕執行 | Int | R-03 | **新增** | 異動全部經 StockLedger 產生 |
 | **TC-NFR07-02** | NFR-07 | 庫存總覽（無篩選、位置、狀態、名稱搜尋）10 VU 跑 3 分鐘，P95 ≤ 3s，失敗率 < 1% | Perf | R-03 | **新增** | k6 `group('query')` |
@@ -337,7 +337,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-NFR07-05** | NFR-07、NFR-02 | 混合負載 3 分鐘：8 VU 查詢＋2 VU 領用與報廢；查詢 P95 ≤ 3s；整體失敗率 < 1%；寫入無 5xx；結束後 `verify-stock` exit 0 | Perf | R-03、R-04 | **新增** | 寫入每次產生新 `Idempotency-Key`；報廢部分要等 D-1 修正 |
 | **TC-NFR07-07** | NFR-07 | 測試報告記載環境（CPU、記憶體、OS、Docker 版本）、資料量、併發方式、失敗率、P95 | 文件 | R-03 | **新增** | SRS NFR-07 明文要求 |
 
-**P1 合計：** 58（既有 43、新增 15）
+**P1 合計：** 58（既有 44、新增 14）
 
 ---
 
@@ -356,18 +356,18 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-FR07-01** | FR-07 本文 | 依日期、供應商、食材、單號查詢進貨 | Int | — | 既有 | `int/test_goods_receipts.py::test_fr07_query_filters_pagination_and_historical_options`、`::test_fr07_independent_and_combined_filter_predicates` |
 | **TC-FR09-01** | FR-09 AC1 | 不同批次分列，可依到期日排序 | Int | — | 既有 | `int/test_inventory_queries.py::test_batches_source_sort_depleted_and_history_paging`、`::test_batch_sort_ties_across_page_boundaries` |
 | **TC-FR09-02** | FR-09 AC2 | 批次可連結至來源進貨與相關異動 | Int | — | 既有 | `int/test_inventory_queries.py::test_batches_source_sort_depleted_and_history_paging` |
-| **TC-FR10-03** | FR-10 AC3 | 領用建議回應含每個批次的位置與可用數量 | Int | — | **新增** | 在 `int/test_issues.py` 斷言 `POST /issues/suggestions` 回應欄位 |
+| **TC-FR10-03** | FR-10 AC3 | 領用建議回應含每個批次的位置與可用數量 | Int | — | 既有 | `int/test_issues.py::test_suggestion_lines_carry_batch_location_expiry_and_quantities`（11/29 新增） |
 | **TC-FR13-06** | FR-13（AD-21 決策） | 停用食材不產生低庫存提醒，但其批次仍有效期提醒 | Int | — | 既有 | `int/test_stock_levels.py::test_inactive_ingredient_exposes_flag_for_the_rule` |
 | **TC-FR14-02** | FR-14 本文 | 預警可依狀態與位置篩選 | Int | — | 既有 | `int/test_alerts.py::test_real_stock_matrix_location_and_expiry_order` |
 | **TC-FR14-05** | FR-14 AC3 | 頁面顯示 `generated_at` 更新時間；操作成功後重新取得預警 | Component | — | 既有 | `frontend/src/features/alerts/alerts.test.tsx`（已核對兩項斷言） |
-| **TC-FR14-06** | FR-14 本文 | 預警動作導向領用、報廢、建立進貨單，並帶正確參數 | Component | — | 既有（待核對） | `frontend/src/features/alerts/alerts.test.tsx`；路由見 AD-23 |
+| **TC-FR14-06** | FR-14 本文 | 預警動作導向領用、報廢、建立進貨單，並帶正確參數 | Component | — | 既有 | `frontend/src/features/alerts/alerts.test.tsx`（11/29 補上即期批次領用、報廢連結斷言）；依 AD-23，領用只帶 `ingredient_id`，報廢帶 `batch_id` |
 | **TC-FR16-06** | FR-16（AD-8） | 來源進貨已沖銷的批次不可盤點 | Int | — | 既有 | `int/test_stocktake.py::test_reversed_source_excluded_and_confirmation_rejected` |
 | **TC-FR17-01** | FR-17 AC1 | 依日期、食材、批次、類型、操作者篩選；顯示時間、操作者、來源、增減、前後量、原因、非 FEFO | Int | — | 既有 | `int/test_waste_reports.py::test_each_report_filter_excludes_other_records_and_counts_before_pagination` |
 | **TC-FR18-06** | FR-18（AD-22） | 期間內無異動但期初不為零的食材仍列出 | Unit | R-07 | 既有 | `unit/test_reports.py::test_opening_only_and_cross_period_reversal_balance` |
-| **TC-NFR06-07** | NFR-06 | 參數錯誤（副檔名不是 `.dump`、檔案不存在、缺 `.counts`）時 exit 1，且不碰資料庫 | Ops | R-02 | **新增** | 三個參數化案例 |
-| **TC-NFR06-08** | NFR-06 | 全新 volume（沒有 `alembic_version`）可以還原；還原後 `alembic upgrade head` 正常 | Ops | R-02 | **新增** | 災難復原情境 |
+| **TC-NFR06-07** | NFR-06 | 參數錯誤（副檔名不是 `.dump`、檔案不存在、缺 `.counts`）時 exit 1，且不碰資料庫 | Ops | R-02 | **新增** | 三個參數化案例；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
+| **TC-NFR06-08** | NFR-06 | 全新 volume（沒有 `alembic_version`）可以還原；還原後 `alembic upgrade head` 正常 | Ops | R-02 | **新增** | 災難復原情境；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
 
-**P2 合計：** 19（既有 15、新增 4）
+**P2 合計：** 19（既有 16、新增 3）
 
 ---
 
@@ -376,7 +376,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | 個案 ID | 需求 | 測試內容 | 層級 | 風險 | 狀態 | 對應測試／備註 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **TC-FR08-05** | FR-08 AC3 | 不同食材、不同單位不合併為單一數量 | Int | — | 既有（待核對） | `int/test_inventory_queries.py::test_overview_quantities_and_zero_history`；總覽每列一種食材並帶 `unit` |
-| **TC-NFR06-10** | NFR-06 | `backups/` 被 git 忽略，備份檔不會被 commit | Shell | R-11 | **新增** | `git check-ignore backups/x.dump` exit 0 |
+| **TC-NFR06-10** | NFR-06 | `backups/` 被 git 忽略，備份檔不會被 commit | Shell | R-11 | **新增** | `git check-ignore backups/x.dump` exit 0；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
 | **TC-NFR07-06** | NFR-07（AD-7） | 管理者調整帳號期間，同時的領用延遲變化 | Perf | R-09 | **新增** | 只記錄觀察值，不設門檻；有明顯影響再改 `key_share=True` |
 
 **P3 合計：** 3（既有 1、新增 2）
@@ -393,14 +393,14 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 
 ### 期末前手動執行（12/9～12/12）
 
-- **Ops：** TC-NFR06-01～08、TC-NFR06-10，依「備份還原演練步驟」執行（第 0 步先檢查環境變數）。以 `pytest -m ops` 執行，預設不收集（在 `pyproject.toml` 註冊 marker，`addopts = "-m 'not ops'"`），避免 CI 或開發時誤觸還原。
+- **Ops：** TC-NFR06-01～08、TC-NFR06-10，依「備份還原演練步驟」執行（第 0 步先檢查環境變數）。以 `pytest -m ops` 執行，預設不執行（deselect；在 `pyproject.toml` 註冊 marker，`addopts = "-m 'not ops'"`），避免 CI 或開發時誤觸還原。
 - **Perf：** TC-NFR07-02～06，k6 對本機獨立環境，每個情境 3 分鐘，五個情境加上資料準備約 20～30 分鐘。
 - 兩者的輸出（pytest 輸出、k6 summary JSON、`verify-stock` 輸出）存入測試報告附錄。
 
 ### 人工
 
 - NFR-01 四頁尺寸檢查（不在本計畫範圍，見 CLAUDE.md）。
-- 標「既有（待核對）」的 5 個個案，由各模組負責人看過斷言後更新狀態。
+- 標「既有（待核對）」的個案（原 5 個；TC-FR12-01、TC-FR14-06 已於 11/29 補完，剩 TC-FR06-07、TC-FR08-05、TC-FR15-04），由各模組負責人看過斷言後更新狀態。
 
 ---
 

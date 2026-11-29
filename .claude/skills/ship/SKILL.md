@@ -30,6 +30,9 @@ description: 把目前分支的工作一次收尾：產生 AI 使用紀錄、com
 
 ## 規則
 
+- 使用者輸入 `/ship`，就等於授權這次的 commit、push 與開 PR；`scripts/ship.mjs` 用使用者本人的 git 身分執行，符合 CLAUDE.md「由組員本人 commit 與 push」。
+- 執行前如果有審查（例如 code review）並修正了問題，修完重跑第 3 步的檢查，通過就直接繼續第 4～7 步，不要停下來請使用者再輸入一次 `/ship`，也不要再開第二輪審查。檢查沒過才停下來回報。
+- 分支名稱不符合 `feat/`、`fix/`、`docs/`、`chore/` 加 `<模組>-<簡述>` 時，先停下來請使用者改名，不要自己 `git branch -m`。
 - commit 訊息與 PR 說明**不可以**加任何 AI 署名（Co-Authored-By、Generated with 等）。
 - 不要用 `--force` push，不要改寫已推上去的歷史。
 - push 失敗時不要自己 rebase 或解衝突，把錯誤回報給使用者。
