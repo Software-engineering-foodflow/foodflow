@@ -42,7 +42,7 @@ F-02、F-06、F-12 與 F-15 的 Decimal 項目，已用與 Stack 相同版本（
 
 ### F-01　高｜`StockLedger` 只有規則沒有介面
 
-**單位：** goods_receipt（ChiaJungTien）、issue 與 storage_location（Ken）、waste 與 stocktake（郭明儒）。
+**單位：** goods_receipt（田珈榕）、issue 與 storage_location（黃予岑）、waste 與 stocktake（郭明儒）。
 
 **如何合規卻衝突：** AD-5 只規定 Ledger 必須做到什麼，沒有任何方法簽章。以下寫法都合規，組合起來卻壞掉：
 
@@ -56,7 +56,7 @@ F-02、F-06、F-12 與 F-15 的 Decimal 項目，已用與 Stack 相同版本（
 | 操作時間 | 各模組各呼叫 `clock.now()` | Ledger 自注入 Clock | 同次操作跨午夜時 `waste_record` 與異動落在不同日 |
 | 所在層 | AD-2 要求型別為介面，但結構樹只有 `inventory/ledger.py` | AD-6 說 Ledger 可 `flush`，AD-1 禁止 Service 碰 `sqlalchemy`，Ledger 屬哪層未定 | import-linter 契約寫不出來；C4 若 SQL 在 ledger 內就漏列；Service 單元測試沒有 fake 可用 |
 
-**修法（收緊 AD-5，新增 AD-20）：** 把介面寫進主幹，11/6 由 Ken 連同空實作推上去：
+**修法（收緊 AD-5，新增 AD-20）：** 把介面寫進主幹，11/6 由黃予岑連同空實作推上去：
 
 ```python
 @dataclass(frozen=True)
@@ -109,7 +109,7 @@ requery with populate_existing q = 2.000
 
 ### F-03　高｜`operation_group_id` 與唯一鍵對入庫、沖銷、盤點未定
 
-**單位：** Ken 的 schema × goods_receipt × stocktake × reports。
+**單位：** 黃予岑的 schema × goods_receipt × stocktake × reports。
 
 **如何合規卻衝突：** AD-8 只定了領用與報廢使用 key，但 SRS 第 8 節的「庫存異動」每筆都有「操作群組」。
 
@@ -148,7 +148,7 @@ requery with populate_existing q = 2.000
 
 ### F-05　高｜可用量與低庫存沒有彙總層定義
 
-**單位：** inventory（ChiaJungTien）、alerts（謝文佳）、issue（Ken）。
+**單位：** inventory（田珈榕）、alerts（謝文佳）、issue（黃予岑）。
 
 **如何合規卻衝突：** AD-11 只統一了**單一批次**的效期判定。可用量的合計與低庫存判定由各自的 Repository 實作，因為 AD-4 禁止互相呼叫 Repository。FR-13 卻要求首頁與庫存總覽兩處都顯示同一提醒。分歧點：
 
@@ -164,12 +164,12 @@ requery with populate_existing q = 2.000
 - 新增 `app/domain/stock.py`：`is_low_stock(available, safety)`、`shortfall(available, safety)`，是唯一定義。
 - 新增唯讀共用查詢 `app/db/queries/stock_levels.py`：`stock_level_stmt(today, location_id=None)`，從 `ingredient` LEFT JOIN 批次，回傳實體量、可用量、過期量。AD-4 增列「共用唯讀查詢可被任何 Repository 使用」。
 - 規則：**低庫存一律以全店可用量判定**，不受位置篩選影響。位置篩選只影響顯示的數量；低庫存項目在有位置篩選時，僅在該食材有批次（`remaining > 0`）位於該位置才顯示。
-- `[ASSUMPTION，待 Ken 確認]` 停用食材不產生低庫存提醒，但其批次仍產生效期提醒。SRS 未明文。
+- `[ASSUMPTION，待黃予岑確認]` 停用食材不產生低庫存提醒，但其批次仍產生效期提醒。SRS 未明文。
 - issue 的 `INSUFFICIENT_STOCK.details.available_quantity` 用鎖內候選批次合計，定義相同。
 
 ### F-06　高｜UnitOfWork 與 `get_current_employee` 共用 Session
 
-**單位：** `core/uow.py`（Ken）× auth（謝文佳）。
+**單位：** `core/uow.py`（黃予岑）× auth（謝文佳）。
 
 **如何合規卻衝突：** AD-6 要求同一請求共用 Session，AD-15 要求每個請求由 `get_current_employee` 查資料庫。兩者都走 `get_session`，FastAPI 依賴快取讓它們拿到同一個 Session。查詢觸發 autobegin。接著最直覺的 UoW 實作 `with session.begin():` 會出錯。實測：
 
@@ -258,7 +258,7 @@ class Alert:
 
 ### F-09　中｜非 FEFO 判定：前端需要，但 AD-9 禁止計算
 
-**單位：** 前端 issue × IssueService（同為 Ken，但影響 demo 流程與 B 文件 use case）。
+**單位：** 前端 issue × IssueService（同為黃予岑，但影響 demo 流程與 B 文件 use case）。
 
 **如何合規卻衝突：** `reason` 必填與否取決於「明細量 > 鎖內基準量」，但 AD-9 規定前端不做數量運算，也沒有端點回答「這些明細是否非 FEFO」。前端只能：(a) 違反 AD-9 自行比較；或 (b) 送出後收 422 才知道要填。此外，就算照建議送出，如果其間進了更早到期的新批次，鎖內基準已改變，沒填原因也會收到 422，前端必須能處理。
 
@@ -280,7 +280,7 @@ class Alert:
 
 ### F-10　中｜報表公式與 REVERSAL 歸類
 
-**單位：** reports（郭明儒）× goods_receipt（ChiaJungTien）× waste。
+**單位：** reports（郭明儒）× goods_receipt（田珈榕）× waste。
 
 **如何合規卻衝突：**
 
@@ -361,7 +361,7 @@ C 文件要交這張表，老師也會對照，所以列入中嚴重度。
 
 ### F-15　11/6 骨架必須給出、主幹未定的介面
 
-郭明儒、ChiaJungTien、謝文佳都要在骨架完成當天開工，而 Deferred 把「欄位細節」交給 11/6 的 migration，只有 Ken 看得到。以下每項只要在骨架決定一次，否則就會各做一份：
+郭明儒、田珈榕、謝文佳都要在骨架完成當天開工，而 Deferred 把「欄位細節」交給 11/6 的 migration，只有黃予岑看得到。以下每項只要在骨架決定一次，否則就會各做一份：
 
 | 項目 | 不定的後果 | 建議 |
 | --- | --- | --- |

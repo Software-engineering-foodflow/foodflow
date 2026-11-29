@@ -7,57 +7,57 @@
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：設計
-- 具體工作：撰寫 Epic 5（FEFO 領用，Story 5.1-5.3）合併規格 spec-5-1-5-3-fefo-issue.md，並決定開發分支與 PR 拆分方式
+- 軟工活動：管理
+- 具體工作：決定將落後 main 的 feat/fefo-issue 分支重建，並將 Story 5.1、5.2、5.3 合併為一份 spec／一個 PR 開發。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：執行 /bmad-build，請 AI 調查現有 schema 與前後端慣例後，為 Epic 5 的三個 story 產出一份實作規格
-- AI 產出摘要：spec-5-1-5-3-fefo-issue.md（API、策略模式設計、I/O 矩陣），並重建 feat/fefo-issue 分支
-- 人工判斷與修正：使用者選擇『重建 feat/fefo-issue 分支』而非開新分支；選擇『三個 story 合併成一份 spec、一個 PR』；spec 字數超過建議上限仍核准繼續
+- Prompt 重點：執行 /bmad-build 針對 Epic 5（FEFO 領用）啟動開發流程，請 AI 確認分支與開發範圍。
+- AI 產出摘要：確認後端 schema 已就緒，以 git checkout -B 重建 feat/fefo-issue 分支，並派 subagent 編譯 Epic 5 context。
+- 人工判斷與修正：使用者對「重建分支」與「三個 story 合併一份 spec」兩項皆選擇 AI 建議選項（Recommended）。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：C（架構設計）
+- 對應文件章節：A 專案管理
 - 狀態：待確認
 
 ## 2
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：實作後端 issue 模組：FefoStrategy／ManualStrategy、repository、service、schemas、router
+- 軟工活動：設計
+- 具體工作：撰寫並核准 Story 5.1-5.3（FEFO 領用建議、確認扣庫存、非FEFO原因）技術規格。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：依 spec 實作領用建議與確認扣庫存的後端邏輯
-- AI 產出摘要：app/modules/issue/ 下 strategies、repository(_sqlalchemy)、errors、service、schemas、dependencies、router 等檔案
-- 人工判斷與修正：（待本人補充）
+- Prompt 重點：依 bmad-build step-02，調查既有後端/前端程式碼與架構文件，產出合併三個 story 的規格書。
+- AI 產出摘要：產出 spec-5-1-5-3-fefo-issue.md（約4,500 token），核准後狀態改為 ready-for-dev，並同步 sprint-status.yaml。
+- 人工判斷與修正：使用者在 spec 篇幅超出建議上限的情況下，選擇「批准並繼續」，採用 AI 建議。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：C（軟體設計）
 - 狀態：待確認
 
 ## 3
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：測試
-- 具體工作：撰寫後端 FEFO/Manual 策略與 service 的單元測試，以及領用併發鎖定的整合測試
+- 軟工活動：程式
+- 具體工作：實作後端 issue 模組：FefoStrategy／ManualStrategy、repository、service、schemas、router，並掛載進 main.py。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：依 spec Verification 章節補齊後端測試覆蓋率
-- AI 產出摘要：test_fefo_strategy.py、test_manual_strategy.py、test_issue_service.py、test_issues.py（412 個後端測試通過）
+- Prompt 重點：依核准的 spec 實作 FEFO 建議、鎖批次扣庫存、非FEFO原因驗證等後端邏輯。
+- AI 產出摘要：新增 app/modules/issue/ 下 strategies、repository、service、schemas、router 等檔案，並串接三條 API。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：F（測試報告）
+- 對應文件章節：D（物件設計）
 - 狀態：待確認
 
 ## 4
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：將「開發中」的領用頁換成正式前端頁面（api、hooks、IssuesPage）
+- 軟工活動：除錯
+- 具體工作：修正架構測試 AD-5 把 BatchCandidate 具名參數誤判為寫入批次的問題。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：依現有樣式與元件慣例（如 StorageLocationsPage）實作領用頁
-- AI 產出摘要：features/issue/api.ts、hooks.ts、pages/IssuesPage.tsx
-- 人工判斷與修正：（待本人補充）
+- Prompt 重點：（為實作過程中自行跑測試時發現的錯誤，非使用者另外提出）
+- AI 產出摘要：將 BatchCandidate(remaining_quantity=...) 改為位置參數建構，通過 AD-5 架構測試。
+- 人工判斷與修正：（待本人補充，為 AI 自行發現並修正，非使用者指出）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
@@ -68,43 +68,43 @@
 - 日期：2026-11-08
 - 成員：黃予岑
 - 軟工活動：測試
-- 具體工作：撰寫領用頁前端測試
+- 具體工作：撰寫並執行後端單元測試，涵蓋 FefoStrategy、ManualStrategy、IssueService 邏輯。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：為 IssuesPage 補上元件測試
-- AI 產出摘要：IssuesPage.test.tsx（185 個前端測試通過，含 lint/typecheck/build）
+- Prompt 重點：為新增的排隊策略與服務邏輯補上單元測試。
+- AI 產出摘要：新增 test_fefo_strategy.py、test_manual_strategy.py、test_issue_service.py，共169個單元測試全數通過。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：F（測試報告）
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 6
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：審查
-- 具體工作：同時派出三個審查 subagent（Blind Hunter／Edge Case Hunter／Verification Gap）審查領用功能的完整 diff
-- AI 工具／BMad 技能：Claude Code＋bmad-build（subagent 審查）
-- Prompt 重點：依 step-04-review 流程，對照 spec 與 diff 做盲點、邊界情境與驗證缺口三方審查
-- AI 產出摘要：三份審查報告，合計約 24～30 項發現
-- 人工判斷與修正：（待本人補充，對話中未見使用者親自逐項判斷審查內容，僅見等待與後續彙整）
-- 採用程度：僅參考
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-02.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 軟工活動：測試
+- 具體工作：撰寫後端整合測試（含併發扣庫存情境），並修正等待鎖偵測邏輯誤判。
+- AI 工具／BMad 技能：Claude Code＋bmad-build
+- Prompt 重點：依 Story 2.2 既有併發測試寫法，補上 issue 模組的整合測試。
+- AI 產出摘要：新增 test_issues.py，修正等待鎖偵測條件（改偵測「被任一連線擋住」），整合測試13個通過，後端共412個測試全過。
+- 人工判斷與修正：（待本人補充）
+- 採用程度：直接採用
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 7
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：除錯
-- 具體工作：核實三方審查結果並修正前端 4 個實際錯誤（重複取得建議表格清空、未取消的舊請求、隱藏原因仍送出、錯誤未逐列清除），補齊測試缺口
+- 軟工活動：程式
+- 具體工作：開發前端領用頁（IssuesPage），含 api.ts、hooks.ts、query keys 與路由串接，取代原「開發中」佔位頁。
 - AI 工具／BMad 技能：Claude Code＋bmad-build
-- Prompt 重點：逐項核實 24 項審查發現，修正真正的 bug、駁回其餘項目並記錄理由
-- AI 產出摘要：IssuesPage.tsx 修正、新增後端/前端測試、Review Triage Log 記錄於 spec
+- Prompt 重點：依 spec 與既有頁面樣式慣例（StorageLocationsPage）開發領用頁 UI 與資料串接。
+- AI 產出摘要：新增 features/issue/api.ts、hooks.ts、pages/IssuesPage.tsx，修正表格巢狀 tbody 及重新取得建議未清除舊結果的問題。
 - 人工判斷與修正：（待本人補充）
-- 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 採用程度：小幅修改
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
 - 狀態：待確認
 
@@ -112,60 +112,60 @@
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：文件
-- 具體工作：執行 bmad-walkthrough，產生 FEFO 領用功能的程式碼導覽說明
-- AI 工具／BMad 技能：Claude Code＋bmad-walkthrough
-- Prompt 重點：對已完成的 issue 功能產生定位說明與導覽路徑
-- AI 產出摘要：問題/方案摘要、變更統計（25 檔案、~1,200 行邏輯）、程式碼位置清單
+- 軟工活動：測試
+- 具體工作：撰寫並修正前端領用頁測試（IssuesPage.test.tsx）。
+- AI 工具／BMad 技能：Claude Code＋bmad-build
+- Prompt 重點：為新頁面補齊前端測試，涵蓋建議、確認領用、錯誤顯示等情境。
+- AI 產出摘要：新增 IssuesPage.test.tsx，修正 Select 元件 role 應為 combobox 及表格存在的判斷依據，前端185個測試與lint/typecheck/build全過。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-04.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：C（軟體設計）
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 9
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：測試
-- 具體工作：啟動開發用後端（8000）與前端（5173），確認示範資料與帳號可用，提供手動測試流程
-- AI 工具／BMad 技能：Claude Code
-- Prompt 重點：開啟系統讓使用者實機測試領用功能
-- AI 產出摘要：後端/前端啟動成功、提供 6 步驟測試建議與資料復原方式說明
-- 人工判斷與修正：（待本人補充）
+- 軟工活動：審查
+- 具體工作：派遣 Blind Hunter、Edge Case Hunter、Verification Gap 三個 subagent 審查約24個變更檔案，核實約30項發現並修正4個前端缺陷、補測試缺口。
+- AI 工具／BMad 技能：Claude Code＋bmad-build（三個並行 review subagent）
+- Prompt 重點：依 bmad-build step-04，對完整 diff 同時進行三種角度的程式碼審查。
+- AI 產出摘要：修正「重按取得建議表格變空白」「送出後未取消重新檢查」「改回FEFO後隱藏原因仍送出」「錯誤未逐列清除」等4個前端bug，並補對應測試；後端422個、前端190個測試全過。
+- 人工判斷與修正：（待本人補充，約30項發現與取捨由 AI 自行核實判定，對話中未見使用者直接介入）
 - 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-05.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：F（測試報告）
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-02.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：D（物件設計）
 - 狀態：待確認
 
 ## 10
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：需求
-- 具體工作：澄清使用者對領用紀錄、單位處理、食材選單分類三項的新需求
-- AI 工具／BMad 技能：Claude Code
-- Prompt 重點：使用者實測後提出：領用紀錄要不要做、單位是否不合理（如雞胸肉/白米）、食材選單要加分類
-- AI 產出摘要：三組選項式提問（最近紀錄做法／維持 SRS A2 單位假設／分類篩選＋分組選單）
-- 人工判斷與修正：使用者對三項提問皆選擇 AI 建議選項：領用頁加最近紀錄、維持 A2 改善提示與示範資料、分類篩選＋分組選單
+- 軟工活動：文件
+- 具體工作：將三個審查的判定結果整理進 spec 的 Review Triage Log，並將 spec 狀態更新為 done。
+- AI 工具／BMad 技能：Claude Code＋bmad-build
+- Prompt 重點：依 step-05 彙整審查結果與最終驗證數據，完成 spec 文件收尾。
+- AI 產出摘要：更新 spec-5-1-5-3-fefo-issue.md 的 Review Triage Log 與 status（in-review→done），列出1024×768/1366×768版面待人工確認事項。
+- 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：B（需求分析）
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：C（軟體設計）
 - 狀態：待確認
 
 ## 11
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：後端新增食材分類/效期狀態/低庫存欄位，並將最近領用紀錄依操作分組
-- AI 工具／BMad 技能：Claude Code
-- Prompt 重點：依使用者決定修改 repository/service，回傳分類與狀態資訊、分組最近紀錄
-- AI 產出摘要：repository.py、service.py 修改，GET /issues/ingredients 回傳更多欄位
-- 人工判斷與修正：（待本人補充）
-- 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 軟工活動：審查
+- 具體工作：使用 bmad-walkthrough 向使用者講解 Epic 5（FEFO領用）的問題定義、方案與程式碼變更範圍。
+- AI 工具／BMad 技能：Claude Code＋bmad-walkthrough
+- Prompt 重點：執行 bmad-walkthrough，請 AI 整理並說明本次變更的意圖、位置與規模。
+- AI 產出摘要：產出 walkthrough 說明（25個檔案變更、2個模組、約1,200行邏輯），列出已定案的分支與story合併決策供回顧。
+- 人工判斷與修正：（待本人補充，使用者僅接收說明，對話中未表達意見）
+- 採用程度：僅參考
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-04.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：C（軟體設計）
 - 狀態：待確認
 
 ## 12
@@ -173,13 +173,13 @@
 - 日期：2026-11-08
 - 成員：黃予岑
 - 軟工活動：測試
-- 具體工作：補充後端整合測試：食材選項帶分類/狀態/低庫存、最近領用紀錄分組與排序
+- 具體工作：啟動本機開發環境（後端 uvicorn、前端 vite），確認資料庫 migration 與示範資料，提供手動測試步驟。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：為新增的後端行為補測試覆蓋
-- AI 產出摘要：test_issues.py 新增測試（25 個整合測試通過）
+- Prompt 重點：使用者要求「開啟系統讓我測試」，請 AI 啟動服務並說明操作方式。
+- AI 產出摘要：執行 alembic upgrade head，以 PowerShell 啟動前後端服務，提供 /issues/new 測試流程及還原資料的方式（seed-demo --reset）。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-05.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：F（測試報告）
 - 狀態：待確認
 
@@ -187,105 +187,105 @@
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：前端實作分類篩選＋分組下拉的 IngredientPicker 與 RecentIssues 元件並串接頁面
+- 軟工活動：需求
+- 具體工作：依使用者對「領用紀錄顯示程度」「單位處理」「食材選單分類」三項回饋做出決策。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：依使用者決定改善食材選單與新增最近領用紀錄顯示
-- AI 產出摘要：features/issue/components/IngredientPicker.tsx、RecentIssues.tsx 及 IssuesPage.tsx 串接
-- 人工判斷與修正：（待本人補充）
+- Prompt 重點：使用者回饋領用後應留紀錄、單位不合理（應以公斤/公升等實際計量）、食材應可依分類篩選。
+- AI 產出摘要：AI 分析 SRS 假設 A2 與 Epic 8 範圍，提出三個決策選項並記錄使用者選擇結果。
+- 人工判斷與修正：使用者對「領用紀錄顯示程度」「單位處理方式」「食材選單呈現方式」三項，皆選擇 AI 建議選項（Recommended）。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：B 需求分析
 - 狀態：待確認
 
 ## 14
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：測試
-- 具體工作：更新前端測試以配合新的食材選項格式與最近紀錄顯示
+- 軟工活動：程式
+- 具體工作：實作最近領用紀錄顯示、依分類分組的食材選單、單位小數提示（後端 issue 模組＋前端 IngredientPicker/RecentIssues）。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：修正因元件改版而失敗的測試並補新情境
-- AI 產出摘要：IssuesPage.test.tsx 更新（194 個前端測試通過）
+- Prompt 重點：依上述決策，於領用頁加入最近領用紀錄區塊與分類篩選選單。
+- AI 產出摘要：後端新增食材分類/效期狀態/低庫存欄位與領用紀錄分組查詢；前端新增 IngredientPicker.tsx、RecentIssues.tsx 並串接頁面。
 - 人工判斷與修正：（待本人補充）
-- 採用程度：直接採用
+- 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：F（測試報告）
+- 對應文件章節：D（物件設計）
 - 狀態：待確認
 
 ## 15
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：除錯
-- 具體工作：排查 /api/v1/issues 回 404 的原因，確認為後端熱重載未套用新 router，重啟服務解決
+- 軟工活動：測試
+- 具體工作：補充後端整合測試（分類、效期狀態、低庫存、紀錄分組排序）與前端對應測試。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：（AI 自主排查，非使用者提問）
-- AI 產出摘要：確認 port 8000 的舊程式未重載，重啟 uvicorn 解決
+- Prompt 重點：為新增的分類/紀錄功能補測試覆蓋率。
+- AI 產出摘要：後端新增測試驗證選項帶分類/狀態/低庫存資訊，後端424個、前端194個測試全過，含lint/typecheck/build。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 16
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：需求
-- 具體工作：澄清單位小數顯示/對齊、非FEFO測試方式、異動紀錄更正機制（沖銷）等需求
+- 軟工活動：除錯
+- 具體工作：排查並修正後端熱重載未套用新路由，造成 /issues 回404（應為401）的問題。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：使用者回饋單位小數易看錯、找不到非FEFO測試方式、紀錄填錯無法修改刪除
-- AI 產出摘要：說明 AD-5 異動只能新增、提出沖銷機制與整數單位限制兩組選項式提問
-- 人工判斷與修正：使用者決定『現在做沖銷領用』；整數單位限制選擇『只改顯示不擋輸入』，未採用 AI 推薦的『後端共用規則擋小數』
-- 採用程度：小幅修改
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：B（需求分析）
+- Prompt 重點：（AI自行發現API行為異常並排查，過程未見使用者介入）
+- AI 產出摘要：確認 uvicorn --reload 只在首次修改 repository.py 時觸發，之後改 router 未重新載入；重啟後端服務解決。
+- 人工判斷與修正：（待本人補充）
+- 採用程度：直接採用
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：D（物件設計）
 - 狀態：待確認
 
 ## 17
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：後端實作整數單位提示規則 units.py 與領用沖銷（reversal）邏輯
+- 軟工活動：需求
+- 具體工作：依使用者對單位小數顯示、版面對齊、如何測試非FEFO、紀錄無法修改刪除等回饋做出決策（新增沖銷領用、雞蛋整數限制方式）。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：依使用者決定實作沖銷與整數單位提示
-- AI 產出摘要：app/domain/units.py 新增、service.py/router.py 整合沖銷功能
-- 人工判斷與修正：（待本人補充）
-- 採用程度：直接採用
+- Prompt 重點：使用者指出雞蛋等計數單位不應有小數、小數顯示易誤看、需要對齊，且填錯領用無法更正。
+- AI 產出摘要：AI 說明架構 AD-5「異動只能新增」限制，提出以「沖銷」反向紀錄更正，並就整數單位限制提出三個選項，記錄使用者選擇結果。
+- 人工判斷與修正：使用者對「沖銷領用」選擇 AI 建議選項；但對「雞蛋整數限制」選擇「只改顯示不擋輸入」而非 AI 建議的「後端共用規則擋小數」（註：後續 AI 實作仍加入後端驗證規則，與此選擇是否一致待本人確認）。
+- 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：B 需求分析
 - 狀態：待確認
 
 ## 18
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：測試
-- 具體工作：補充沖銷與整數單位限制的後端單元/整合測試
+- 軟工活動：程式
+- 具體工作：實作沖銷領用功能（StockLedger.reverse串接API與前端確認流程）與整數單位共用驗證規則 app/domain/units.py，並新增數量顯示元件 Quantity.tsx。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：為新增的沖銷與單位規則補測試覆蓋
-- AI 產出摘要：test_issue_service.py、test_issues.py 新增測試（445 個後端測試通過）
+- Prompt 重點：依決策實作沖銷領用與單位限制，並改善小數顯示易誤看的問題。
+- AI 產出摘要：新增 units.py 共用整數單位驗證規則、沖銷領用 API 與前端「沖銷」按鈕流程，新增 Quantity.tsx 統一數量顯示格式（去除多餘0、淡化小數部分）。
 - 人工判斷與修正：（待本人補充）
-- 採用程度：直接採用
+- 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：F（測試報告）
+- 對應文件章節：D（物件設計）
 - 狀態：待確認
 
 ## 19
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：前端實作 Quantity 數量顯示元件（淡化多餘小數）與沖銷操作 UI
+- 軟工活動：測試
+- 具體工作：補充沖銷領用與整數單位限制的後端單元/整合測試，以及前端數量顯示與沖銷流程測試。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：改善小數顯示易誤看問題，並提供沖銷按鈕/確認流程
-- AI 產出摘要：shared/ui/Quantity.tsx 新增，IngredientPicker/RecentIssues/IssuesPage 套用並串接沖銷 API
+- Prompt 重點：為新功能（沖銷、整數單位驗證、數量顯示）補測試。
+- AI 產出摘要：後端新增沖銷與整數單位測試，445個測試通過；修正前端因顯示格式變動產生的測試失敗，並排查jsdom下Textarea autosize相容性問題，205個測試通過。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 20
@@ -293,10 +293,10 @@
 - 日期：2026-11-08
 - 成員：黃予岑
 - 軟工活動：除錯
-- 具體工作：修正前端測試在 jsdom 環境下因 Textarea autosize 失敗的問題，並排查/重啟後端沖銷路由 405 問題
+- 具體工作：排查並修正後端熱重載卡在舊程式碼，造成沖銷路由回405的問題。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：（AI 自主排查測試失敗與服務異常原因）
-- AI 產出摘要：Textarea 改固定行數、調整測試查詢節點；重啟 uvicorn 解決熱重載未生效
+- Prompt 重點：（AI自行發現沖銷API異常並排查，過程未見使用者介入）
+- AI 產出摘要：確認熱重載未生效，重新啟動後端服務後確認沖銷路由可正常回應。
 - 人工判斷與修正：（待本人補充）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
@@ -307,29 +307,29 @@
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：新增多批次示範食材資料，並參考儲存位置頁為領用頁加上進場/互動動畫
+- 軟工活動：需求
+- 具體工作：依使用者對「示範資料無法測出非FEFO」「選單切換分類會關閉」「缺少進場/互動動畫」的回饋做出決策，同意重灌開發資料庫。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：使用者要求補可測非FEFO情境的示範資料，並為可點擊元件與進頁加動畫
-- AI 產出摘要：cli.py seed 資料調整（5 項食材雙批次）、issue.module.css、motion.ts 及頁面套用，重灌開發資料庫
-- 人工判斷與修正：使用者同意重灌開發資料庫（seed-demo --reset）套用新示範資料
+- Prompt 重點：使用者指出「不會有非FEFO情況」的說明文字可拿掉、示範資料無法重現該情境、選單互動與動畫需改善。
+- AI 產出摘要：AI 說明需重灌資料庫才能產生多批次示範資料，列出影響範圍（會清除既有測試紀錄）供確認。
+- 人工判斷與修正：使用者指出「不會有非FEFO情況」的提示文字不需要、示範資料無法重現非FEFO情境、選單切換分類會意外關閉、缺少進場與互動動畫，並同意重灌開發資料庫（會清除既有測試紀錄）。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 對應文件章節：B 需求分析
 - 狀態：待確認
 
 ## 22
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：除錯
-- 具體工作：修正食材選單切換分類時會自動關閉的問題，經三輪嘗試，最終以 Playwright 實機測試找出為 Chip radio 焦點轉移所致並徹底解決，同時修正輸入框對齊高度
+- 軟工活動：程式
+- 具體工作：修改示範資料種子（增加5種多批次食材）、新增食材選單分類保持開啟機制（第一版）、頁面進場與互動動畫（issue.module.css、motion.ts），並重灌開發資料庫。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：使用者多次回報『選單還是會關閉』，要求修正且與需要數量欄位對齊
-- AI 產出摘要：第一次改用 Mantine Combobox 自組（未解決）；第二次將分類移進清單內（仍未解決）；第三次改分類按鈕為一般 button 並用 Playwright 驗證根因、修正對齊高度
-- 人工判斷與修正：使用者兩次回報『還是不行／沒做到』，否決前兩次修正方案，直到第三次才確認解決
+- Prompt 重點：參考儲存位置頁的動畫寫法為領用頁加上動畫；調整示範資料使多種食材有兩個以上可用批次。
+- AI 產出摘要：修改 app/cli.py 示範資料種子，新增 issue.module.css、motion.ts，調整 IngredientPicker 分類點擊邏輯（第一版嘗試以阻止失焦維持清單開啟），重灌後五種食材各有兩批次。
+- 人工判斷與修正：（待本人補充）
 - 採用程度：大幅修改
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-10.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
 - 狀態：待確認
 
@@ -337,28 +337,73 @@
 
 - 日期：2026-11-08
 - 成員：黃予岑
-- 軟工活動：程式
-- 具體工作：調整示範資料單位：白米改為「袋」、鮭魚片改為「包」並重灌開發資料庫
+- 軟工活動：測試
+- 具體工作：補充分類篩選、單批次情境與動畫相關的前端測試。
 - AI 工具／BMad 技能：Claude Code
-- Prompt 重點：使用者要求白米按實際進貨/領用習慣改用「袋」而非維持公斤
-- AI 產出摘要：cli.py 示範資料調整（白米約20公斤/袋、鮭魚片約1公斤/包），重灌資料庫
-- 人工判斷與修正：使用者否決 AI 原先建議（白米維持公斤），要求改用「袋」計量
+- Prompt 重點：為選單分類保持開啟與單批次時不顯示提示的行為補測試。
+- AI 產出摘要：新增/修改22項測試全數通過，後端446個、前端207個測試與lint/typecheck/build全過。
+- 人工判斷與修正：（待本人補充）
 - 採用程度：小幅修改
-- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：D（物件設計）
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：E（測試計畫）
 - 狀態：待確認
 
 ## 24
 
 - 日期：2026-11-08
 - 成員：黃予岑
+- 軟工活動：除錯
+- 具體工作：使用者回報選單切換分類仍會關閉（上一版未修正成功），排查根因為 Chip 元件點擊造成輸入框失焦，改以 Mantine Combobox 自組元件將分類按鈕併入下拉清單內解決。
+- AI 工具／BMad 技能：Claude Code
+- Prompt 重點：使用者回報「3.沒做到，選單還是會關閉」，要求重新排查並修正。
+- AI 產出摘要：重寫 IngredientPicker.tsx，改用 Combobox 將分類按鈕放進下拉清單頂端，點分類不再觸發清單關閉；修正因文字查詢造成測試誤判的斷言方式（改用 aria-describedby）。
+- 人工判斷與修正：使用者回報「3.沒做到，選單還是會關閉」，指出前次修正未成功，要求重新排查根因。
+- 採用程度：小幅修改
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：D（物件設計）
+- 狀態：待確認
+
+## 25
+
+- 日期：2026-11-08
+- 成員：黃予岑
+- 軟工活動：程式
+- 具體工作：依使用者意見將白米、鮭魚片的計量單位改為「袋」「包」（原為公斤），並重灌開發資料庫。
+- AI 工具／BMad 技能：Claude Code
+- Prompt 重點：使用者指出以中小餐廳規模，白米、鮭魚片應以袋/包等實際進貨單位計量，而非直接用公斤量秤。
+- AI 產出摘要：修改 app/cli.py 示範資料，白米改為每袋約20公斤（3袋+2袋）、鮭魚片改為每包約1公斤，重灌後庫存核對通過，後端446個、前端208個測試全過。
+- 人工判斷與修正：使用者具體指出白米、鮭魚片單位不合理（中小餐廳規模應以袋/包計量），並同意 AI 建議重灌資料庫。
+- 採用程度：小幅修改
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：D（物件設計）
+- 狀態：待確認
+
+## 26
+
+- 日期：2026-11-08
+- 成員：黃予岑
+- 軟工活動：除錯
+- 具體工作：使用者再次回報選單仍會關閉且需與「需要數量」欄位對齊，以 Playwright 在本機 Chrome 實際操作排查根因並修正。
+- AI 工具／BMad 技能：Claude Code（搭配本機 Playwright 除錯腳本）
+- Prompt 重點：使用者回報「選單那個還是不行」並要求與數量欄對齊，要求 AI 不只靠單元測試驗證。
+- AI 產出摘要：找出根因為 Chip（label+radio）點擊造成瀏覽器焦點轉移無法被阻止，改用一般按鈕；修正食材框高度與「取得建議」按鈕對齊問題；以 Playwright 實際於本機 Chrome 驗證換分類、選食材、捲動頁面皆正常。
+- 人工判斷與修正：使用者再次回報選單仍會關閉，並要求與「需要數量」欄位對齊，促使 AI 以 Playwright 於真實瀏覽器重現並定位根因，而非僅依賴單元測試判斷。
+- 採用程度：直接採用
+- 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-10.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
+- 對應文件章節：D（物件設計）
+- 狀態：待確認
+
+## 27
+
+- 日期：2026-11-08
+- 成員：黃予岑
 - 軟工活動：管理
-- 具體工作：執行 /ship 流程：跑完整後端/前端檢查後，準備產生 AI 使用紀錄、commit、push 並開 PR
+- 具體工作：執行 /ship 流程完成最終檢查、commit、push 並建立 PR #19。
 - AI 工具／BMad 技能：Claude Code＋ship skill
-- Prompt 重點：執行 /ship，請 AI 依流程完成上線前檢查與送出 PR
-- AI 產出摘要：確認後端446個/前端208個測試、lint、build 全部通過，依 ship 腳本準備 PR 說明文字
-- 人工判斷與修正：（待本人補充，對話於 ship 腳本執行中中斷，未見最終結果）
+- Prompt 重點：使用者輸入 /ship，請 AI 完成送出流程。
+- AI 產出摘要：確認分支與未commit變更、執行全專案測試（後端446個、前端208個）後，以使用者帳號commit並push，開立PR #19，並產出AI使用紀錄草稿 docs/ai-evidence/20261108-mintguesss-35da92f7/rows.md 待使用者補充確認。
+- 人工判斷與修正：（待本人補充，/ship 由使用者觸發指令，過程未見其他明確人工修正）
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-11.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
-- 對應文件章節：A（專案管理）
+- 對應文件章節：A 專案管理
 - 狀態：待確認

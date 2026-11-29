@@ -28,8 +28,9 @@
 | 2026-11-08 17:26 | 黃予岑 | feat/fefo-issue | <task-notification> | 11 | [20261108-mintguesss-35da92f7](20261108-mintguesss-35da92f7/) |
 | 2026-11-08～11-09 | 謝文佳 | feat/master-data-fr03-fr04 | FR-03／04 食材分類、食材與供應商實作及驗收 | 15 | [20261108-user-01a1bb95](20261108-user-01a1bb95/) |
 | 2026-11-09 13:08 | ChiaJungTien | feat/goods-receipt | B 圖表排版、內容核對與泳道圖（待確認） | 18 | [20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49](20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/) |
-| 2026-11-09 13:47 | 黃予岑 | docs/c-final | <pasted_content id="be60"> | 7 | [20261109-mintguesss-511b588d](20261109-mintguesss-511b588d/) |
-| 2026-11-09 14:12 | 黃予岑 | feat/backup | 核准並繼續 | 9 | [20261109-mintguesss-98f47363](20261109-mintguesss-98f47363/) |
+| 2026-11-09 13:47 | 黃予岑 | main | <pasted_content id="be60"> | 8 | [20261109-mintguesss-511b588d](20261109-mintguesss-511b588d/) |
+| 2026-11-09 14:12 | 黃予岑 | chore/merge-chiajungtien | 核准並繼續 | 10 | [20261109-mintguesss-98f47363](20261109-mintguesss-98f47363/) |
 | 2026-11-09 21:01 | ChiaJungTien | feat/goods-receipt | 全系統泳道圖、B 文件第三至第五章與 main 同步（補充） | 4 | [20261109-chiajungtien-b-system-swimlane-report-01a1ac49](20261109-chiajungtien-b-system-swimlane-report-01a1ac49/) |
 | 2026-11-09 21:01 | 謝文佳 | feat/alerts-expiry-low-stock | FR-12～14 效期與低庫存預警實作及驗收 | 9 | [20261109-user-01a1c066](20261109-user-01a1c066/) |
 | 2026-11-12～11-13 | ChiaJungTien | docs/b-d-diagrams-20261113 | B／D 文件、整合類別圖、循序圖與八大模組局部圖（已確認） | 12 | [20261113-chiajungtien-b-d-diagrams-01a1ac49](20261113-chiajungtien-b-d-diagrams-01a1ac49/) |
+| 2026-11-23 00:15 | 黃予岑 | docs/test-plan-e | 測試範圍要涵蓋所有 FR，以及 NFR-06 備份還原、NFR-07 負載測試。… | 13 | [20261123-mintguesss-7d7ecf31](20261123-mintguesss-7d7ecf31/) |
