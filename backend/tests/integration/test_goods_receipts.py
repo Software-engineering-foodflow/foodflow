@@ -21,6 +21,7 @@ from app.db.models import (
     Ingredient,
     InventoryBatch,
     InventoryTransaction,
+    ReceiptApproval,
     StorageLocation,
     Supplier,
 )
@@ -42,7 +43,7 @@ URL = "/api/v1/goods-receipts"
 
 @pytest.fixture
 def data(session):
-    employee = add_employee(session)
+    employee = add_employee(session, role=EmployeeRole.ADMIN)
     supplier = Supplier(name="供應商", is_active=True)
     session.add(supplier)
     ingredient = add_ingredient(session)
@@ -138,7 +139,7 @@ def test_bigint_max_is_accepted_and_unknown_ids_are_controlled(client, data):
         assert response.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
-@pytest.mark.parametrize("role", [EmployeeRole.ADMIN, EmployeeRole.STAFF])
+@pytest.mark.parametrize("role", [EmployeeRole.ADMIN])
 def test_two_lines_atomic_confirmation_and_replay(client, data, session, role):
     session.get(Employee, data["employee"]).role = role
     session.commit()
@@ -383,6 +384,7 @@ def test_edit_and_confirm_serialize_after_stale_read(client, data, session, firs
                 else:
                     handler.update(
                         draft["id"],
+                        operator_id=data["employee"],
                         supplier_id=data["supplier"],
                         receipt_date=TODAY,
                         items=[
@@ -548,6 +550,8 @@ def test_fr07_any_followup_blocks_even_restored_quantity(client, data, session, 
 
 
 def test_fr07_reverse_permissions_reason_and_state(client, data, session):
+    session.get(Employee, data["employee"]).role = EmployeeRole.STAFF
+    session.commit()
     receipt = client.post(URL, json=body(data)).json()
     url = f"{URL}/{receipt['id']}/reverse"
     assert client.post(url, json={"reason": "更正"}).status_code == 403
@@ -618,6 +622,343 @@ def test_fr07_simultaneous_reverse_with_stale_reads(client, data, session):
             list(executor.map(lambda _: reverse(), range(2))) == [GoodsReceiptStatus.REVERSED] * 2
         )
     assert count(session, InventoryTransaction) == 4
+
+
+def switch_employee(client, employee_id):
+    client.cookies.set(get_settings().auth_cookie_name, make_token(employee_id))
+
+
+def test_staff_receipt_freeze_rejection_resubmit_and_approval(client, data, session):
+    staff = add_employee(session)
+    session.commit()
+    switch_employee(client, staff.id)
+    draft = client.post(URL, json=body(data)).json()
+    path = f"{URL}/{draft['id']}"
+    assert draft["requires_approval"] is True
+    assert client.post(path + "/confirm").status_code == 403
+    submitted = client.post(path + "/submit")
+    assert submitted.status_code == 200, submitted.text
+    approval = submitted.json()["approvals"][0]
+    assert approval["requested_by_id"] == staff.id
+    assert approval["snapshot"]["items"][0]["quantity"] == "2.125"
+    assert count(session, InventoryBatch) == count(session, InventoryTransaction) == 0
+    review = path + f"/approvals/{approval['id']}/review"
+    assert client.post(review, json={"approve": True}).status_code == 403
+    for employee_id in [staff.id, data["employee"]]:
+        switch_employee(client, employee_id)
+        assert client.patch(path, json=body(data)).status_code == 409
+        assert client.delete(path).status_code == 409
+        assert client.post(path + "/submit").status_code == 409
+        assert client.post(path + "/confirm").status_code in (403, 409)
+    assert client.get(URL, params={"approval_type": "RECEIPT"}).json()["total"] == 1
+    assert client.post(review, json={"approve": False, "reason": "  "}).status_code == 422
+    rejected = client.post(review, json={"approve": False, "reason": "  請修正數量  "})
+    assert rejected.status_code == 200, rejected.text
+    assert rejected.json()["approvals"][0]["review_reason"] == "請修正數量"
+    assert client.get(URL, params={"approval_type": "RECEIPT"}).json()["total"] == 0
+    switch_employee(client, staff.id)
+    assert client.delete(path).status_code == 409
+    assert client.patch(path, json=body(data, items=[item(data, quantity="3")])).status_code == 200
+    second = client.post(path + "/submit").json()["approvals"][-1]
+    assert second["id"] != approval["id"]
+    switch_employee(client, data["employee"])
+    assert client.post(review, json={"approve": True}).status_code == 409
+    approved = client.post(path + f"/approvals/{second['id']}/review", json={"approve": True})
+    assert approved.status_code == 200, approved.text
+    assert approved.json()["status"] == "CONFIRMED"
+    history = approved.json()["approvals"]
+    assert [row["status"] for row in history] == ["REJECTED", "APPROVED"]
+    assert history[-1]["reviewed_by_id"] == data["employee"]
+    assert (
+        client.post(path + f"/approvals/{second['id']}/review", json={"approve": True}).status_code
+        == 409
+    )
+    session.expire_all()
+    tx = session.scalars(select(InventoryTransaction)).one()
+    assert tx.quantity_delta == Decimal("3") and tx.operator_id == data["employee"]
+
+
+def test_staff_edit_of_admin_draft_requires_approval(client, data, session):
+    draft = client.post(URL, json=body(data)).json()
+    assert draft["requires_approval"] is False
+    staff = add_employee(session)
+    session.commit()
+    switch_employee(client, staff.id)
+    path = f"{URL}/{draft['id']}"
+    assert client.patch(path, json=body(data)).json()["requires_approval"] is True
+    switch_employee(client, data["employee"])
+    assert client.post(path + "/confirm").status_code == 403
+    assert client.post(path + "/submit").status_code == 200
+    assert count(session, InventoryBatch) == 0
+
+
+def test_staff_reversal_request_reject_resubmit_and_approve(client, data, session):
+    receipt = confirmed_admin(client, data, session)
+    staff = add_employee(session)
+    session.commit()
+    switch_employee(client, staff.id)
+    path = f"{URL}/{receipt['id']}"
+    assert client.post(path + "/reverse", json={"reason": "更正"}).status_code == 403
+    assert client.post(path + "/reversal-requests", json={"reason": "  "}).status_code == 422
+    requested = client.post(path + "/reversal-requests", json={"reason": "  進貨數量誤登  "})
+    assert requested.status_code == 200, requested.text
+    approval = requested.json()["approvals"][-1]
+    assert requested.json()["status"] == "CONFIRMED"
+    assert count(session, InventoryTransaction) == 2
+    switch_employee(client, data["employee"])
+    assert client.post(path + "/reverse", json={"reason": "直接沖銷"}).status_code == 409
+    assert client.get(URL, params={"approval_type": "REVERSAL"}).json()["total"] == 1
+    review = path + f"/approvals/{approval['id']}/review"
+    assert (
+        client.post(review, json={"approve": False, "reason": "請確認來源"}).json()["status"]
+        == "CONFIRMED"
+    )
+    switch_employee(client, staff.id)
+    second = client.post(path + "/reversal-requests", json={"reason": "已確認需更正"}).json()[
+        "approvals"
+    ][-1]
+    switch_employee(client, data["employee"])
+    approved = client.post(path + f"/approvals/{second['id']}/review", json={"approve": True})
+    assert approved.status_code == 200, approved.text
+    assert approved.json()["status"] == "REVERSED"
+    session.expire_all()
+    transactions = session.scalars(
+        select(InventoryTransaction).where(InventoryTransaction.type == TransactionType.REVERSAL)
+    ).all()
+    assert len(transactions) == 2
+    assert {tx.operator_id for tx in transactions} == {data["employee"]}
+    assert {tx.reason for tx in transactions} == {"已確認需更正"}
+    assert {row["requested_by_id"] for row in approved.json()["approvals"]} == {staff.id}
+
+
+@pytest.mark.parametrize("kind", ["supplier", "ingredient", "location", "expiry"])
+def test_receipt_approval_revalidates_before_stock_and_leaves_pending(
+    client, data, session, app, kind
+):
+    draft = client.post(
+        URL, json=body(data, items=[item(data, expiry_date=TODAY.isoformat())])
+    ).json()
+    path = f"{URL}/{draft['id']}"
+    approval = client.post(path + "/submit").json()["approvals"][-1]
+    if kind == "expiry":
+        app.dependency_overrides[get_clock] = lambda: FixedClock(NOW + timedelta(days=1))
+        client.cookies.set(
+            get_settings().auth_cookie_name,
+            make_token(data["employee"], expires_at=NOW + timedelta(days=2)),
+        )
+    else:
+        model = {"supplier": Supplier, "ingredient": Ingredient, "location": StorageLocation}[kind]
+        session.get(model, data[kind]).is_active = False
+        session.commit()
+    response = client.post(path + f"/approvals/{approval['id']}/review", json={"approve": True})
+    assert response.status_code == 422, response.text
+    assert count(session, InventoryBatch) == count(session, InventoryTransaction) == 0
+    assert client.get(path).json()["approvals"][-1]["status"] == "PENDING"
+
+
+def test_reversal_approval_revalidates_later_stock_operations(client, data, session):
+    from tests.integration.factories import op_for
+
+    receipt = confirmed_admin(client, data, session)
+    path = f"{URL}/{receipt['id']}"
+    approval = client.post(path + "/reversal-requests", json={"reason": "誤登"}).json()[
+        "approvals"
+    ][-1]
+    ledger = SqlAlchemyStockLedger(session)
+    batch = ledger.lock_batches([receipt["items"][0]["batch_id"]])[0]
+    ledger.deduct(batch, Decimal("1"), TransactionType.ISSUE, op_for(data["employee"]))
+    session.commit()
+    response = client.post(path + f"/approvals/{approval['id']}/review", json={"approve": True})
+    assert response.status_code == 422, response.text
+    assert count(session, InventoryTransaction) == 3
+    assert client.get(path).json()["approvals"][-1]["status"] == "PENDING"
+
+
+def test_receipt_approval_second_line_failure_rolls_back_decision_and_stock(
+    client, data, session, monkeypatch
+):
+    draft = client.post(URL, json=body(data, items=[item(data)] * 2)).json()
+    path = f"{URL}/{draft['id']}"
+    approval = client.post(path + "/submit").json()["approvals"][-1]
+    original = SqlAlchemyStockLedger.receive
+    calls = []
+
+    def failing(self, line, operation):
+        result = original(self, line, operation)
+        calls.append(result)
+        if len(calls) == 2:
+            raise DomainError(ErrorCode.STATE_CONFLICT, "第二筆失敗")
+        return result
+
+    monkeypatch.setattr(SqlAlchemyStockLedger, "receive", failing)
+    response = client.post(path + f"/approvals/{approval['id']}/review", json={"approve": True})
+    assert response.status_code == 409
+    assert count(session, InventoryBatch) == count(session, InventoryTransaction) == 0
+    stored = client.get(path).json()
+    assert stored["status"] == "DRAFT"
+    assert stored["approvals"][-1]["status"] == "PENDING"
+    assert stored["approvals"][-1]["reviewed_at"] is None
+
+
+@pytest.mark.parametrize("reversal", [False, True])
+def test_two_admins_review_same_application_once_after_stale_reads(client, data, session, reversal):
+    other = add_employee(session, role=EmployeeRole.ADMIN)
+    session.commit()
+    receipt = (
+        confirmed_admin(client, data, session)
+        if reversal
+        else client.post(URL, json=body(data, items=[item(data)] * 2)).json()
+    )
+    path = f"{URL}/{receipt['id']}"
+    requested = client.post(
+        path + ("/reversal-requests" if reversal else "/submit"),
+        json={"reason": "更正"} if reversal else None,
+    ).json()
+    approval_id = requested["approvals"][-1]["id"]
+    barrier = Barrier(2)
+
+    def review(operator_id):
+        with get_session_factory()() as connection:
+            handler = service(connection)
+            handler.get(receipt["id"])
+            barrier.wait(10)
+            try:
+                handler.review(receipt["id"], approval_id, operator_id=operator_id, approve=True)
+                return "ok"
+            except DomainError as failure:
+                return failure.code
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        outcomes = list(executor.map(review, [data["employee"], other.id]))
+    assert sorted(outcomes) == sorted(["ok", ErrorCode.STATE_CONFLICT])
+    assert count(session, InventoryTransaction) == (4 if reversal else 2)
+    session.expire_all()
+    approved = session.get(ReceiptApproval, approval_id)
+    assert approved.status.value == "APPROVED" and approved.reviewed_by_id in (
+        data["employee"],
+        other.id,
+    )
+
+
+def test_reversal_approval_second_line_failure_rolls_back_decision_and_stock(
+    client, data, session, monkeypatch
+):
+    receipt = confirmed_admin(client, data, session)
+    path = f"{URL}/{receipt['id']}"
+    approval = client.post(path + "/reversal-requests", json={"reason": "更正"}).json()[
+        "approvals"
+    ][-1]
+    original = SqlAlchemyStockLedger.reverse
+    calls = []
+
+    def failing(self, transaction, operation):
+        result = original(self, transaction, operation)
+        calls.append(result.id)
+        if len(calls) == 2:
+            raise DomainError(ErrorCode.STATE_CONFLICT, "第二筆沖銷失敗")
+        return result
+
+    monkeypatch.setattr(SqlAlchemyStockLedger, "reverse", failing)
+    response = client.post(path + f"/approvals/{approval['id']}/review", json={"approve": True})
+    assert response.status_code == 409
+    session.expire_all()
+    assert count(session, InventoryTransaction) == 2
+    assert all(
+        batch.remaining_quantity == batch.initial_quantity
+        for batch in session.scalars(select(InventoryBatch))
+    )
+    stored = client.get(path).json()
+    assert stored["status"] == "CONFIRMED" and stored["reversed_at"] is None
+    history = stored["approvals"][-1]
+    assert history["status"] == "PENDING"
+    assert history["reviewed_by_id"] is history["reviewed_at"] is history["review_reason"] is None
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("submit", "update"),
+        ("update", "submit"),
+        ("submit", "delete"),
+        ("delete", "submit"),
+        ("submit", "submit"),
+    ],
+)
+def test_submission_serializes_with_draft_writes(client, data, session, first, second):
+    receipt = client.post(URL, json=body(data)).json()
+    locked, release, waiting = Event(), Event(), Event()
+
+    class HoldingRepository(SqlAlchemyGoodsReceiptRepository):
+        def lock(self, receipt_id):
+            result = super().lock(receipt_id)
+            locked.set()
+            assert release.wait(10)
+            return result
+
+    class WaitingRepository(SqlAlchemyGoodsReceiptRepository):
+        def lock(self, receipt_id):
+            waiting.set()
+            return super().lock(receipt_id)
+
+    def action(kind, repository_type):
+        with get_session_factory()() as connection:
+            handler = GoodsReceiptService(
+                repository_type(connection),
+                SqlAlchemyStockLedger(connection),
+                SqlAlchemyUnitOfWork(connection),
+                FixedClock(NOW),
+            )
+            handler.get(receipt["id"])
+            try:
+                if kind == "update":
+                    handler.update(
+                        receipt["id"],
+                        supplier_id=data["supplier"],
+                        receipt_date=TODAY,
+                        items=[
+                            ReceiptItemInput(
+                                id=receipt["items"][0]["id"],
+                                ingredient_id=data["ingredient"],
+                                quantity=Decimal("3"),
+                                expiry_date=TODAY + timedelta(days=30),
+                                location_id=data["location"],
+                            )
+                        ],
+                        operator_id=data["employee"],
+                    )
+                else:
+                    getattr(handler, kind)(receipt["id"], operator_id=data["employee"])
+                return "ok"
+            except DomainError as failure:
+                return failure.code
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        leading = executor.submit(action, first, HoldingRepository)
+        assert locked.wait(10)
+        following = executor.submit(action, second, WaitingRepository)
+        try:
+            assert waiting.wait(10)
+        finally:
+            release.set()
+        assert leading.result(10) == "ok"
+        expected = (
+            "ok"
+            if first == "update"
+            else (ErrorCode.NOT_FOUND if first == "delete" else ErrorCode.STATE_CONFLICT)
+        )
+        assert following.result(10) == expected
+    session.expire_all()
+    if first == "delete":
+        assert count(session, GoodsReceipt) == count(session, ReceiptApproval) == 0
+    else:
+        stored = client.get(f"{URL}/{receipt['id']}").json()
+        assert len(stored["approvals"]) == 1
+        snapshot = stored["approvals"][0]["snapshot"]["items"][0]
+        assert Decimal(snapshot["quantity"]) == (
+            Decimal("3") if first == "update" else Decimal("2.125")
+        )
+        assert Decimal(stored["items"][0]["quantity"]) == Decimal(snapshot["quantity"])
+    assert count(session, InventoryBatch) == count(session, InventoryTransaction) == 0
 
 
 @pytest.mark.parametrize("first", ["reverse", "deduct"])

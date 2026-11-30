@@ -37,3 +37,4 @@
 | 2026-11-29 20:11 | 黃予岑 | test/f-ken-cases | 依據 _bmad-output/test-artifacts/test-desi… | 3 | [20261129-mintguesss-ecdc4e25](20261129-mintguesss-ecdc4e25/) |
 | 2026-11-30 10:32 | 黃予岑 | docs/test-report-backup-drill | <pasted_content id="ec0e"> | 2 | [20261130-mintguesss-295cf2d1](20261130-mintguesss-295cf2d1/) |
 | 2026-11-30 10:45 | 黃予岑 | docs/test-report-backup-drill | /ship-pr | 1 | [20261130-mintguesss-7fd63878](20261130-mintguesss-7fd63878/) |
+| 2026-11-30 | ChiaJungTien | feat/goods-receipt-approval | 庫存介面、進貨審核及最新 main 整合（依明確指示與驗證整理） | 摘要 | [20261130-chiajungtien-receipt-approval](20261130-chiajungtien-receipt-approval/) |

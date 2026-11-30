@@ -51,7 +51,7 @@ describe("router", () => {
     renderApp(routes.inventory);
     expect(await screen.findByRole("heading", { level: 1, name: "庫存" })).toBeTruthy();
     expect(screen.getByRole("textbox", { name: "食材名稱" })).toBeTruthy();
-    expect(screen.getByText(/低庫存依全店可用量判定/)).toBeTruthy();
+    expect(screen.getByText(/低庫存依全店未過期數量判定/)).toBeTruthy();
   });
 
   it("still mounts the employee page", async () => {

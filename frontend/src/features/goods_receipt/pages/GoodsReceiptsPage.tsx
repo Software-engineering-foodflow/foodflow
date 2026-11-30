@@ -5,10 +5,13 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from "reac
 
 import { routes } from "../../../shared/routes";
 import { PageHeader } from "../../../shared/ui/PageHeader";
-import { ApiError, useConfirmReceipt, useDeleteReceipt, useReceipt, useReceiptOptions, useSaveReceipt, type Draft, type Option, type Receipt } from "../hooks";
+import { useCurrentEmployee } from "../../auth/hooks";
+import { ApiError, useConfirmReceipt, useSubmitReceipt, useDeleteReceipt, useReceipt, useReceiptOptions, useSaveReceipt, type Draft, type Option, type Receipt } from "../hooks";
 
 import { ReceiptList } from "./ReceiptList";
+import { ReceiptDetails } from "./ReceiptDetails";
 import { ReceiptReversal } from "./ReceiptReversal";
+import { ReceiptApprovals } from "./ReceiptApprovals";
 
 function OpenReceipt() {
   const [params] = useSearchParams();
@@ -61,6 +64,8 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
   const locations = useReceiptOptions("locations");
   const save = useSaveReceipt();
   const confirm = useConfirmReceipt();
+  const submitApproval = useSubmitReceipt();
+  const employee = useCurrentEmployee();
   const remove = useDeleteReceipt();
   const navigate = useNavigate();
   const location = useLocation();
@@ -70,7 +75,9 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
   const [deleting, setDeleting] = useState(false);
   const submitting = useRef(false);
   const [busy, setBusy] = useState(false);
-  const readonly = receipt !== undefined && receipt.status !== "DRAFT";
+  const pending = receipt?.approvals?.some((approval) => approval.status === "PENDING");
+  const readonly = receipt !== undefined && (receipt.status !== "DRAFT" || pending);
+  const directConfirm = employee.data?.role === "ADMIN" && receipt?.created_by_id === employee.data.id && !receipt?.requires_approval;
   const form = useForm({ initialValues: receipt ? receiptValues(receipt) : {
     supplier_id: "", receipt_date: "", items: [emptyItem(ingredientId)],
   } });
@@ -98,8 +105,13 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
       form.setValues(savedValues);
       form.resetDirty(savedValues);
       if (confirming) {
-        await confirm.mutateAsync(saved.id);
-        setSuccess("進貨已確認入庫");
+        if (directConfirm && !saved.requires_approval) {
+          await confirm.mutateAsync(saved.id);
+          setSuccess("進貨已確認入庫");
+        } else {
+          await submitApproval.mutateAsync(saved.id);
+          setSuccess("進貨已送交管理者審核");
+        }
       } else if (receipt) setSuccess("草稿已儲存");
       if (!receipt) void navigate(`${routes.goodsReceipts}/${saved.id}?${params}`, { replace: true, state: { message: "草稿已建立" } });
     } catch (failure) {
@@ -122,6 +134,26 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
     finally { submitting.current = false; setBusy(false); }
   }
 
+  function renderItem(item: FormItem, index: number) {
+    const old = receipt?.items.find((value) => value.id === item.id);
+    const unit = ingredients.data?.find((value) => String(value.id) === item.ingredient_id)?.unit ?? old?.unit;
+    const field = (name: keyof FormItem) => form.getInputProps(`items.${index}.${name}`);
+    const ingredient = <Select label="食材" required searchable size="md" placeholder="選擇食材" data={selectOptions(ingredients.data, old ? { id: old.ingredient_id, name: old.ingredient_name } : null, ingredients.isSuccess)} {...field("ingredient_id")} />;
+    const quantity = <TextInput label={unit ? `數量（${unit}）` : "數量"} inputMode="decimal" size="md" placeholder="最多三位小數" {...field("quantity")} />;
+    const price = <TextInput label="單價" inputMode="decimal" size="md" placeholder="選填，0 為有效單價" {...field("unit_price")} />;
+    const expiry = <TextInput label="到期日" type="date" size="md" {...field("expiry_date")} />;
+    const storage = <Select label="入庫位置" searchable size="md" placeholder="選擇位置" rightSectionWidth={44}
+      data={selectOptions(locations.data, old?.location_id ? { id: old.location_id, name: old.location_name ?? String(old.location_id) } : null, locations.isSuccess)} {...field("location_id")} />;
+    const note = <Textarea label="備註" maxLength={500} size="md" styles={{ input: { minHeight: 44 } }} autosize minRows={1} {...field("note")} />;
+    const removeItem = <Button variant="subtle" color="red" mih={44} disabled={busy || form.values.items.length <= 1} onClick={() => form.removeListItem("items", index)}>移除明細 {index + 1}</Button>;
+    return <Paper key={index} component="section" aria-label={`明細 ${index + 1}`} withBorder p="lg" radius="md">
+      <Group justify="space-between" mb="md"><Title order={2} size="h4">明細 {index + 1}</Title>{removeItem}</Group>
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
+        {ingredient}{quantity}{price}{expiry}{storage}{note}
+      </SimpleGrid>
+    </Paper>;
+  }
+
   const optionsError = suppliers.error ?? ingredients.error ?? locations.error;
   return <Stack>
     {success && <Alert color="green" role="status">{success}</Alert>}
@@ -131,13 +163,14 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
       <Button variant="light" onClick={() => { void suppliers.refetch(); void ingredients.refetch(); void locations.refetch(); }}>重新載入選單</Button>
     </Stack></Alert>}
     {receipt && <Paper withBorder p="md" radius="md"><Group justify="space-between">
-      <Text fw={600}>{receipt.receipt_number}</Text><Badge color={readonly ? "green" : "gray"}>{receipt.status === "CONFIRMED" ? "已確認" : receipt.status === "REVERSED" ? "已沖銷" : "草稿"}</Badge>
+      <Text fw={600}>{receipt.receipt_number}</Text><Badge color={receipt.status === "REVERSED" ? "red" : receipt.status === "CONFIRMED" ? "green" : "gray"}>{receipt.status === "CONFIRMED" ? "已確認" : receipt.status === "REVERSED" ? "已沖銷" : "草稿"}</Badge>
     </Group><Text size="sm" c="dimmed" mt="xs">建立人：{receipt.created_by_name} · {localTime(receipt.created_at)}</Text>
       {receipt.confirmed_at && <Text size="sm" c="dimmed">確認時間：{localTime(receipt.confirmed_at)}</Text>}
-      {readonly && <Text mt="xs">此單為唯讀。</Text>}
+      {/* readonly && <Text mt="xs">此單為唯讀。</Text> */}
     </Paper>}
     {receipt && <ReceiptReversal receipt={receipt} />}
-    <form onSubmit={(event) => { event.preventDefault(); void submit(false); }} noValidate>
+    {receipt && <ReceiptApprovals receipt={receipt} />}
+    {readonly && receipt ? <ReceiptDetails receipt={receipt} /> : <form onSubmit={(event) => { event.preventDefault(); void submit(false); }} noValidate>
       <Stack>
         <Fieldset legend="進貨資料" disabled={busy || readonly} styles={{ root: { border: 0, padding: 0 } }}>
           <Paper withBorder p="lg" radius="md"><SimpleGrid cols={{ base: 1, sm: 2 }}>
@@ -146,42 +179,22 @@ function ReceiptForm({ receipt, ingredientId }: { receipt?: Receipt; ingredientI
             <TextInput label="進貨日期" required type="date" size="md" {...form.getInputProps("receipt_date")} />
           </SimpleGrid></Paper>
           <Stack mt="lg">
-            {form.values.items.map((item, index) => {
-              const old = receipt?.items.find((value) => value.id === item.id);
-              const unit = ingredients.data?.find((value) => String(value.id) === item.ingredient_id)?.unit ?? old?.unit;
-              const field = (name: keyof FormItem) => form.getInputProps(`items.${index}.${name}`);
-              return <Paper key={index} component="section" aria-label={`明細 ${index + 1}`} withBorder p="lg" radius="md">
-                <Group justify="space-between" mb="md"><Title order={2} size="h4">明細 {index + 1}</Title>
-                  {!readonly && <Button variant="subtle" color="red" mih={44} disabled={busy || form.values.items.length <= 1} onClick={() => form.removeListItem("items", index)}>移除明細 {index + 1}</Button>}
-                </Group>
-                {readonly && <Text mb="md">來源批次：{old?.batch_number ?? "—"}（ID：{old?.batch_id ?? "—"}）</Text>}
-                <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }}>
-                  <Select label="食材" required searchable size="md" placeholder="選擇食材" data={selectOptions(ingredients.data, old ? { id: old.ingredient_id, name: old.ingredient_name } : null, ingredients.isSuccess)} {...field("ingredient_id")} />
-                  <TextInput label={unit ? `數量（${unit}）` : "數量"} inputMode="decimal" size="md" placeholder="最多三位小數" {...field("quantity")} />
-                  <TextInput label="單價" inputMode="decimal" size="md" placeholder="選填，0 為有效單價" {...field("unit_price")} />
-                  <TextInput label="到期日" type="date" size="md" {...field("expiry_date")} />
-                  <Select label="入庫位置" searchable clearable size="md" placeholder="選擇位置" rightSectionWidth={44}
-                    clearButtonProps={{ "aria-label": "清除入庫位置", "aria-hidden": false, tabIndex: 0, style: { width: 44, height: 44, minWidth: 44, minHeight: 44 } }}
-                    data={selectOptions(locations.data, old?.location_id ? { id: old.location_id, name: old.location_name ?? String(old.location_id) } : null, locations.isSuccess)} {...field("location_id")} />
-                  <Textarea label="備註" maxLength={500} size="md" styles={{ input: { minHeight: 44 } }} autosize minRows={1} {...field("note")} />
-                </SimpleGrid>
-              </Paper>;
-            })}
+            {form.values.items.map(renderItem)}
             {form.errors.items && <Text c="red" role="alert">{form.errors.items}</Text>}
             {!readonly && <Button variant="light" mih={44} onClick={() => form.insertListItem("items", emptyItem())} disabled={busy}>新增明細</Button>}
           </Stack>
         </Fieldset>
         {!readonly && <>
-          <Text size="sm" c="dimmed">草稿可暫缺數量、到期日與位置。確認入庫時須全部填妥，確認後無法編輯。</Text>
+          <Text size="sm" c="dimmed">草稿可暫缺數量、到期日與位置。{directConfirm ? "確認入庫" : "送審"}時須全部填妥；待審期間無法編輯，管理者通過後立即入庫。</Text>
           <Group justify="space-between">
-            {receipt && <Button color="red" variant="subtle" mih={44} disabled={busy} onClick={() => setDeleting(true)}>刪除草稿</Button>}
+            {receipt && !receipt.approvals?.length && <Button color="red" variant="subtle" mih={44} disabled={busy} onClick={() => setDeleting(true)}>刪除草稿</Button>}
             <Group><Button type="submit" variant="default" mih={44} loading={busy && !confirm.isPending} disabled={busy}>儲存草稿</Button>
-              {receipt && <Button mih={44} loading={confirm.isPending} disabled={busy} onClick={() => void submit(true)}>確認入庫</Button>}
+              {receipt && employee.data && <Button mih={44} loading={confirm.isPending || submitApproval.isPending} disabled={busy} onClick={() => void submit(true)}>{directConfirm ? "確認入庫" : "送交審核"}</Button>}
             </Group>
           </Group>
         </>}
       </Stack>
-    </form>
+    </form>}
     <Modal opened={deleting} title="刪除草稿" onClose={() => { if (!busy) setDeleting(false); }} centered closeOnClickOutside={!busy} closeOnEscape={!busy} withCloseButton={!busy}>
       <Stack><Text>確定刪除 {receipt?.receipt_number}？刪除後無法復原。</Text>
         {error && <Alert color="red" role="alert">{error}</Alert>}
@@ -200,7 +213,7 @@ export function GoodsReceiptsPage() {
   const receipt = useReceipt(id);
   const ingredientId = params.get("ingredient_id") ?? "";
   return <Stack gap="lg" maw={1200} mx="auto" pb="xl">
-    <PageHeader title={isNew ? "新增進貨草稿" : receiptId ? "進貨單" : "進貨"} description="先儲存收貨明細，填妥後整單確認入庫。"
+    <PageHeader title={isNew ? "新增進貨草稿" : receiptId ? "進貨單" : "進貨"} description="先儲存收貨明細，員工填妥後送交管理者審核入庫。"
       actions={<Button component={Link} to={isNew || receiptId ? `${routes.goodsReceipts}?${params}` : `${routes.goodsReceiptNew}?${params}`} mih={44} variant={isNew || receiptId ? "default" : "filled"}>{isNew || receiptId ? "返回進貨" : "建立進貨草稿"}</Button>} />
     {isNew ? <ReceiptForm key={`new-${ingredientId}`} ingredientId={ingredientId} /> : receiptId ? <>
       {!id && <Alert color="red" role="alert">進貨單號格式錯誤</Alert>}

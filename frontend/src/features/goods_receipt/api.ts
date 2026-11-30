@@ -19,6 +19,15 @@ export function saveReceipt({ id, body }: { id?: number; body: Draft }) {
 export function confirmReceipt(id: number) {
   return request<Receipt>(`${BASE}/${id}/confirm`, { method: "POST" });
 }
+export function submitReceipt(id: number) {
+  return request<Receipt>(`${BASE}/${id}/submit`, { method: "POST" });
+}
+export function requestReversal({ id, reason }: { id: number; reason: string }) {
+  return request<Receipt>(`${BASE}/${id}/reversal-requests`, { method: "POST", body: { reason } });
+}
+export function reviewReceipt({ id, approvalId, approve, reason }: { id: number; approvalId: number; approve: boolean; reason?: string }) {
+  return request<Receipt>(`${BASE}/${id}/approvals/${approvalId}/review`, { method: "POST", body: { approve, reason } });
+}
 export function deleteReceipt(id: number) {
   return request<void>(`${BASE}/${id}`, { method: "DELETE" });
 }
@@ -38,7 +47,7 @@ export async function getOptions(kind: OptionKind, signal?: AbortSignal, include
 }
 
 export type ReceiptFilters = { receipt_number: string; date_from: string; date_to: string;
-  supplier_id: string; ingredient_id: string; page: number };
+  supplier_id: string; ingredient_id: string; approval_type?: string; page: number };
 export function listReceipts(filters: ReceiptFilters, signal?: AbortSignal) {
   const params = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => { if (value !== "") params.set(key, String(value)); });

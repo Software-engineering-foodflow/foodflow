@@ -4,7 +4,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, aliased, selectinload
 
 from app.core.db import for_update
-from app.core.enums import TransactionType
+from app.core.enums import ReceiptApprovalStatus, TransactionType
 from app.core.errors import flush_or_raise
 from app.db.models import (
     Employee,
@@ -13,6 +13,7 @@ from app.db.models import (
     Ingredient,
     InventoryBatch,
     InventoryTransaction,
+    ReceiptApproval,
     StorageLocation,
     Supplier,
 )
@@ -21,6 +22,8 @@ from app.modules.goods_receipt.repository import GoodsReceiptRepository
 _VIEW = (
     selectinload(GoodsReceipt.supplier),
     selectinload(GoodsReceipt.created_by),
+    selectinload(GoodsReceipt.approvals).selectinload(ReceiptApproval.requested_by),
+    selectinload(GoodsReceipt.approvals).selectinload(ReceiptApproval.reviewed_by),
     selectinload(GoodsReceipt.items).selectinload(GoodsReceiptItem.ingredient),
     selectinload(GoodsReceipt.items).selectinload(GoodsReceiptItem.location),
 )
@@ -77,9 +80,25 @@ class SqlAlchemyGoodsReceiptRepository(GoodsReceiptRepository):
         return receipts
 
     def list(
-        self, *, receipt_number, date_from, date_to, supplier_id, ingredient_id, page, page_size
+        self,
+        *,
+        receipt_number,
+        date_from,
+        date_to,
+        supplier_id,
+        ingredient_id,
+        page,
+        page_size,
+        approval_type=None,
     ):
         stmt = select(GoodsReceipt)
+        if approval_type:
+            stmt = stmt.where(
+                GoodsReceipt.approvals.any(
+                    (ReceiptApproval.status == ReceiptApprovalStatus.PENDING)
+                    & (ReceiptApproval.type == approval_type)
+                )
+            )
         if receipt_number:
             match = re.fullmatch(r"(?:GR-)?([0-9]+)", receipt_number, re.IGNORECASE)
             value = int(match[1]) if match and len(match[1]) <= 19 else 0
@@ -106,6 +125,15 @@ class SqlAlchemyGoodsReceiptRepository(GoodsReceiptRepository):
     def employee(self, employee_id):
         return self._session.get(Employee, employee_id, populate_existing=True)
 
+    def lock_approval(self, receipt_id, approval_id):
+        return self._session.scalar(
+            for_update(
+                select(ReceiptApproval).where(
+                    ReceiptApproval.id == approval_id, ReceiptApproval.receipt_id == receipt_id
+                )
+            )
+        )
+
     def batches(self, item_ids):
         return list(
             self._session.scalars(
@@ -128,7 +156,9 @@ class SqlAlchemyGoodsReceiptRepository(GoodsReceiptRepository):
 
     def lock(self, receipt_id: int) -> GoodsReceipt | None:
         return self._session.scalar(
-            for_update(select(GoodsReceipt).where(GoodsReceipt.id == receipt_id).options(*_VIEW))
+            for_update(
+                select(GoodsReceipt).where(GoodsReceipt.id == receipt_id).options(*_VIEW)
+            ).execution_options(populate_existing=True)
         )
 
     def supplier(self, supplier_id: int) -> Supplier | None:
