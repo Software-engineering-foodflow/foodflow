@@ -22,6 +22,17 @@ class GoodsReceiptStatus(StrEnum):
     REVERSED = "REVERSED"
 
 
+class ReceiptApprovalType(StrEnum):
+    RECEIPT = "RECEIPT"
+    REVERSAL = "REVERSAL"
+
+
+class ReceiptApprovalStatus(StrEnum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+
+
 class TransactionType(StrEnum):
     RECEIPT = "RECEIPT"
     ISSUE = "ISSUE"

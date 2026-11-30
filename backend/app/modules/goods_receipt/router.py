@@ -3,12 +3,14 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Path, Query, Response
 
+from app.core.enums import ReceiptApprovalType
 from app.core.errors import ERROR_RESPONSES
 from app.db.models import Employee, GoodsReceipt
 from app.modules.auth.dependencies import get_current_employee, require_admin
 from app.modules.goods_receipt.dependencies import get_goods_receipt_service
 from app.modules.goods_receipt.schemas import (
     BIGINT_MAX,
+    ReceiptApprovalResponse,
     ReceiptDraftRequest,
     ReceiptItemResponse,
     ReceiptList,
@@ -16,6 +18,7 @@ from app.modules.goods_receipt.schemas import (
     ReceiptOptionList,
     ReceiptResponse,
     ReceiptReverseRequest,
+    ReceiptReviewRequest,
 )
 from app.modules.goods_receipt.service import GoodsReceiptService, ReceiptItemInput
 
@@ -33,6 +36,24 @@ def _response(receipt: GoodsReceipt) -> ReceiptResponse:
         supplier_name=receipt.supplier.name,
         receipt_date=receipt.receipt_date,
         status=receipt.status,
+        requires_approval=receipt.requires_approval,
+        approvals=[
+            ReceiptApprovalResponse(
+                id=approval.id,
+                type=approval.type,
+                status=approval.status,
+                requested_by_id=approval.requested_by_id,
+                requested_by_name=approval.requested_by.name,
+                requested_at=approval.requested_at,
+                request_reason=approval.request_reason,
+                reviewed_by_id=approval.reviewed_by_id,
+                reviewed_by_name=approval.reviewed_by.name if approval.reviewed_by else None,
+                reviewed_at=approval.reviewed_at,
+                review_reason=approval.review_reason,
+                snapshot=approval.snapshot,
+            )
+            for approval in receipt.approvals
+        ],
         created_by_id=receipt.created_by_id,
         created_by_name=receipt.created_by.name,
         created_at=receipt.created_at,
@@ -110,6 +131,7 @@ def list_receipts(
     date_to: date | None = None,
     supplier_id: Annotated[int | None, Query(gt=0, le=BIGINT_MAX)] = None,
     ingredient_id: Annotated[int | None, Query(gt=0, le=BIGINT_MAX)] = None,
+    approval_type: ReceiptApprovalType | None = None,
     page: int = Query(default=1, ge=1, le=BIGINT_MAX // 100 + 1),
     page_size: int = Query(default=20, ge=1, le=100),
     service: GoodsReceiptService = Depends(get_goods_receipt_service),
@@ -120,6 +142,7 @@ def list_receipts(
         date_to=date_to,
         supplier_id=supplier_id,
         ingredient_id=ingredient_id,
+        approval_type=approval_type,
         page=page,
         page_size=page_size,
     )
@@ -137,6 +160,7 @@ def get(receipt_id: ReceiptId, service: GoodsReceiptService = Depends(get_goods_
 def update(
     receipt_id: ReceiptId,
     body: ReceiptDraftRequest,
+    employee: Employee = Depends(get_current_employee),
     service: GoodsReceiptService = Depends(get_goods_receipt_service),
 ):
     return _response(
@@ -145,15 +169,18 @@ def update(
             supplier_id=body.supplier_id,
             receipt_date=body.receipt_date,
             items=[ReceiptItemInput(**item.model_dump()) for item in body.items],
+            operator_id=employee.id,
         )
     )
 
 
 @router.delete("/{receipt_id}", status_code=204)
 def delete(
-    receipt_id: ReceiptId, service: GoodsReceiptService = Depends(get_goods_receipt_service)
+    receipt_id: ReceiptId,
+    employee: Employee = Depends(get_current_employee),
+    service: GoodsReceiptService = Depends(get_goods_receipt_service),
 ):
-    service.delete(receipt_id)
+    service.delete(receipt_id, operator_id=employee.id)
     return Response(status_code=204)
 
 
@@ -174,3 +201,43 @@ def reverse(
     service: GoodsReceiptService = Depends(get_goods_receipt_service),
 ):
     return _response(service.reverse(receipt_id, operator_id=employee.id, reason=body.reason))
+
+
+@router.post("/{receipt_id}/submit", response_model=ReceiptResponse)
+def submit(
+    receipt_id: ReceiptId,
+    employee: Employee = Depends(get_current_employee),
+    service: GoodsReceiptService = Depends(get_goods_receipt_service),
+):
+    return _response(service.submit(receipt_id, operator_id=employee.id))
+
+
+@router.post("/{receipt_id}/reversal-requests", response_model=ReceiptResponse)
+def request_reversal(
+    receipt_id: ReceiptId,
+    body: ReceiptReverseRequest,
+    employee: Employee = Depends(get_current_employee),
+    service: GoodsReceiptService = Depends(get_goods_receipt_service),
+):
+    return _response(
+        service.request_reversal(receipt_id, operator_id=employee.id, reason=body.reason)
+    )
+
+
+@router.post("/{receipt_id}/approvals/{approval_id}/review", response_model=ReceiptResponse)
+def review(
+    receipt_id: ReceiptId,
+    approval_id: Annotated[int, Path(gt=0, le=BIGINT_MAX)],
+    body: ReceiptReviewRequest,
+    employee: Employee = Depends(require_admin),
+    service: GoodsReceiptService = Depends(get_goods_receipt_service),
+):
+    return _response(
+        service.review(
+            receipt_id,
+            approval_id,
+            operator_id=employee.id,
+            approve=body.approve,
+            reason=body.reason,
+        )
+    )

@@ -33,7 +33,9 @@ export function DataTable({ head, children, label, minWidth, flush = false }: Da
     <Table.Tbody>{children}</Table.Tbody>
   </Table>;
   const content = minWidth === undefined ? table
-    : <Table.ScrollContainer minWidth={minWidth}>{table}</Table.ScrollContainer>;
+    : <Table.ScrollContainer minWidth={minWidth} scrollAreaProps={{ viewportProps: {
+      tabIndex: 0, role: "region", "aria-label": label ? `${label}捲動區` : "表格捲動區",
+    } }}>{table}</Table.ScrollContainer>;
   if (flush) return content;
   return <Paper withBorder radius="lg" style={{ overflow: "hidden", borderColor: "var(--ff-line)" }}>
     {content}

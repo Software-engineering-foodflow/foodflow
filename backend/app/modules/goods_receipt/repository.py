@@ -10,6 +10,7 @@ from app.db.models import (
     Ingredient,
     InventoryBatch,
     InventoryTransaction,
+    ReceiptApproval,
     StorageLocation,
     Supplier,
 )
@@ -27,10 +28,14 @@ class GoodsReceiptRepository(ABC):
         ingredient_id: int | None,
         page: int,
         page_size: int,
+        approval_type: str | None = None,
     ) -> tuple[list[GoodsReceipt], int]: ...
 
     @abstractmethod
     def employee(self, employee_id: int) -> Employee | None: ...
+
+    @abstractmethod
+    def lock_approval(self, receipt_id: int, approval_id: int) -> ReceiptApproval | None: ...
 
     @abstractmethod
     def batches(self, item_ids: list[int]) -> list[InventoryBatch]: ...

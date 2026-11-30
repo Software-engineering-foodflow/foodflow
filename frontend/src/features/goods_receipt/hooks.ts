@@ -47,3 +47,19 @@ export function useReverseReceipt() {
     await invalidateStockQueries(client);
   } });
 }
+
+function useApprovalMutation<T>(mutationFn: (value: T) => Promise<api.Receipt>) {
+  const client = useQueryClient();
+  return useMutation({ mutationFn, onSuccess: async (receipt) => {
+    client.setQueryData(queryKeys.goodsReceipt.detail(receipt.id), receipt);
+    await invalidateStockQueries(client);
+  }, onError: async (failure) => {
+    if (!(failure instanceof api.ApiError) || failure.status === 0 || failure.status === 409 ||
+        failure.status >= 500 || (failure.status >= 200 && failure.status < 300)) {
+      await invalidateStockQueries(client);
+    }
+  } });
+}
+export function useSubmitReceipt() { return useApprovalMutation(api.submitReceipt); }
+export function useRequestReversal() { return useApprovalMutation(api.requestReversal); }
+export function useReviewReceipt() { return useApprovalMutation(api.reviewReceipt); }
