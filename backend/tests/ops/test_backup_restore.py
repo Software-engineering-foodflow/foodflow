@@ -216,10 +216,10 @@ def issue_count(engine: Engine, operation_group_id: UUID) -> int:
 def add_one_issue(engine: Engine) -> UUID:
     """經 IssueService 照 FEFO 領用 1 個單位，製造與備份不同的資料。"""
     with Session(engine) as session:
-        operator = session.scalar(
-            select(Employee).where(Employee.is_active.is_(True)).order_by(Employee.id)
-        )
-        assert operator, "演練資料庫沒有啟用中的員工，請先執行 seed-demo"
+        # seed-demo 只建立停用的「示範資料」帳號；IssueService 不檢查操作者是否啟用，
+        # 演練只需要一個合法的 operator_id，所以不限定啟用中的員工。
+        operator = session.scalar(select(Employee).order_by(Employee.id))
+        assert operator, "演練資料庫沒有任何員工，請先執行 seed-demo"
         service = IssueService(
             SqlAlchemyIssueRepository(session),
             SqlAlchemyStockLedger(session),
