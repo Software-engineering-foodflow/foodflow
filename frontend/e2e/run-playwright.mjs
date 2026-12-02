@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import process from "node:process";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, URL } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const frontendRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");

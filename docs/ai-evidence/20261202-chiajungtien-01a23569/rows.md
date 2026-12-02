@@ -32,3 +32,18 @@
 - 截圖／檔案：`docs/ai-evidence/20261202-chiajungtien-01a23569/turn-09.png`、`turn-14.png`、`turn-15.png`、`transcript.md`
 - 對應文件章節：F 文件壹（一）、貳、參；Demo 腳本
 - 狀態：已確認
+
+## 3
+
+- 日期：2026-12-02
+- 成員：ChiaJungTien（田珈榕）
+- 軟工活動：除錯
+- 具體工作：修正 PR #49 的 backend Ruff 與 frontend ESLint 失敗。
+- AI 工具／BMad 技能：Codex
+- Prompt 重點：依 GitHub Actions 的錯誤訊息修正兩個 CI lint 工作。
+- AI 產出摘要：將 D-1 skip 標註拆成多行，避免 Ruff E501；在兩個 Node ESM 檔明確匯入 `process` 和 `URL`，解除 ESLint `no-undef`。本機 Ruff 與 ESLint 均通過。
+- 人工判斷與修正：使用者提供 PR CI 失敗資訊並要求修正；修改範圍依錯誤訊息限於 Ruff 行長與 ESLint Node globals。
+- 採用程度：直接採用
+- 截圖／檔案：`docs/ai-evidence/20261202-chiajungtien-01a23569/transcript.md`
+- 對應文件章節：PR #49 backend/frontend CI
+- 狀態：已確認

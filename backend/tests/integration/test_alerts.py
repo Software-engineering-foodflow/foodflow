@@ -361,6 +361,11 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
     assert low_stock_alert() is None
 
 
-@pytest.mark.skip(reason="D-1：報廢待審核流程未移除；報廢後的 LOW_STOCK 轉換標為阻擋，待修正後執行。")
+@pytest.mark.skip(
+    reason=(
+        "D-1：報廢待審核流程未移除；報廢後的 LOW_STOCK 轉換標為阻擋，"
+        "待修正後執行。"
+    ),
+)
 def test_tc_fr13_03_waste_alert_transition_blocked_by_d1():
     pass
