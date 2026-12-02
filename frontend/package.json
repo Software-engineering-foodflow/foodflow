@@ -8,11 +8,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview --host",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.playwright.json",
     "test": "vitest run",
+    "test:e2e": "node e2e/run-playwright.mjs",
+    "test:e2e:install": "playwright install chromium",
+    "test:guards": "node --test tests/db-guards.test.mjs",
     "test:coverage": "vitest run --coverage",
     "gen:api": "uv run --project ../backend python ../backend/scripts/export_openapi.py node_modules/.cache/foodflow/openapi.json && openapi-typescript node_modules/.cache/foodflow/openapi.json -o src/shared/api/schema.d.ts"
   },
@@ -30,8 +33,10 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
+    "@types/node": "24.0.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.2.1",

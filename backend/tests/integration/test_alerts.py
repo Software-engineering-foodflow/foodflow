@@ -2,6 +2,7 @@ from datetime import timedelta
 from decimal import Decimal
 from uuid import uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
@@ -266,3 +267,100 @@ def test_equal_safety_and_location_uses_store_quantity(session):
     assert result.store_available_quantity == Decimal("5")
     assert result.location_available_quantity == Decimal("1")
     assert result.shortfall == 0
+
+
+def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
+    """FR-13 AC3：進貨、領用、盤點後即時讀取 /alerts 驗證低庫存狀態。"""
+    admin = add_employee(session, role=EmployeeRole.ADMIN)
+    ingredient = add_ingredient(session, safety="10")
+    location = add_location(session)
+    batch = receive_batch(
+        session,
+        ingredient_id=ingredient.id,
+        location_id=location.id,
+        operator_id=admin.id,
+        quantity="13",
+    )
+    session.commit()
+
+    app = create_app()
+    app.dependency_overrides[get_clock] = lambda: FixedClock(NOW)
+    client = TestClient(app)
+    cookie = {
+        get_settings().auth_cookie_name: make_token(admin.id),
+    }
+
+    def low_stock_alert() -> dict | None:
+        response = client.get("/api/v1/alerts", cookies=cookie)
+        assert response.status_code == 200
+        return next(
+            (
+                item
+                for item in response.json()["items"]
+                if item["status"] == "LOW_STOCK" and item["ingredient_id"] == ingredient.id
+            ),
+            None,
+        )
+
+    # 進貨 13 > 安全量 10：不提醒。
+    assert low_stock_alert() is None
+
+    issued = client.post(
+        "/api/v1/issues",
+        cookies=cookie,
+        headers={"Idempotency-Key": str(uuid4())},
+        json={"ingredient_id": ingredient.id, "lines": [{"batch_id": batch.id, "quantity": "3"}]},
+    )
+    assert issued.status_code == 200, issued.text
+    issued_alert = low_stock_alert()
+    assert issued_alert is not None
+    assert Decimal(issued_alert["store_available_quantity"]) == Decimal("10.000")
+    assert Decimal(issued_alert["safety_stock_quantity"]) == Decimal("10.000")
+    assert Decimal(issued_alert["shortfall"]) == Decimal("0.000")
+
+    # 盤點從 10 調到 9：提醒仍在；後續補貨至 11 後解除。
+    preview = client.post(
+        "/api/v1/stocktakes/preview",
+        cookies=cookie,
+        json={"lines": [{"batch_id": batch.id, "actual_quantity": "9", "reason": "盤點測試"}]},
+    )
+    assert preview.status_code == 200, preview.text
+    [line] = preview.json()["lines"]
+    assert line["quantity_delta"] == "-1.000"
+    confirmed = client.post(
+        "/api/v1/stocktakes",
+        cookies=cookie,
+        json={
+            "lines": [
+                {
+                    "batch_id": batch.id,
+                    "actual_quantity": "9",
+                    "reason": "盤點測試",
+                    "expected_quantity": line["expected_quantity"],
+                    "expected_transaction_id": line["expected_transaction_id"],
+                }
+            ]
+        },
+    )
+    assert confirmed.status_code == 200, confirmed.text
+    stocktake_alert = low_stock_alert()
+    assert stocktake_alert is not None
+    assert Decimal(stocktake_alert["store_available_quantity"]) == Decimal("9.000")
+    assert Decimal(stocktake_alert["safety_stock_quantity"]) == Decimal("10.000")
+    assert Decimal(stocktake_alert["shortfall"]) == Decimal("1.000")
+
+    refilled = receive_batch(
+        session,
+        ingredient_id=ingredient.id,
+        location_id=location.id,
+        operator_id=admin.id,
+        quantity="2",
+    )
+    assert refilled.id != batch.id
+    session.commit()
+    assert low_stock_alert() is None
+
+
+@pytest.mark.skip(reason="D-1：報廢待審核流程未移除；報廢後的 LOW_STOCK 轉換標為阻擋，待修正後執行。")
+def test_tc_fr13_03_waste_alert_transition_blocked_by_d1():
+    pass

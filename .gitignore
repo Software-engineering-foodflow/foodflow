@@ -5,6 +5,9 @@
 
 # 相依套件與建置產物
 node_modules/
+frontend/test-results/
+frontend/playwright-report/
+frontend/playwright/.cache/
 dist/
 build/
 .next/
