@@ -1,6 +1,4 @@
 import { defaultVariantColorsResolver, mergeMantineTheme, DEFAULT_THEME } from "@mantine/core";
-// 專案沒有 @types/node；測試在 Node 上執行，從 frontend/ 讀原始碼。
-// @ts-expect-error -- node:fs has no type declarations here
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 

@@ -38,3 +38,4 @@
 | 2026-11-30 10:32 | 黃予岑 | docs/test-report-backup-drill | <pasted_content id="ec0e"> | 2 | [20261130-mintguesss-295cf2d1](20261130-mintguesss-295cf2d1/) |
 | 2026-11-30 10:45 | 黃予岑 | docs/test-report-backup-drill | /ship-pr | 1 | [20261130-mintguesss-7fd63878](20261130-mintguesss-7fd63878/) |
 | 2026-11-30 | ChiaJungTien | feat/goods-receipt-approval | 庫存介面、進貨審核及最新 main 整合（依明確指示與驗證整理） | 摘要 | [20261130-chiajungtien-receipt-approval](20261130-chiajungtien-receipt-approval/) |
+| 2026-12-02 14:24 | ChiaJungTien |  | Ken\ | 21 | [20261202-chiajungtien-01a23569](20261202-chiajungtien-01a23569/) |
