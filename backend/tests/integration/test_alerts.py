@@ -286,12 +286,10 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
     app = create_app()
     app.dependency_overrides[get_clock] = lambda: FixedClock(NOW)
     client = TestClient(app)
-    cookie = {
-        get_settings().auth_cookie_name: make_token(admin.id),
-    }
+    client.cookies.set(get_settings().auth_cookie_name, make_token(admin.id))
 
     def low_stock_alert() -> dict | None:
-        response = client.get("/api/v1/alerts", cookies=cookie)
+        response = client.get("/api/v1/alerts")
         assert response.status_code == 200
         return next(
             (
@@ -307,7 +305,6 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
 
     issued = client.post(
         "/api/v1/issues",
-        cookies=cookie,
         headers={"Idempotency-Key": str(uuid4())},
         json={"ingredient_id": ingredient.id, "lines": [{"batch_id": batch.id, "quantity": "3"}]},
     )
@@ -321,7 +318,6 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
     # 盤點從 10 調到 9：提醒仍在；後續補貨至 11 後解除。
     preview = client.post(
         "/api/v1/stocktakes/preview",
-        cookies=cookie,
         json={"lines": [{"batch_id": batch.id, "actual_quantity": "9", "reason": "盤點測試"}]},
     )
     assert preview.status_code == 200, preview.text
@@ -329,7 +325,6 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
     assert line["quantity_delta"] == "-1.000"
     confirmed = client.post(
         "/api/v1/stocktakes",
-        cookies=cookie,
         json={
             "lines": [
                 {

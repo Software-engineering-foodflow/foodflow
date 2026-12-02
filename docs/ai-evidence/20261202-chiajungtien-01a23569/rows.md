@@ -47,3 +47,18 @@
 - 截圖／檔案：`docs/ai-evidence/20261202-chiajungtien-01a23569/transcript.md`
 - 對應文件章節：PR #49 backend/frontend CI
 - 狀態：已確認
+
+## 4
+
+- 日期：2026-12-02
+- 成員：ChiaJungTien（田珈榕）
+- 軟工活動：除錯
+- 具體工作：修正 PR #49 backend integration test 因 HTTP cookie 傳遞方式而失敗。
+- AI 工具／BMad 技能：Codex
+- Prompt 重點：檢查剩餘 backend CI 失敗並修正。
+- AI 產出摘要：將測試登入 cookie 移至 `TestClient` cookie jar，移除各請求上的 `cookies=` 參數，以避免新版 `httpx2` 的棄用警告。
+- 人工判斷與修正：使用者提供 CI job 並要求延續修復。GitHub CI 記錄確認唯一失敗為 `DeprecationWarning`；本機 Ruff 與 Python 編譯檢查通過。因本機 `foodflow_test` 資料庫遷移狀態不一致，未能完成本機 pytest 驗證。
+- 採用程度：直接採用
+- 截圖／檔案：`backend/tests/integration/test_alerts.py`、`docs/ai-evidence/20261202-chiajungtien-01a23569/transcript.md`
+- 對應文件章節：PR #49 backend CI
+- 狀態：已確認
