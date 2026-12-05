@@ -39,3 +39,4 @@
 | 2026-11-30 10:45 | 黃予岑 | docs/test-report-backup-drill | /ship-pr | 1 | [20261130-mintguesss-7fd63878](20261130-mintguesss-7fd63878/) |
 | 2026-11-30 | ChiaJungTien | feat/goods-receipt-approval | 庫存介面、進貨審核及最新 main 整合（依明確指示與驗證整理） | 摘要 | [20261130-chiajungtien-receipt-approval](20261130-chiajungtien-receipt-approval/) |
 | 2026-12-02 14:24 | ChiaJungTien |  | Ken\ | 21 | [20261202-chiajungtien-01a23569](20261202-chiajungtien-01a23569/) |
+| 2026-12-05 17:41 | 謝文佳 | docs/test-report-auth-master-data | 撰寫 F 文件 FR-01～FR-04 測試個案 | 7 | [20261205-user-01a24594](20261205-user-01a24594/) |
