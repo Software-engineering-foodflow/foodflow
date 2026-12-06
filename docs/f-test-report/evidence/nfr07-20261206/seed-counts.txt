@@ -1,0 +1,12 @@
+﻿ingredient|500
+inventory_batch|5000
+seed_inventory_transaction|20000
+location|6
+seed_movement_type|ADJUSTMENT|5000
+seed_movement_type|ISSUE|10000
+seed_movement_type|RECEIPT|5000
+expiry|EXPIRED|1000
+expiry|EXPIRES_TODAY|1500
+expiry|EXPIRING_SOON|1000
+expiry|NORMAL|1500
+seed_low_stock|50
