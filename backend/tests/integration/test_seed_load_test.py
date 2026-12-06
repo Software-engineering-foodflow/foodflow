@@ -1,8 +1,10 @@
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from time import monotonic, sleep
 
 import pytest
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.orm import Session
 
 from app import cli
@@ -125,6 +127,38 @@ def test_refuses_when_business_write_holds_table_lock(
     session.commit()
     assert session.scalar(select(Ingredient.name)) == ingredient.name
     assert _counts(session) == before
+
+
+def test_waits_for_transient_table_maintenance_lock(
+    session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # PostgreSQL 的 VACUUM 類維護使用這種表鎖。測試主動控制何時釋放。
+    session.execute(text("LOCK TABLE supplier IN SHARE UPDATE EXCLUSIVE MODE"))
+    inserted = []
+    monkeypatch.setattr(cli, "insert_load_test_data", lambda *_args: inserted.append(True))
+    waiting_for_supplier = text(
+        """
+        SELECT EXISTS (
+            SELECT 1 FROM pg_locks
+            WHERE relation = 'supplier'::regclass
+              AND mode = 'ShareRowExclusiveLock'
+              AND NOT granted
+        )
+        """
+    )
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        result = executor.submit(cli.main, ["seed-load-test"])
+        try:
+            deadline = monotonic() + 2
+            while not session.scalar(waiting_for_supplier):
+                assert not result.done(), "造資料不應立即因短暫鎖定而退出"
+                assert monotonic() < deadline, "未觀察到對供應商資料表的鎖等待"
+                sleep(0.02)
+            assert not inserted
+        finally:
+            session.rollback()
+        assert result.result(timeout=5) == 0
+    assert inserted == [True]
 
 
 def test_rolls_back_on_ledger_failure(session: Session, monkeypatch: pytest.MonkeyPatch) -> None:

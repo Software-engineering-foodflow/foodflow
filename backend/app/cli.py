@@ -362,7 +362,9 @@ def _seed_load_test() -> int:
             # 排除並行寫入，讓空庫檢查和灌資料對其他交易是原子的。
             preparer = session.get_bind().dialect.identifier_preparer
             tables = ", ".join(sorted(preparer.format_table(table) for table in DEMO_RESET_TABLES))
-            session.execute(text(f"LOCK TABLE {tables} IN SHARE ROW EXCLUSIVE MODE NOWAIT"))
+            # 短暫的維護鎖可先釋放。持續衝突時仍拒絕灌資料。
+            session.execute(text("SET LOCAL lock_timeout = '3s'"))
+            session.execute(text(f"LOCK TABLE {tables} IN SHARE ROW EXCLUSIVE MODE"))
             if _has_demo_scope_data(session):
                 print("資料庫已有業務資料，seed-load-test 拒絕執行", file=sys.stderr)
                 return 1

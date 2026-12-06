@@ -36,7 +36,7 @@ docker run --rm @loadContainerArgs $loadImage sh -ec 'uv sync --locked && /venv/
 
 保存造資料指令與首次 `verify-stock` 的輸出。應看到 500 項食材、5,000 個批次、20,000 筆異動，並確認 exit 0。`APP_FIXED_NOW` 固定同一輪的日期，讓效期篩選跨午夜仍可重現。預設預警天數 3 天，食材名稱格式為 `load-ingredient-0001` 至 `load-ingredient-0500`。
 
-預警天數為 0、設定會使測資到期日超出 9999-12-31，或其他交易持有互斥的業務資料表鎖定時，`seed-load-test` 會回報原因並以 exit 1 停止。
+預警天數為 0 或設定會使測資到期日超出 9999-12-31 時，`seed-load-test` 會回報原因並以 exit 1 停止。若有互斥的業務資料表鎖，每個鎖最多等待 3 秒。逾時即回報原因、回滾並以 exit 1 停止。
 
 建立管理者時，帳號輸入 `load-admin`，並使用演練專用密碼。k6 在 setup 建立對應的員工測試帳號。
 

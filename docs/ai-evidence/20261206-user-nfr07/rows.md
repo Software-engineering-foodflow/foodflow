@@ -14,3 +14,18 @@
 - 截圖／檔案：docs/ai-evidence/20261206-user-nfr07/transcript.md、docs/f-test-report/4-stress.md、docs/f-test-report/evidence/nfr07-20261206/python-post-review.txt
 - 對應文件章節：F 肆、壓力測試（NFR-07）
 - 狀態：已確認
+
+## 2
+
+- 日期：2026-12-06
+- 成員：謝文佳
+- 軟工活動：除錯
+- 具體工作：修正 PR #52 的後端 CI 造資料測試遇到短暫表鎖即失敗。
+- AI 工具／BMad 技能：Codex
+- Prompt 重點：提供 GitHub Actions 失敗畫面及 pytest 日誌，確認採用修正並更新現有 PR。
+- AI 產出摘要：將造資料表鎖改為有上限的等待，持續衝突時仍回滾並拒絕寫入。新增 PostgreSQL 整合測試，驗證短暫維護鎖釋放後可繼續造資料。
+- 人工判斷與修正：提供 CI 失敗日誌，確認採用表鎖修正，並推到原功能分支更新 PR #52。
+- 採用程度：直接採用
+- 截圖／檔案：https://github.com/Software-engineering-foodflow/foodflow/pull/52/checks、backend/tests/integration/test_seed_load_test.py
+- 對應文件章節：F 肆、壓力測試（TC-NFR07-01）
+- 狀態：已確認
