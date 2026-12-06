@@ -1,0 +1,3 @@
+﻿inventory_transaction|22055
+k6_committed_issue|2055
+waste_request|0

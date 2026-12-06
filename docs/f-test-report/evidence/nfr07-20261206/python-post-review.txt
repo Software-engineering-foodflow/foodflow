@@ -1,0 +1,16 @@
+﻿All checks passed!
+3 files already formatted
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /workspace/backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, cov-7.1.0
+collected 114 items
+
+tests/integration/test_seed_load_test.py .......                         [  6%]
+tests/integration/test_seed_demo.py ............................         [ 30%]
+tests/integration/test_stock_ledger_contract.py ........................ [ 51%]
+.......................................................                  [100%]
+
+============================= 114 passed in 48.74s =============================
+exit 0

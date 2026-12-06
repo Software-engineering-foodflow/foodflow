@@ -1,4 +1,4 @@
-"""管理指令。用法：uv run python -m app.cli <verify-stock|seed-demo [--reset]>"""
+"""管理指令。用法：uv run python -m app.cli --help"""
 
 import argparse
 import getpass
@@ -11,9 +11,11 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from uuid import uuid4
 
+from psycopg.errors import LockNotAvailable
 from pwdlib import PasswordHash
 from pydantic import ValidationError
-from sqlalchemy import delete, exists, func, select
+from sqlalchemy import delete, exists, func, select, text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.core.clock import TAIPEI
@@ -36,6 +38,13 @@ from app.db.models import (
     StorageLocation,
     Supplier,
     WasteRecord,
+)
+from app.load_test_seed import (
+    BATCH_COUNT,
+    INGREDIENT_COUNT,
+    NORMAL_EXPIRY_BUFFER_DAYS,
+    TRANSACTION_COUNT,
+    insert_load_test_data,
 )
 from app.modules.auth.dependencies import build_auth_service
 from app.modules.auth.schemas import EmployeeCreate
@@ -340,6 +349,51 @@ def _seed_demo(*, reset: bool) -> int:
     return 0
 
 
+def _seed_load_test() -> int:
+    settings = get_settings()
+    if settings.app_env == "production":
+        print("seed-load-test 在 APP_ENV=production 時拒絕執行", file=sys.stderr)
+        return 1
+
+    now = get_clock(settings).now()
+    today = now.astimezone(TAIPEI).date()
+    try:
+        with get_session_factory()() as session, SqlAlchemyUnitOfWork(session).transaction():
+            # 排除並行寫入，讓空庫檢查和灌資料對其他交易是原子的。
+            preparer = session.get_bind().dialect.identifier_preparer
+            tables = ", ".join(sorted(preparer.format_table(table) for table in DEMO_RESET_TABLES))
+            # 短暫的維護鎖可先釋放。持續衝突時仍拒絕灌資料。
+            session.execute(text("SET LOCAL lock_timeout = '3s'"))
+            session.execute(text(f"LOCK TABLE {tables} IN SHARE ROW EXCLUSIVE MODE"))
+            if _has_demo_scope_data(session):
+                print("資料庫已有業務資料，seed-load-test 拒絕執行", file=sys.stderr)
+                return 1
+            warning_days = session.scalars(
+                select(AlertSetting.warning_days).order_by(AlertSetting.id).limit(1)
+            ).one()
+            if warning_days == 0:
+                print("預警天數為 0，無法建立即期與正常並存的測試資料", file=sys.stderr)
+                return 1
+            max_warning_days = (date.max - today).days - NORMAL_EXPIRY_BUFFER_DAYS
+            if warning_days > max_warning_days:
+                print(
+                    f"預警天數 {warning_days} 會使測資到期日超出 9999-12-31，"
+                    f"此日期基準最多可設定 {max_warning_days} 天",
+                    file=sys.stderr,
+                )
+                return 1
+            insert_load_test_data(session, now, today, warning_days)
+    except OperationalError as exc:
+        if not isinstance(exc.orig, LockNotAvailable):
+            raise
+        print("無法鎖定業務資料表，請待其他交易完成後再執行 seed-load-test", file=sys.stderr)
+        return 1
+
+    print(f"壓測資料日期基準為 {today.isoformat()}（Asia/Taipei）")
+    print(f"食材 {INGREDIENT_COUNT:,}、批次 {BATCH_COUNT:,}、異動 {TRANSACTION_COUNT:,}")
+    return 0
+
+
 def _create_admin() -> int:
     try:
         username = input("管理者帳號：")
@@ -382,6 +436,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("create-admin", help="以隱藏密碼輸入建立管理者")
     commands.add_parser("verify-stock", help="核對批次剩餘量與異動紀錄")
+    commands.add_parser("seed-load-test", help="在空的壓測資料庫建立 NFR-07 測資")
     seed_demo = commands.add_parser("seed-demo", help="灌入示範資料（production 時拒絕執行）")
     seed_demo.add_argument(
         "--reset",
@@ -397,6 +452,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _verify_stock()
     if args.command == "seed-demo":
         return _seed_demo(reset=args.reset)
+    if args.command == "seed-load-test":
+        return _seed_load_test()
     return 2
 
 
