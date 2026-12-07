@@ -55,15 +55,16 @@ async function choose(name: string, option: string) {
 }
 
 describe("Inventory readonly query", () => {
-  it("shows units, whole-store low stock and all quantities without write controls", async () => {
+  it("shows stock, expired and safety quantities with whole-store low stock", async () => {
     renderPage("/inventory?location_id=3");
     await screen.findByRole("link", { name: "查看批次：雞胸肉" });
-    expect(screen.getByText("實體量：9.000 kg")).toBeTruthy();
-    expect(screen.getByText("可用量：7.000 kg")).toBeTruthy();
+    expect(screen.getByText("庫存量：9.000 kg")).toBeTruthy();
     expect(screen.getByText("過期量：2.000 kg")).toBeTruthy();
-    expect(screen.getByText("全店可用量：7.000 kg")).toBeTruthy();
+    expect(screen.getByText("安全量：10.000 kg")).toBeTruthy();
+    expect(screen.queryByText(/實體量|可用量|缺口量/)).toBeNull();
+    expect(screen.getByText(/庫存量為各批次剩餘量合計，含尚未報廢的過期數量；安全量為全店設定，低庫存依全店未過期數量判定/)).toBeTruthy();
     expect(document.querySelector('[data-status="LOW_STOCK"]')).toBeTruthy();
-    expect(screen.getByText(/目前位置：冷藏庫 A/)).toBeTruthy();
+    expect(screen.getByText(/目前位置：冷藏庫 A，庫存量與過期量僅合計該位置/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /^(新增|儲存|修改|刪除|領用|報廢)/ })).toBeNull();
   });
   it("AND filters are shareable URLs, reset pagination, and include historical options", async () => {
@@ -118,7 +119,7 @@ describe("Inventory readonly query", () => {
     await screen.findByRole("link", { name: "查看批次：雞胸肉" });
     fireEvent.change(screen.getByRole("textbox", { name: "食材名稱" }), { target: { value: "無結果" } });
     await screen.findByText("查詢失敗");
-    expect(screen.queryByText("實體量：9.000 kg")).toBeNull();
+    expect(screen.queryByText("庫存量：9.000 kg")).toBeNull();
     failed = false;
     fireEvent.click(screen.getByRole("button", { name: "重試查詢" }));
     expect(await screen.findByText("沒有符合條件的食材")).toBeTruthy();
@@ -207,15 +208,89 @@ it("fetches historical options beyond 100 entries and sends the selected second-
   expect(fetchMock.mock.calls.some(([url]) => url.includes("/options/categories?page=2&page_size=100"))).toBe(true);
 });
 
-it("names filter-clear controls by field", async () => {
+it("hides all select clear icons while keeping deselection", async () => {
   const { router } = renderPage("/inventory?category_id=2&storage_method=REFRIGERATED&location_id=3&status=EXPIRED");
   await screen.findByRole("link", { name: "查看批次：雞胸肉" });
-  for (const [label, key] of [["分類", "category_id"], ["保存方式", "storage_method"], ["儲存位置", "location_id"], ["庫存狀態", "status"]]) {
-    const control = screen.getByRole("button", { name: `清除${label}篩選` });
-    expect(control.getAttribute("aria-hidden")).toBe("false");
-    fireEvent.click(control);
+  for (const [label, key, option] of [["分類", "category_id", "肉類（停用）"], ["保存方式", "storage_method", "冷藏"], ["儲存位置", "location_id", "冷藏庫 A（停用）"], ["庫存狀態", "status", "過期"]]) {
+    expect(screen.getByRole("combobox", { name: label }).closest(".mantine-Select-root")?.querySelector("button")).toBeNull();
+    await choose(label, option);
     await waitFor(() => expect(new URLSearchParams(router.state.location.search).has(key)).toBe(false));
   }
+});
+
+it("keeps Chinese composition local and searches only after the text is committed", async () => {
+  const { router, fetchMock } = renderPage("/inventory?search=雞&page=2&category_id=2", (url) => url.startsWith(`${BASE}?`) ? json({ ...overview, total: 40 }) : undefined);
+  await screen.findByRole("link", { name: "查看批次：雞胸肉" });
+  const input = screen.getByRole("textbox", { name: "食材名稱" }) as HTMLInputElement;
+  const initialSearch = router.state.location.search;
+  const initialCalls = fetchMock.mock.calls.length;
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: "雞ㄒㄩㄥ" } });
+  expect(input.value).toBe("雞ㄒㄩㄥ");
+  expect(router.state.location.search).toBe(initialSearch);
+  expect(fetchMock.mock.calls).toHaveLength(initialCalls);
+  fireEvent.change(input, { target: { value: "雞胸肉" } });
+  expect(router.state.location.search).toBe(initialSearch);
+  fireEvent.compositionEnd(input, { data: "胸肉" });
+  await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("search")).toBe("雞胸肉"));
+  expect(input.value).toBe("雞胸肉");
+  expect(new URLSearchParams(router.state.location.search).get("category_id")).toBe("2");
+  expect(new URLSearchParams(router.state.location.search).has("page")).toBe(false);
+  await waitFor(() => expect(fetchMock.mock.calls.some(([url]) => url.startsWith(`${BASE}?`) && new URL(url, "http://localhost").searchParams.get("search") === "雞胸肉")).toBe(true));
+  expect(fetchMock.mock.calls.some(([url]) => url.includes(encodeURIComponent("ㄒ")))).toBe(false);
+});
+
+it("syncs the search text with URL navigation and clears uncommitted composition", async () => {
+  const { router } = renderPage("/inventory?search=雞");
+  const input = screen.getByRole("textbox", { name: "食材名稱" }) as HTMLInputElement;
+  expect(input.value).toBe("雞");
+  await act(async () => router.navigate("/inventory?search=白米"));
+  expect(input.value).toBe("白米");
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: "白米ㄧㄡ" } });
+  fireEvent.click(screen.getByRole("button", { name: "清除篩選" }));
+  fireEvent.compositionEnd(input);
+  await waitFor(() => expect(router.state.location.search).toBe(""));
+  expect(input.value).toBe("");
+});
+
+it("preserves pagination when Chinese composition is cancelled without changing the search", async () => {
+  const { router } = renderPage("/inventory?search=雞&page=2", (url) => url.startsWith(`${BASE}?`) ? json({ ...overview, total: 40 }) : undefined);
+  await screen.findByRole("link", { name: "查看批次：雞胸肉" });
+  const input = screen.getByRole("textbox", { name: "食材名稱" }) as HTMLInputElement;
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: "雞ㄧ" } });
+  fireEvent.change(input, { target: { value: "雞" } });
+  fireEvent.compositionEnd(input);
+  expect(new URLSearchParams(router.state.location.search).get("page")).toBe("2");
+});
+
+it("accepts ordinary typing after URL navigation interrupts Chinese composition", async () => {
+  const { router } = renderPage("/inventory?search=雞");
+  const input = screen.getByRole("textbox", { name: "食材名稱" }) as HTMLInputElement;
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: "雞ㄧ" } });
+  await act(async () => router.navigate("/inventory?search=白米"));
+  expect(input.value).toBe("白米");
+  fireEvent.compositionEnd(input);
+  fireEvent.change(input, { target: { value: "白米1" } });
+  await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("search")).toBe("白米1"));
+});
+
+it("cancels composition when URL navigation keeps the search but changes other filters", async () => {
+  const { router } = renderPage("/inventory?search=雞", (url) =>
+    url.startsWith(`${BASE}?`) ? json({ ...overview, total: 40 }) : undefined);
+  const input = screen.getByRole("textbox", { name: "食材名稱" }) as HTMLInputElement;
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: "雞ㄧ" } });
+  await act(async () => router.navigate("/inventory?search=雞&category_id=2&page=2"));
+  expect(input.value).toBe("雞");
+  fireEvent.compositionEnd(input);
+  expect(Object.fromEntries(new URLSearchParams(router.state.location.search))).toEqual({
+    search: "雞", category_id: "2", page: "2",
+  });
+  fireEvent.change(input, { target: { value: "雞肉" } });
+  await waitFor(() => expect(new URLSearchParams(router.state.location.search).get("search")).toBe("雞肉"));
 });
 
 it("preserves exact BIGINT response strings in inventory, batch-history and receipt navigation", async () => {

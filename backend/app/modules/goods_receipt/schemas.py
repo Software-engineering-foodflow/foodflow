@@ -3,7 +3,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.core.enums import GoodsReceiptStatus
+from app.core.enums import GoodsReceiptStatus, ReceiptApprovalStatus, ReceiptApprovalType
 from app.core.types import Money, PositiveQuantity
 
 BIGINT_MAX = 2**63 - 1
@@ -53,6 +53,27 @@ class ReceiptItemResponse(BaseModel):
     note: str | None
 
 
+class ReceiptReviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    approve: bool
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class ReceiptApprovalResponse(BaseModel):
+    id: int
+    type: ReceiptApprovalType
+    status: ReceiptApprovalStatus
+    requested_by_id: int
+    requested_by_name: str
+    requested_at: datetime
+    request_reason: str | None
+    reviewed_by_id: int | None
+    reviewed_by_name: str | None
+    reviewed_at: datetime | None
+    review_reason: str | None
+    snapshot: dict
+
+
 class ReceiptResponse(BaseModel):
     id: int
     receipt_number: str
@@ -60,6 +81,8 @@ class ReceiptResponse(BaseModel):
     supplier_name: str
     receipt_date: date
     status: GoodsReceiptStatus
+    requires_approval: bool
+    approvals: list[ReceiptApprovalResponse]
     created_by_id: int
     created_by_name: str
     created_at: datetime

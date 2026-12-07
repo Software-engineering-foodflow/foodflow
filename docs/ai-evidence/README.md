@@ -35,3 +35,9 @@
 | 2026-11-12～11-13 | ChiaJungTien | docs/b-d-diagrams-20261113 | B／D 文件、整合類別圖、循序圖與八大模組局部圖（已確認） | 12 | [20261113-chiajungtien-b-d-diagrams-01a1ac49](20261113-chiajungtien-b-d-diagrams-01a1ac49/) |
 | 2026-11-23 00:15 | 黃予岑 | docs/test-plan-e | 測試範圍要涵蓋所有 FR，以及 NFR-06 備份還原、NFR-07 負載測試。… | 13 | [20261123-mintguesss-7d7ecf31](20261123-mintguesss-7d7ecf31/) |
 | 2026-11-29 20:11 | 黃予岑 | test/f-ken-cases | 依據 _bmad-output/test-artifacts/test-desi… | 3 | [20261129-mintguesss-ecdc4e25](20261129-mintguesss-ecdc4e25/) |
+| 2026-11-30 10:32 | 黃予岑 | docs/test-report-backup-drill | <pasted_content id="ec0e"> | 2 | [20261130-mintguesss-295cf2d1](20261130-mintguesss-295cf2d1/) |
+| 2026-11-30 10:45 | 黃予岑 | docs/test-report-backup-drill | /ship-pr | 1 | [20261130-mintguesss-7fd63878](20261130-mintguesss-7fd63878/) |
+| 2026-11-30 | ChiaJungTien | feat/goods-receipt-approval | 庫存介面、進貨審核及最新 main 整合（依明確指示與驗證整理） | 摘要 | [20261130-chiajungtien-receipt-approval](20261130-chiajungtien-receipt-approval/) |
+| 2026-12-02 14:24 | ChiaJungTien |  | Ken\ | 21 | [20261202-chiajungtien-01a23569](20261202-chiajungtien-01a23569/) |
+| 2026-12-05 17:41 | 謝文佳 | docs/test-report-auth-master-data | 撰寫 F 文件 FR-01～FR-04 測試個案 | 7 | [20261205-user-01a24594](20261205-user-01a24594/) |
+| 2026-12-06 00:34 | 謝文佳 | feat/ops-nfr07-load-test | NFR-07 測資、k6 壓測與 F 報告 | 3 | [20261206-user-nfr07](20261206-user-nfr07/) |

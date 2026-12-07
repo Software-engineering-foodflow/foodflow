@@ -12,7 +12,7 @@ const BASE = "/api/v1/goods-receipts";
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 const draft: Receipt = { id: 1, receipt_number: "GR-00000001", supplier_id: 1, supplier_name: "青田供應商",
   receipt_date: "2026-11-06", status: "DRAFT", created_by_id: 2, created_by_name: "員工",
-  created_at: "2026-11-06T02:00:00Z", confirmed_at: null,
+  created_at: "2026-11-06T02:00:00Z", confirmed_at: null, requires_approval: false, approvals: [],
   items: [{ id: 11, ingredient_id: 5, ingredient_name: "雞胸肉", unit: "kg", quantity: "2.125",
     unit_price: "0.00", expiry_date: "2026-11-20", location_id: 3, location_name: "冷藏庫 A", note: null }] };
 const options = { suppliers: [{ id: 1, name: "青田供應商" }], ingredients: [{ id: 5, name: "雞胸肉", unit: "kg" }],
@@ -23,6 +23,7 @@ function renderPage(path: string, handler: Handler = () => undefined, initial: R
   const fetchMock = vi.fn(async (url: string, init: RequestInit = {}) => {
     const custom = handler(url, init);
     if (custom) return custom;
+    if (url === "/api/v1/auth/me") return json({ id: 2, role: "ADMIN", is_active: true, name: "管理者" });
     const kind = Object.keys(options).find((kind) => url.startsWith(`${BASE}/options/${kind}?`)) as keyof typeof options | undefined;
     if (kind) return json({ items: options[kind], total: options[kind].length, page: 1, page_size: 100 });
     if (url === `${BASE}/1` && (init.method ?? "GET") === "GET") return json(initial);
@@ -47,6 +48,179 @@ async function choose(name: RegExp, option: string, section?: HTMLElement) {
   fireEvent.click(scope.getByRole("combobox", { name }));
   fireEvent.click(await screen.findByRole("option", { name: option }));
 }
+
+const approval: Receipt["approvals"][number] = {
+  id: 7, type: "RECEIPT", status: "PENDING", requested_by_id: 3, requested_by_name: "一般員工",
+  requested_at: "2026-11-06T03:00:00Z", request_reason: null, reviewed_by_id: null,
+  reviewed_by_name: null, reviewed_at: null, review_reason: null, snapshot: {},
+};
+
+describe("receipt approvals", () => {
+  it("refreshes a committed submission after its response is lost", async () => {
+    let stored: Receipt = { ...draft, requires_approval: true };
+    const { client, fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path === "/api/v1/auth/me") return json({ id: 3, role: "STAFF", is_active: true });
+      if (path.endsWith("/submit")) {
+        stored = { ...stored, approvals: [approval] };
+        throw new TypeError("response lost after commit");
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "送交審核" }));
+    expect(await screen.findByText("無法連線到伺服器，請確認網路後再試")).toBeTruthy();
+    expect(await screen.findByText("待入庫審核")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "送交審核" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "儲存草稿" })).toBeNull();
+    expect(fetchMock.mock.calls.filter(([path, init]) => path === `${BASE}/1` && init?.method === "GET").length).toBeGreaterThan(1);
+    expect(client.getQueryState(queryKeys.inventory.all)?.isInvalidated).toBe(true);
+  });
+
+  it("shows the affected line numbers when approval revalidation fails", async () => {
+    const stored: Receipt = { ...draft, approvals: [approval] };
+    renderPage("/goods-receipts/1", (path) => {
+      if (path.endsWith("/review")) return json({ error: {
+        code: "VALIDATION_ERROR", message: "輸入資料有誤", details: {}, fields: [
+          { field: "items.0.expiry_date", message: "到期日不可早於進貨日或今天" },
+          { field: "items.1.ingredient_id", message: "請選擇啟用的食材" },
+        ],
+      } }, 422);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "審核通過" }));
+    fireEvent.click(await screen.findByRole("button", { name: "確認通過" }));
+    const error = await screen.findByText(/明細 1：到期日不可早於進貨日或今天/);
+    expect(error.textContent).toContain("明細 1：到期日不可早於進貨日或今天");
+    expect(error.textContent).toContain("明細 2：請選擇啟用的食材");
+  });
+
+  it("refreshes a submitted receipt after its successful response is lost", async () => {
+    let stored: Receipt = { ...draft, requires_approval: true };
+    const { client, fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path === "/api/v1/auth/me") return json({ id: 3, role: "STAFF", is_active: true });
+      if (path.endsWith("/submit")) {
+        stored = { ...stored, approvals: [approval] };
+        return Promise.reject(new TypeError("Response lost"));
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "送交審核" }));
+    expect(await screen.findByText("待入庫審核")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "儲存草稿" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "送交審核" })).toBeNull();
+    expect(fetchMock.mock.calls.filter(([path, init]) => path === `${BASE}/1` && init?.method === "GET").length).toBeGreaterThan(1);
+    expect(client.getQueryState(queryKeys.inventory.all)?.isInvalidated).toBe(true);
+  });
+
+  it("refreshes receipt state and stock queries after a stale review conflict", async () => {
+    let stored: Receipt = { ...draft, approvals: [approval] };
+    const { client, fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path.endsWith("/review")) {
+        stored = { ...stored, status: "CONFIRMED", approvals: [{ ...approval, status: "APPROVED",
+          reviewed_by_name: "另一位管理者", reviewed_by_id: 4, reviewed_at: "2026-11-06T04:00:00Z" }] };
+        return json({ error: { code: "STATE_CONFLICT", message: "此申請已處理", details: {}, fields: [] } }, 409);
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "審核通過" }));
+    fireEvent.click(await screen.findByRole("button", { name: "確認通過" }));
+    expect(await screen.findByText("此申請已處理")).toBeTruthy();
+    expect(await screen.findByText("已通過")).toBeTruthy();
+    expect(screen.getByText("已確認")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "審核通過" })).toBeNull();
+    expect(fetchMock.mock.calls.filter(([path, init]) => path === `${BASE}/1` && init?.method === "GET").length).toBeGreaterThan(1);
+    expect(client.getQueryState(queryKeys.inventory.all)?.isInvalidated).toBe(true);
+  });
+  it("sends staff drafts for approval and freezes content without confirmation", async () => {
+    let stored: Receipt = { ...draft, requires_approval: true };
+    const { fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path === "/api/v1/auth/me") return json({ id: 3, role: "STAFF", is_active: true });
+      if (path.endsWith("/submit")) { stored = { ...stored, approvals: [approval] }; return json(stored); }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "送交審核" }));
+    expect(await screen.findByText("進貨已送交管理者審核")).toBeTruthy();
+    expect(screen.getByText("待入庫審核")).toBeTruthy();
+    expect((screen.getByText("草稿").closest(".mantine-Badge-root") as HTMLElement).style.getPropertyValue("--badge-bg")).toContain("gray");
+    expect(screen.getByText(/申請人：一般員工/)).toBeTruthy();
+    expect(screen.getByRole("table", { name: "進貨明細" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "儲存草稿" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "審核通過" })).toBeNull();
+    expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/confirm"))).toBe(false);
+  });
+
+  it("requires a rejection reason and restores editing while retaining history", async () => {
+    let stored: Receipt = { ...draft, requires_approval: true, approvals: [approval] };
+    const { fetchMock } = renderPage("/goods-receipts/1", (path, init) => {
+      if (path.endsWith("/review")) {
+        const body = JSON.parse(String(init.body));
+        stored = { ...stored, approvals: [{ ...approval, status: "REJECTED", reviewed_by_id: 2,
+          reviewed_by_name: "管理者", reviewed_at: "2026-11-06T04:00:00Z", review_reason: body.reason }] };
+        return json(stored);
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "駁回申請" }));
+    fireEvent.click(await screen.findByRole("button", { name: "確認駁回" }));
+    expect(await screen.findByText("請填寫駁回原因")).toBeTruthy();
+    expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/review"))).toBe(false);
+    change(/^駁回原因/, "請補正日期");
+    fireEvent.click(screen.getByRole("button", { name: "確認駁回" }));
+    expect(await screen.findByText("申請已駁回")).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "儲存草稿" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "刪除草稿" })).toBeNull();
+    expect(screen.getByText("審核原因：請補正日期")).toBeTruthy();
+  });
+
+  it("approves a pending request with its explicit ID and updates stock queries", async () => {
+    let stored: Receipt = { ...draft, requires_approval: true, approvals: [approval] };
+    const { client, fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path.endsWith("/review")) {
+        stored = { ...stored, status: "CONFIRMED", approvals: [{ ...approval, status: "APPROVED",
+          reviewed_by_id: 2, reviewed_by_name: "管理者", reviewed_at: "2026-11-06T04:00:00Z" }] };
+        return json(stored);
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "審核通過" }));
+    fireEvent.click(await screen.findByRole("button", { name: "確認通過" }));
+    expect(await screen.findByText("審核已通過，庫存已同步更新")).toBeTruthy();
+    expect(fetchMock.mock.calls.some(([path, init]) => path === `${BASE}/1/approvals/7/review` && JSON.parse(String(init?.body)).approve)).toBe(true);
+    expect(client.getQueryState(queryKeys.inventory.all)?.isInvalidated).toBe(true);
+  });
+
+  it("keeps the original request ID when a new approval arrives while a dialog is open", async () => {
+    const initial: Receipt = { ...draft, approvals: [approval] };
+    const { client, fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path.endsWith("/review")) return json({ error: { code: "STATE_CONFLICT", message: "此申請已處理", fields: [] } }, 409);
+    }, initial);
+    fireEvent.click(await screen.findByRole("button", { name: "審核通過" }));
+    await act(async () => { client.setQueryData(queryKeys.goodsReceipt.detail(1), {
+      ...initial, approvals: [{ ...approval, status: "REJECTED" }, { ...approval, id: 8 }],
+    }); });
+    fireEvent.click(await screen.findByRole("button", { name: "確認通過" }));
+    expect(await screen.findByText("此申請已處理")).toBeTruthy();
+    expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/approvals/7/review"))).toBe(true);
+    expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/approvals/8/review"))).toBe(false);
+  });
+
+  it("lets staff request reversal without immediately reversing the receipt", async () => {
+    let stored: Receipt = { ...draft, status: "CONFIRMED" };
+    const { fetchMock } = renderPage("/goods-receipts/1", (path) => {
+      if (path === "/api/v1/auth/me") return json({ id: 3, role: "STAFF", is_active: true });
+      if (path.endsWith("/reversal-requests")) {
+        stored = { ...stored, approvals: [{ ...approval, type: "REVERSAL", request_reason: "誤登" }] };
+        return json(stored);
+      }
+      if (path === `${BASE}/1`) return json(stored);
+    }, stored);
+    fireEvent.click(await screen.findByRole("button", { name: "申請沖銷" }));
+    change(/^沖銷原因/, "誤登");
+    fireEvent.click(screen.getByRole("button", { name: "送出沖銷申請" }));
+    expect(await screen.findByText("待沖銷審核")).toBeTruthy();
+    expect(screen.getByText("已確認")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "整單沖銷" })).toBeNull();
+    expect(fetchMock.mock.calls.some(([path]) => path.endsWith("/reverse"))).toBe(false);
+  });
+});
 function change(name: RegExp, value: string, section?: HTMLElement) {
   fireEvent.change((section ? within(section) : screen).getByLabelText(name), { target: { value } });
 }
@@ -75,6 +249,8 @@ describe("GoodsReceiptsPage", () => {
       }
       if (path === `${BASE}/1`) return json(stored);
     });
+    expect(screen.queryByRole("table", { name: "進貨明細" })).toBeNull();
+    expect(screen.getByRole("region", { name: "明細 1" })).toBeTruthy();
     await choose(/^供應商/, "青田供應商");
     change(/^進貨日期/, "2026-11-06");
     await choose(/^食材/, "雞胸肉");
@@ -97,7 +273,8 @@ describe("GoodsReceiptsPage", () => {
     expect(patched?.items.map((item) => item.id)).toEqual([11, 12]);
     expect(patched?.items[0].quantity).toBe("4.5");
     expect(screen.queryByRole("button", { name: "儲存草稿" })).toBeNull();
-    expect((screen.getAllByLabelText(/^數量/)[0] as HTMLInputElement).matches(":disabled")).toBe(true);
+    expect(screen.getByRole("row", { name: "明細 1" }).textContent).toContain("4.5 kg");
+    expect(screen.queryByRole("textbox", { name: /^數量/ })).toBeNull();
     await waitFor(() => expect(client.getQueryState(queryKeys.inventory.all)?.isInvalidated).toBe(true));
   }, 15000);
 
@@ -127,6 +304,32 @@ describe("GoodsReceiptsPage", () => {
     expect(await screen.findByText("草稿已儲存")).toBeTruthy();
   });
 
+  it("preserves item ids, values and field-error focus after removing a middle detail card", async () => {
+    let sent: Draft | undefined;
+    const initial: Receipt = { ...draft, items: [
+      { ...draft.items[0], id: 11, quantity: "1.000" },
+      { ...draft.items[0], id: 12, quantity: "2.000" },
+      { ...draft.items[0], id: 13, quantity: "3.000", note: "原第三筆" },
+    ] };
+    renderPage("/goods-receipts/1", (_, init) => {
+      if (init.method !== "PATCH") return undefined;
+      sent = JSON.parse(String(init.body));
+      return json({ error: { code: "VALIDATION_ERROR", message: "第三筆數量有誤", details: {},
+        fields: [{ field: "items.1.quantity", message: "請核對原第三筆數量" }] } }, 422);
+    }, initial);
+    await screen.findByText("GR-00000001");
+    change(/^備註/, "保留第三筆修改", screen.getByRole("region", { name: "明細 3" }));
+    fireEvent.click(screen.getByRole("button", { name: "移除明細 2" }));
+    const second = screen.getByRole("region", { name: "明細 2" });
+    expect((within(second).getByLabelText(/^數量/) as HTMLInputElement).value).toBe("3.000");
+    expect((within(second).getByLabelText(/^備註/) as HTMLInputElement).value).toBe("保留第三筆修改");
+    fireEvent.click(screen.getByRole("button", { name: "儲存草稿" }));
+    expect(await within(second).findByText("請核對原第三筆數量")).toBeTruthy();
+    expect(sent?.items.map(item => item.id)).toEqual([11, 13]);
+    expect(sent?.items[1].quantity).toBe("3.000");
+    await waitFor(() => expect(document.activeElement).toBe(within(second).getByLabelText(/^數量/)));
+  });
+
   it("prefills ingredient_id even beyond the first option page", async () => {
     const many = Array.from({ length: 100 }, (_, index) => ({ id: index + 1, name: `食材${index + 1}`, unit: "kg" }));
     const { fetchMock } = renderPage("/goods-receipts/new?ingredient_id=101", (path) => {
@@ -149,13 +352,34 @@ describe("GoodsReceiptsPage", () => {
     expect(fetchMock.mock.calls.some(([path]) => path === BASE)).toBe(false);
   });
 
-  it("shows confirmed receipts and disabled references as read only", async () => {
+  it.each(["CONFIRMED", "REVERSED"] as const)("shows %s as a readonly table with historical names, zero prices and null values", async (status) => {
     const { fetchMock } = renderPage("/goods-receipts/1", (path) => path.includes("/options/")
       ? json({ items: [], total: 0, page: 1, page_size: 100 }) : undefined,
-    { ...draft, status: "CONFIRMED", confirmed_at: "2026-11-06T03:00:00Z" });
-    expect(await screen.findByText("此單為唯讀。")).toBeTruthy();
-    await waitFor(() => expect((screen.getByRole("combobox", { name: /^供應商/ }) as HTMLInputElement).value).toBe("青田供應商（已停用）"));
-    expect((screen.getByRole("combobox", { name: /^食材/ }) as HTMLInputElement).matches(":disabled")).toBe(true);
+    { ...draft, status, confirmed_at: "2026-11-06T03:00:00Z", items: [
+      { ...draft.items[0], batch_id: 91, batch_number: "B-00000011", note: "原始收貨備註\n第二行" },
+      { ...draft.items[0], id: 12, ingredient_name: "白米", unit: "袋", quantity: "3.000", unit_price: null,
+        location_name: "舊常溫架", batch_id: 92, batch_number: "B-00000012", note: null },
+    ] });
+    expect(await screen.findByRole("table", { name: "進貨明細" })).toBeTruthy();
+    expect(screen.getByText("供應商：青田供應商")).toBeTruthy();
+    const table = screen.getByRole("table", { name: "進貨明細" });
+    expect(within(table).getAllByRole("row")).toHaveLength(3);
+    const first = within(table).getByRole("row", { name: "明細 1" });
+    expect(within(first).getByText("雞胸肉")).toBeTruthy();
+    expect(within(first).getByText("2.125")).toBeTruthy();
+    expect(within(first).getByText("kg")).toBeTruthy();
+    expect(within(first).getByText("0.00")).toBeTruthy();
+    expect(within(first).getByText("2026-11-20")).toBeTruthy();
+    expect(within(first).getByText("冷藏庫 A")).toBeTruthy();
+    expect(within(first).getByText(/原始收貨備註/)).toBeTruthy();
+    expect(within(first).getByText("B-00000011").closest("td")?.textContent).toBe("B-00000011");
+    expect(screen.queryByText(/來源批次：|（ID：/)).toBeNull();
+    const second = within(table).getByRole("row", { name: "明細 2" });
+    expect(second.textContent).toContain("3.000 袋");
+    expect(within(second).getAllByText("—")).toHaveLength(2);
+    expect(within(second).getByText("舊常溫架")).toBeTruthy();
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
     expect(screen.queryByRole("button", { name: "確認入庫" })).toBeNull();
     expect(screen.queryByRole("button", { name: "刪除草稿" })).toBeNull();
     expect(screen.getByText("確認時間：2026/11/06 11:00")).toBeTruthy();
@@ -194,7 +418,7 @@ describe("GoodsReceiptsPage", () => {
     expect(stored.items.map((item) => item.id)).toEqual([11, 12]);
   });
 
-  it("clears an existing location to null when saving a draft", async () => {
+  it("has no location clear icon and deselects the same option to save null", async () => {
     let sent: Draft | undefined;
     renderPage("/goods-receipts/1", (_, init) => {
       if (init.method === "PATCH") {
@@ -203,7 +427,9 @@ describe("GoodsReceiptsPage", () => {
       }
     });
     await screen.findByText("GR-00000001");
-    fireEvent.click(await screen.findByRole("button", { name: "清除入庫位置" }));
+    expect(screen.queryByRole("button", { name: "清除入庫位置" })).toBeNull();
+    expect(screen.getByRole("combobox", { name: /^入庫位置/ }).closest(".mantine-Select-root")?.querySelector("button")).toBeNull();
+    await choose(/^入庫位置/, "R-01 冷藏庫 A");
     fireEvent.click(screen.getByRole("button", { name: "儲存草稿" }));
     expect(await screen.findByText("草稿已儲存")).toBeTruthy();
     expect(sent?.items[0].location_id).toBeNull();
@@ -270,8 +496,9 @@ describe("GoodsReceiptsPage", () => {
     change(/^數量/, "6");
     stored = { ...draft, status, items: [{ ...draft.items[0], quantity: "9.000" }] };
     await act(async () => { await client.invalidateQueries({ queryKey: queryKeys.goodsReceipt.detail(1) }); });
-    expect(await screen.findByText("此單為唯讀。")).toBeTruthy();
-    await waitFor(() => expect((screen.getByLabelText(/^數量/) as HTMLInputElement).value).toBe("9.000"));
+    expect(await screen.findByRole("table", { name: "進貨明細" })).toBeTruthy();
+    expect(within(screen.getByRole("table", { name: "進貨明細" })).getByText("9.000")).toBeTruthy();
+    expect(screen.queryByRole("textbox", { name: /^數量/ })).toBeNull();
   });
 
   it("keeps historical names neutral while options load or fail and formats Taipei time", async () => {
@@ -302,11 +529,29 @@ describe("FR07 query and reversal", () => {
     items: [{ ...draft.items[0], batch_id: 91, batch_number: "B-00000011" }] };
   const admin = { id: 2, name: "店長", role: "ADMIN", is_active: true };
 
+  it("shows reversed receipts in red in both the list and detail", async () => {
+    const reversed: Receipt = { ...confirmed, status: "REVERSED", reversal_reason: "測試沖銷" };
+    renderPage("/goods-receipts", (path) => path.startsWith(`${BASE}?`)
+      ? json({ items: [reversed], total: 1, page: 1, page_size: 20 }) : undefined, reversed);
+    const listBadge = await screen.findByText("已沖銷");
+    expect((listBadge.closest(".mantine-Badge-root") as HTMLElement).style.getPropertyValue("--badge-bg")).toContain("red");
+    fireEvent.click(screen.getByRole("link", { name: "查看 GR-00000001" }));
+    await screen.findByRole("table", { name: "進貨明細" });
+    expect((screen.getByText("已沖銷").closest(".mantine-Badge-root") as HTMLElement).style.getPropertyValue("--badge-bg")).toContain("red");
+    expect(screen.getByText("沖銷原因：測試沖銷")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "整單沖銷" })).toBeNull();
+  });
+
   it("combines URL filters, paginates, resets the page and preserves filters after returning", async () => {
     const { router, fetchMock } = renderPage("/goods-receipts?supplier_id=1&ingredient_id=5&page=2", (path) => {
       if (path.startsWith(`${BASE}?`)) return json({ items: [draft], total: 41, page: 2, page_size: 20 });
     });
     const open = await screen.findByRole("link", { name: "查看 GR-00000001" });
+    await waitFor(() => expect((screen.getByRole("combobox", { name: "查詢供應商" }) as HTMLInputElement).value).toBe("青田供應商"));
+    await waitFor(() => expect((screen.getByRole("combobox", { name: "查詢食材" }) as HTMLInputElement).value).toBe("雞胸肉"));
+    for (const label of ["查詢供應商", "查詢食材"]) {
+      expect(screen.getByRole("combobox", { name: label }).closest(".mantine-Select-root")?.querySelector("button")).toBeNull();
+    }
     expect(fetchMock.mock.calls.some(([path]) => path.includes("supplier_id=1") && path.includes("ingredient_id=5") && path.includes("page=2"))).toBe(true);
     expect(fetchMock.mock.calls.filter(([path]) => path.includes("/options/")).every(([path]) => path.includes("include_inactive=true"))).toBe(true);
     fireEvent.click(open);
@@ -319,6 +564,20 @@ describe("FR07 query and reversal", () => {
     change(/^查詢單號/, "GR-00000001");
     await waitFor(() => expect(router.state.location.search).not.toContain("page="));
     expect(router.state.location.search).toContain("supplier_id=1");
+    for (const [label, value] of [["待入庫審核", "RECEIPT"], ["待沖銷審核", "REVERSAL"]]) {
+      fireEvent.click(await screen.findByRole("button", { name: "3" }));
+      await waitFor(() => expect(router.state.location.search).toContain("page=3"));
+      await choose(/^審核狀態/, label);
+      await waitFor(() => {
+        expect(router.state.location.search).toContain(`approval_type=${value}`);
+        expect(router.state.location.search).not.toContain("page=");
+        expect(fetchMock.mock.calls.some(([path]) => path.includes(`approval_type=${value}`) && path.includes("page=1"))).toBe(true);
+      });
+      expect(router.state.location.search).toContain("supplier_id=1");
+      expect(router.state.location.search).toContain("ingredient_id=5");
+    }
+    fireEvent.click(screen.getByRole("button", { name: "清除篩選" }));
+    await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
   it("shows empty results and retries a failed query", async () => {
@@ -345,7 +604,7 @@ describe("FR07 query and reversal", () => {
         return new Promise<Response>((resolve) => { finish = resolve; });
       }
     }, confirmed);
-    expect(await screen.findByText(/來源批次：B-00000011/)).toBeTruthy();
+    expect(await screen.findByText("B-00000011")).toBeTruthy();
     fireEvent.click(await screen.findByRole("button", { name: "整單沖銷" }));
     expect(within(screen.getByRole("dialog")).getByText("沖銷單據：GR-00000001")).toBeTruthy();
     expect(within(screen.getByRole("dialog")).getByText("共 1 筆明細：雞胸肉 2.125 kg")).toBeTruthy();
@@ -370,7 +629,7 @@ describe("FR07 query and reversal", () => {
   it.each(["STAFF", "ADMIN"])("limits reversal controls by role and state: %s", async (role) => {
     renderPage("/goods-receipts/1", (path) => path === "/api/v1/auth/me" ? json({ ...admin, role }) : undefined,
       role === "ADMIN" ? { ...confirmed, status: "REVERSED", reversed_at: "2026-11-06T04:00:00Z", reversed_by_name: "店長", reversal_reason: "先前沖銷" } : confirmed);
-    await screen.findByText("此單為唯讀。");
+    await screen.findByRole("table", { name: "進貨明細" });
     expect(screen.queryByRole("button", { name: "整單沖銷" })).toBeNull();
     if (role === "ADMIN") expect(await screen.findByText("沖銷原因：先前沖銷")).toBeTruthy();
   });

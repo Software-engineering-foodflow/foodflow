@@ -5,7 +5,7 @@
 
 本節測試 `waste、stocktake、reports` 模組，對應 SRS FR-15～FR-18，共 22 個個案。各案原執行日期保留。12 月 7 日已複驗本章對應自動化測試，結果與基準見貳章郭明儒補充。
 
-> **報廢個案照 SRS 寫，暫緩執行。** 預期結果一律照「確認即扣庫存」寫。依測試計畫 D-1，報廢待審核流程移除（另開分支）合併前，TC-FR15-01～09 都不執行，結果記為「阻擋」，不記「失敗」；TC-FR15-08 是為此新增的個案。盤點與統計（FR-16～FR-18）照常執行。
+> **報廢個案照 SRS 寫，暫緩執行。** 預期結果一律照「確認即扣庫存」寫。依[QA 測試設計 D-1](../../_bmad-output/test-artifacts/test-design-qa.md#已決定事項小組-2026-11-23-確認)，報廢待審核流程移除（另開分支）合併前，TC-FR15-01～09 都不執行，結果記為「阻擋」，不記「失敗」；TC-FR15-08 是為此新增的個案。盤點與統計（FR-16～FR-18）照常執行。
 
 **個案一覽**
 
@@ -242,7 +242,7 @@
 | 實際結果 | 12/07 API 與前端元件補測均通過。五種篩選、分頁總數 2、完整明細欄位與非 FEFO 標記均與預期相符。 |
 | 通過與否 | 通過；執行方式：PostgreSQL API 與前端元件測試；日期：2026-12-07 |
 
-備註：對應自動化測試：`int/test_waste_reports.py::test_each_report_filter_excludes_other_records_and_counts_before_pagination`
+備註：篩選整合測試保留在 test_waste_reports.py。完整補測已納入 [PostgreSQL API 測試](../../backend/tests/integration/test_fr17_acceptance.py)與[報表元件測試](../../frontend/src/features/reports/transaction-table.test.tsx)。執行方式見[郭明儒測試結果](westgwa-test-results.md)。
 
 #### TC-FR17-02：沖銷可追查原紀錄；位置變更與數量異動分開呈現
 
@@ -363,4 +363,3 @@
 | 通過與否 | 通過；執行方式：自動化測試；日期：2026-11-29 |
 
 備註：對應自動化測試：`unit/test_reports.py::test_opening_only_and_cross_period_reversal_balance`
-

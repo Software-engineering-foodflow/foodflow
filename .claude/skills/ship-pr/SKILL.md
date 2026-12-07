@@ -1,9 +1,11 @@
 ---
-name: ship
-description: 把目前分支的工作一次收尾：產生 AI 使用紀錄、commit、push、開 PR。使用者說 ship、收尾、推上去、開 PR、提交這次的工作時使用。
+name: ship-pr
+description: 把目前分支的工作一次收尾：產生 AI 使用紀錄、commit、push、開 PR。使用者說 /ship-pr、ship、收尾、推上去、開 PR、提交這次的工作時使用。
 ---
 
-# ship：收尾並開 PR
+# ship-pr：收尾並開 PR
+
+> 指令名稱用 `/ship-pr`：Claude Code 內建了 `/ship`，同名的專案技能會被蓋掉，內建版會改成自動審查、推送並持續監看 PR。
 
 把目前分支的變更整理成一個 commit，連同 AI 使用紀錄推上 GitHub 並開 PR。實際動作由 `scripts/ship.mjs` 執行，你負責檢查、寫訊息、呼叫它。
 
@@ -30,8 +32,8 @@ description: 把目前分支的工作一次收尾：產生 AI 使用紀錄、com
 
 ## 規則
 
-- 使用者輸入 `/ship`，就等於授權這次的 commit、push 與開 PR；`scripts/ship.mjs` 用使用者本人的 git 身分執行，符合 CLAUDE.md「由組員本人 commit 與 push」。
-- 執行前如果有審查（例如 code review）並修正了問題，修完重跑第 3 步的檢查，通過就直接繼續第 4～7 步，不要停下來請使用者再輸入一次 `/ship`，也不要再開第二輪審查。檢查沒過才停下來回報。
+- 使用者輸入 `/ship-pr`，就等於授權這次的 commit、push 與開 PR；`scripts/ship.mjs` 用使用者本人的 git 身分執行，符合 CLAUDE.md「由組員本人 commit 與 push」。
+- 執行前如果有審查（例如 code review）並修正了問題，修完重跑第 3 步的檢查，通過就直接繼續第 4～7 步，不要停下來請使用者再輸入一次 `/ship-pr`，也不要再開第二輪審查。檢查沒過才停下來回報。
 - 分支名稱不符合 `feat/`、`fix/`、`docs/`、`chore/` 加 `<模組>-<簡述>` 時，先停下來請使用者改名，不要自己 `git branch -m`。
 - commit 訊息與 PR 說明**不可以**加任何 AI 署名（Co-Authored-By、Generated with 等）。
 - 不要用 `--force` push，不要改寫已推上去的歷史。

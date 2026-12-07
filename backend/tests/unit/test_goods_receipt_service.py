@@ -19,7 +19,10 @@ from tests.integration.factories import NOW, TODAY
 class FakeReceiptRepository(GoodsReceiptRepository):
     def __init__(self):
         self.receipts = {}
-        self.employees = {}
+        self.employees = {
+            value: Employee(id=value, role=EmployeeRole.ADMIN, is_active=True)
+            for value in (7, 9, 10)
+        }
         self.ledger = None
         self.list_filters = None
         self.suppliers = {1: Supplier(id=1, name="供應商", is_active=True)}
@@ -27,6 +30,7 @@ class FakeReceiptRepository(GoodsReceiptRepository):
         self.locations = {1: StorageLocation(id=1, name="位置", is_active=True)}
         self.ids = count(1)
         self.item_ids = count(1)
+        self.approval_ids = count(1)
         self.locks = []
 
     def list(self, **filters):
@@ -48,6 +52,16 @@ class FakeReceiptRepository(GoodsReceiptRepository):
     def lock(self, receipt_id):
         self.locks.append(receipt_id)
         return self.get(receipt_id)
+
+    def lock_approval(self, receipt_id, approval_id):
+        return next(
+            (
+                approval
+                for approval in self.receipts[receipt_id].approvals
+                if approval.id == approval_id
+            ),
+            None,
+        )
 
     def supplier(self, supplier_id):
         return self.suppliers.get(supplier_id)
@@ -74,6 +88,9 @@ class FakeReceiptRepository(GoodsReceiptRepository):
 
     def flush(self):
         for receipt in self.receipts.values():
+            for approval in receipt.approvals:
+                if approval.id is None:
+                    approval.id = next(self.approval_ids)
             for item in receipt.items:
                 if item.id is None:
                     item.id = next(self.item_ids)
@@ -105,7 +122,7 @@ def create(service, items=None, **overrides):
 
 def test_draft_and_confirmation_share_operation_and_are_idempotent(setup):
     service, repo, ledger, uow = setup
-    receipt = create(service, [line(), line(unit_price=None)])
+    receipt = create(service, [line(), line(unit_price=None)], operator_id=9)
     assert ledger.batches == {}
     service.confirm(receipt.id, operator_id=9)
     assert len(ledger.batches) == len(ledger.transactions) == 2
@@ -181,12 +198,20 @@ def test_update_preserves_ids_and_rejects_foreign_or_duplicate_ids(setup):
     service, _, _, _ = setup
     receipt = create(service, [line(), line()])
     retained = receipt.items[1].id
-    service.update(receipt.id, supplier_id=1, receipt_date=TODAY, items=[line(id=retained), line()])
+    service.update(
+        receipt.id,
+        supplier_id=1,
+        receipt_date=TODAY,
+        items=[line(id=retained), line()],
+        operator_id=7,
+    )
     assert receipt.items[0].id == retained
     assert receipt.items[1].id > retained
     for items in ([line(id=999)], [line(id=retained), line(id=retained)]):
         with pytest.raises(DomainError):
-            service.update(receipt.id, supplier_id=1, receipt_date=TODAY, items=items)
+            service.update(
+                receipt.id, supplier_id=1, receipt_date=TODAY, items=items, operator_id=7
+            )
 
 
 @pytest.mark.parametrize("status", [GoodsReceiptStatus.CONFIRMED, GoodsReceiptStatus.REVERSED])
@@ -195,8 +220,10 @@ def test_non_draft_update_delete_conflict_precedes_reference_validation(setup, s
     receipt = create(service)
     receipt.status = status
     for action in (
-        lambda: service.update(receipt.id, supplier_id=999, receipt_date=TODAY, items=[line()]),
-        lambda: service.delete(receipt.id),
+        lambda: service.update(
+            receipt.id, supplier_id=999, receipt_date=TODAY, items=[line()], operator_id=7
+        ),
+        lambda: service.delete(receipt.id, operator_id=7),
     ):
         with pytest.raises(DomainError) as failure:
             action()
@@ -210,7 +237,7 @@ def test_missing_receipt_is_404(setup):
     service, _, _, _ = setup
     for action in (
         lambda: service.get(999),
-        lambda: service.delete(999),
+        lambda: service.delete(999, operator_id=7),
         lambda: service.confirm(999, operator_id=7),
     ):
         with pytest.raises(DomainError) as failure:

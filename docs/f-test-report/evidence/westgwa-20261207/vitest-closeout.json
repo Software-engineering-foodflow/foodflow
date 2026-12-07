@@ -1,0 +1,1404 @@
+{
+  "passed": 321,
+  "files": [
+    {
+      "file": "src/app/layout.test.tsx",
+      "tests": [
+        {
+          "name": "AppLayout navigation lists every item in order for managers",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation hides stocktake and employee accounts from staff but keeps master data for lookup",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation marks the current item and matches the home item exactly",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation opens the master data group when a child page is loaded directly",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation starts open on a 1024px tablet and can collapse",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation starts closed on narrow screens and closes after choosing an item",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation starts closed as an overlay below 768px",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation opens the master data group when a child page is reached by in-app navigation",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation marks the master data group when it is collapsed on one of its pages",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation closes the overlay when the route changes outside the navigation",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout navigation marks the current item regardless of URL case",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout header and user card drops the top bar on wide screens and puts brand, user and sign out in the sidebar",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout header and user card collapses from the brand row and leaves a top-left expand button",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout header and user card keeps a slim top bar with the toggle and brand on narrow screens",
+          "status": "passed"
+        },
+        {
+          "name": "AppLayout header and user card shows the employee and role and signs out to the login page",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/app/router.test.tsx",
+      "tests": [
+        {
+          "name": "router mounts implemented /waste-records",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts implemented /reports",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts implemented /stocktakes",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts /ingredients as a working master data page",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts /ingredient-categories as a working master data page",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts /suppliers as a working master data page",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts the working alerts home with server filters",
+          "status": "passed"
+        },
+        {
+          "name": "router lands alert action /issues/new?ingredient_id=5 on the 領用 page and marks it active",
+          "status": "passed"
+        },
+        {
+          "name": "router lands alert action /waste-records/new?batch_id=9 on the 報廢 page and marks it active",
+          "status": "passed"
+        },
+        {
+          "name": "router lands alert action /goods-receipts/new?ingredient_id=5 on the 進貨 page and marks it active",
+          "status": "passed"
+        },
+        {
+          "name": "router keeps the app frame for unknown paths",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts the inventory query with readonly filters",
+          "status": "passed"
+        },
+        {
+          "name": "router still mounts the employee page",
+          "status": "passed"
+        },
+        {
+          "name": "router mounts the goods receipt entry with draft creation and known-number navigation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/app/theme.test.ts",
+      "tests": [
+        {
+          "name": "theme keeps the forest palette, Noto Sans TC and 44px touch targets",
+          "status": "passed"
+        },
+        {
+          "name": "theme uses forest.8 for filled components and the DESIGN.md text color",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines expired with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines today with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines soon with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines lowStock with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines normal with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines chilled with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines frozen with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines ambient with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines red with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines orange with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines green with its background at index 0 and text at index 8",
+          "status": "passed"
+        },
+        {
+          "name": "theme maps gray to the DESIGN.md neutrals",
+          "status": "passed"
+        },
+        {
+          "name": "theme gives every status badge a palette defined in the theme",
+          "status": "passed"
+        },
+        {
+          "name": "theme defines every var(--ff-*) used anywhere in src",
+          "status": "passed"
+        },
+        {
+          "name": "resolveVariantColors uses index 0 as background and index 8 as text for light variants",
+          "status": "passed"
+        },
+        {
+          "name": "resolveVariantColors falls back to Mantine for variant filled with color expired",
+          "status": "passed"
+        },
+        {
+          "name": "resolveVariantColors falls back to Mantine for variant light with color forest.8",
+          "status": "passed"
+        },
+        {
+          "name": "Button primary style uses the gradient for {}",
+          "status": "passed"
+        },
+        {
+          "name": "Button primary style uses the gradient for {\"color\":\"forest\"}",
+          "status": "passed"
+        },
+        {
+          "name": "Button primary style uses the gradient for {\"variant\":\"filled\"}",
+          "status": "passed"
+        },
+        {
+          "name": "Button primary style keeps Mantine colors for {\"color\":\"red\"}",
+          "status": "passed"
+        },
+        {
+          "name": "Button primary style keeps Mantine colors for {\"variant\":\"default\"}",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/formatDateTime.test.ts",
+      "tests": [
+        {
+          "name": "台北午夜前後與含時區輸入顯示同一業務日期",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/shared.test.tsx",
+      "tests": [
+        {
+          "name": "request sends JSON body with idempotency key and same-origin credentials",
+          "status": "passed"
+        },
+        {
+          "name": "request turns the unified error format into ApiError",
+          "status": "passed"
+        },
+        {
+          "name": "request redirects to the login page on 401 and still rejects",
+          "status": "passed"
+        },
+        {
+          "name": "request turns a network failure into ApiError with a Chinese message",
+          "status": "passed"
+        },
+        {
+          "name": "request rethrows AbortError as is",
+          "status": "passed"
+        },
+        {
+          "name": "request rejects a 2xx response that is not JSON",
+          "status": "passed"
+        },
+        {
+          "name": "request rejects an accepted status that is not JSON",
+          "status": "passed"
+        },
+        {
+          "name": "request returns undefined for 204",
+          "status": "passed"
+        },
+        {
+          "name": "request does not redirect again when already on the login page",
+          "status": "passed"
+        },
+        {
+          "name": "invalidateStockQueries invalidates every stock related feature and nothing else",
+          "status": "passed"
+        },
+        {
+          "name": "invalidateStockQueries query key roots are unique",
+          "status": "passed"
+        },
+        {
+          "name": "invalidateStockQueries keeps alerts and inventory always stale",
+          "status": "passed"
+        },
+        {
+          "name": "createQueryClient retry does not retry 4xx ApiError",
+          "status": "passed"
+        },
+        {
+          "name": "createQueryClient retry retries ApiError 500 at most 3 times",
+          "status": "passed"
+        },
+        {
+          "name": "createQueryClient retry retries network failure at most 3 times",
+          "status": "passed"
+        },
+        {
+          "name": "createQueryClient retry retries other errors at most 3 times",
+          "status": "passed"
+        },
+        {
+          "name": "useIdempotencyKey keeps the key across renders and changes it only on rotate",
+          "status": "passed"
+        },
+        {
+          "name": "alertActionPath maps each alert action to its route and parameter",
+          "status": "passed"
+        },
+        {
+          "name": "alertActionPath refuses a waste action without a batch",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows text for EXPIRED",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows text for EXPIRES_TODAY",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows text for EXPIRING_SOON",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows text for LOW_STOCK",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows text for NORMAL",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/alerts/alerts.test.tsx",
+      "tests": [
+        {
+          "name": "顯示後端量、狀態、時間及補貨連結，員工沒有設定入口且過期沒有領用",
+          "status": "passed"
+        },
+        {
+          "name": "即期批次的領用與報廢連結依 AD-23 帶食材與批次參數",
+          "status": "passed"
+        },
+        {
+          "name": "狀態篩選送後端並顯示篩選後清單",
+          "status": "passed"
+        },
+        {
+          "name": "管理者設定遇到422保留輸入與欄位錯誤",
+          "status": "passed"
+        },
+        {
+          "name": "過期全數報廢使用預警快照，失敗保留錯誤且不顯示完成",
+          "status": "passed"
+        },
+        {
+          "name": "報廢申請成功仍保留預警並使用重查的伺服器時間",
+          "status": "passed"
+        },
+        {
+          "name": "設定快取存在但重查失敗時不能按鈕或表單提交",
+          "status": "passed"
+        },
+        {
+          "name": "設定儲存0後關框、失效庫存查詢並移除即期及更新伺服器時間",
+          "status": "passed"
+        },
+        {
+          "name": "位置篩選送location_id、區分全店與位置量，清除後恢復全清單",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/reports/master-detail.test.tsx",
+      "tests": [
+        {
+          "name": "全分頁載入，拒絕總數變化、重複與缺頁，不回傳部分結果",
+          "status": "passed"
+        },
+        {
+          "name": "三位精度事件口徑、沖銷不抵損耗、關注排序及台北月界",
+          "status": "passed"
+        },
+        {
+          "name": "跨批搜尋保留整個食材彙總、分單位KPI、四類Tabs與ESC關閉保留搜尋",
+          "status": "passed"
+        },
+        {
+          "name": "後續頁失敗不顯示局部數量，切換區間載入時隱藏舊數字",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/reports/reports.test.tsx",
+      "tests": [
+        {
+          "name": "空查詢下清除未套用篩選會重設全部輸入",
+          "status": "passed"
+        },
+        {
+          "name": "員工能查統計但不請求報廢分布，總覽載入完整日期區間",
+          "status": "passed"
+        },
+        {
+          "name": "管理者展開負數沖銷明細與原異動連結",
+          "status": "passed"
+        },
+        {
+          "name": "分組鍵與單位的字串串接碰撞不會連動展開",
+          "status": "passed"
+        },
+        {
+          "name": "總覽搜尋不清除未套用篩選，也不重設位置頁",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/reports/review-regression.test.tsx",
+      "tests": [
+        {
+          "name": "清除日期驗證錯誤且位置API省略空日期",
+          "status": "passed"
+        },
+        {
+          "name": "表單篩選{ ingredient: '1' }匹配食材但保留整區間總量",
+          "status": "passed"
+        },
+        {
+          "name": "表單篩選{ batch: '2' }匹配食材但保留整區間總量",
+          "status": "passed"
+        },
+        {
+          "name": "表單篩選{ operator: '2' }匹配食材但保留整區間總量",
+          "status": "passed"
+        },
+        {
+          "name": "表單篩選{ kind: '報廢' }匹配食材但保留整區間總量",
+          "status": "passed"
+        },
+        {
+          "name": "表單篩選{ ingredient: '1', batch: '2', …(2) }匹配食材但保留整區間總量",
+          "status": "passed"
+        },
+        {
+          "name": "歷史追溯保留URL context且批次導向真正歷程，區間外單筆明確標示",
+          "status": "passed"
+        },
+        {
+          "name": "聚合missing錯誤顯示重試而不渲染總計",
+          "status": "passed"
+        },
+        {
+          "name": "聚合mismatch錯誤顯示重試而不渲染總計",
+          "status": "passed"
+        },
+        {
+          "name": "聚合unit錯誤顯示重試而不渲染總計",
+          "status": "passed"
+        },
+        {
+          "name": "深連結刷新及失敗隱藏cached期間公式但保留單筆",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/reports/transaction-table.test.tsx",
+      "tests": [
+        {
+          "name": "TC-FR17-01 shows the traceable transaction fields and non-FEFO badge",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/stocktake/stocktake.test.tsx",
+      "tests": [
+        {
+          "name": "管理者盤點 員工不載入批次且不能預覽確認",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 多筆預覽傳送字串及版本；成功失效八組查詢並顯示持久化結果",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 預覽後修改 actual 清除舊預覽",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 預覽後修改 reason 清除舊預覽",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 預覽後修改 add 清除舊預覽",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 預覽後修改 remove 清除舊預覽",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 409保留輸入、顯示最新量，清除預覽且刷新庫存",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 網路失敗可重試相同預覽；pending禁止編輯與連按；無差額成功有明確提示",
+          "status": "passed"
+        },
+        {
+          "name": "管理者盤點 預覽pending不重複送出；422欄位錯誤保留輸入",
+          "status": "passed"
+        },
+        {
+          "name": "加入後輸入緊接所選批次列，關閉重開仍保留",
+          "status": "passed"
+        },
+        {
+          "name": "搜尋隱藏已選批次仍保留可編輯輸入",
+          "status": "passed"
+        },
+        {
+          "name": "定期與其他必填、切換清週期、預覽以請求內容正規化原因",
+          "status": "passed"
+        },
+        {
+          "name": "非當頁已選批次的422原因、週期、說明錯誤可見",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/waste/waste.test.tsx",
+      "tests": [
+        {
+          "name": "approve 成功關框並重新顯示審核結果",
+          "status": "passed"
+        },
+        {
+          "name": "reject 成功關框並重新顯示審核結果",
+          "status": "passed"
+        },
+        {
+          "name": "普通申請結果未知時關框重開保留原內容與key並禁止另送全數",
+          "status": "passed"
+        },
+        {
+          "name": "normal 申請成功返回申請第一頁",
+          "status": "passed"
+        },
+        {
+          "name": "full 申請成功返回申請第一頁",
+          "status": "passed"
+        },
+        {
+          "name": "全數申請成功後外層彈窗關閉且成功訊息可見",
+          "status": "passed"
+        },
+        {
+          "name": "取消指定批次後瀏覽器返回會重新開啟申請",
+          "status": "passed"
+        },
+        {
+          "name": "核准庫存不足顯示伺服器最新剩餘量",
+          "status": "passed"
+        },
+        {
+          "name": "待審核申請沒有異動連結；管理員駁回必填原因且失敗保留輸入",
+          "status": "passed"
+        },
+        {
+          "name": "報廢表單 保留網路失敗輸入與key；重試成功才清空並失效八類查詢",
+          "status": "passed"
+        },
+        {
+          "name": "報廢表單 修改內容換key；pending不重複送出；顯示欄位錯誤",
+          "status": "passed"
+        },
+        {
+          "name": "報廢表單 URL預選批次由真API載入，清單空資料如實顯示",
+          "status": "passed"
+        },
+        {
+          "name": "全數報廢固定開框快照；409後重開才用新量與新key",
+          "status": "passed"
+        },
+        {
+          "name": "一般員工清單不出現金額",
+          "status": "passed"
+        },
+        {
+          "name": "全數報廢衝突後實際頁面重讀批次，重開使用最新量",
+          "status": "passed"
+        },
+        {
+          "name": "報廢送出期間禁止切換批次與另開全數報廢",
+          "status": "passed"
+        },
+        {
+          "name": "全數報廢結果未知時關框重開仍重試原快照與key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/ui/PageHeader.test.tsx",
+      "tests": [
+        {
+          "name": "PageHeader shows the title as the page heading with description and actions",
+          "status": "passed"
+        },
+        {
+          "name": "PageHeader renders without description or actions",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/ui/Quantity.test.tsx",
+      "tests": [
+        {
+          "name": "formatQuantity formats 30.000 as 30",
+          "status": "passed"
+        },
+        {
+          "name": "formatQuantity formats 2.500 as 2.5",
+          "status": "passed"
+        },
+        {
+          "name": "formatQuantity formats 0.250 as 0.25",
+          "status": "passed"
+        },
+        {
+          "name": "formatQuantity formats 0.001 as 0.001",
+          "status": "passed"
+        },
+        {
+          "name": "formatQuantity formats 12 as 12",
+          "status": "passed"
+        },
+        {
+          "name": "formatQuantity formats 10.000 as 10",
+          "status": "passed"
+        },
+        {
+          "name": "Quantity renders the fraction separately so it can be smaller",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/shared/ui/ui.test.tsx",
+      "tests": [
+        {
+          "name": "StatusBadge shows EXPIRED as a strong badge with a dot and filled background",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows EXPIRES_TODAY as a strong badge with a dot and filled background",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows LOW_STOCK as a strong badge with a dot and filled background",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows EXPIRING_SOON with only a dot",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge shows NORMAL as gray text without a dot",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge starts with the status word when a detail is given",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge formats EXPIRED with -1 days from the backend",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge formats EXPIRES_TODAY with 0 days from the backend",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge formats EXPIRING_SOON with 2 days from the backend",
+          "status": "passed"
+        },
+        {
+          "name": "StatusBadge formats NORMAL with 5 days from the backend",
+          "status": "passed"
+        },
+        {
+          "name": "ActiveBadge shows text for active=true",
+          "status": "passed"
+        },
+        {
+          "name": "ActiveBadge shows text for active=false",
+          "status": "passed"
+        },
+        {
+          "name": "CodeTag shows the code in the monospace font",
+          "status": "passed"
+        },
+        {
+          "name": "StorageTypeIcon is decorative and carries the storage type",
+          "status": "passed"
+        },
+        {
+          "name": "PageHeader icon keeps the h1 name to the title when an icon is shown",
+          "status": "passed"
+        },
+        {
+          "name": "PageHeader breadcrumb shows the trail above the title joined by slashes",
+          "status": "passed"
+        },
+        {
+          "name": "EmptyState shows title, description and action",
+          "status": "passed"
+        },
+        {
+          "name": "EmptyState uses the requested heading level",
+          "status": "passed"
+        },
+        {
+          "name": "DataTable renders the head and caller rows with an accessible name",
+          "status": "passed"
+        },
+        {
+          "name": "DataTable drops the outer frame in flush mode",
+          "status": "passed"
+        },
+        {
+          "name": "Toolbar lays out a labelled search input and filters",
+          "status": "passed"
+        },
+        {
+          "name": "Toolbar puts unlabelled controls in one row in row mode",
+          "status": "passed"
+        },
+        {
+          "name": "FormModal does not close on overlay click by default",
+          "status": "passed"
+        },
+        {
+          "name": "FormModal does not close on overlay click while busy even when outside clicks are allowed",
+          "status": "passed"
+        },
+        {
+          "name": "FormModal closes with Escape and shows the close button when idle",
+          "status": "passed"
+        },
+        {
+          "name": "FormModal stays open on Escape and overlay click and hides the close button while busy",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/auth/pages/Auth.test.tsx",
+      "tests": [
+        {
+          "name": "authentication blocks form entry while checking an existing session, then redirects",
+          "status": "passed"
+        },
+        {
+          "name": "authentication shows initial session network failure and recovers on retry",
+          "status": "passed"
+        },
+        {
+          "name": "authentication shows initial session server failure and recovers on retry",
+          "status": "passed"
+        },
+        {
+          "name": "authentication settles an expired session and clears operational data without leaving a pending guard",
+          "status": "passed"
+        },
+        {
+          "name": "authentication preserves login inputs after invalid credentials without redirecting",
+          "status": "passed"
+        },
+        {
+          "name": "authentication navigates to the home page after successful login",
+          "status": "passed"
+        },
+        {
+          "name": "authentication clears operational caches when switching identities and logging out",
+          "status": "passed"
+        },
+        {
+          "name": "employee management redirects successful self-demotion and removes operational caches",
+          "status": "passed"
+        },
+        {
+          "name": "employee management redirects successful self-deactivation and removes operational caches",
+          "status": "passed"
+        },
+        {
+          "name": "employee management redirects successful self-password reset and removes operational caches",
+          "status": "passed"
+        },
+        {
+          "name": "employee management denies staff and never fetches the management API",
+          "status": "passed"
+        },
+        {
+          "name": "employee management keeps create form values and shows field errors when save fails",
+          "status": "passed"
+        },
+        {
+          "name": "employee management requires explicit confirmation for deactivation",
+          "status": "passed"
+        },
+        {
+          "name": "employee management shows empty results and sends search/role/status filters with pagination reset",
+          "status": "passed"
+        },
+        {
+          "name": "employee management returns to page one after editing the last match on page two",
+          "status": "passed"
+        },
+        {
+          "name": "employee management recovers the employee list after retry",
+          "status": "passed"
+        },
+        {
+          "name": "employee management keeps the reset password form on a server failure",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/health/pages/HomePage.test.tsx",
+      "tests": [
+        {
+          "name": "HomePage shows healthy status from /health",
+          "status": "passed"
+        },
+        {
+          "name": "HomePage shows degraded status when the database is down",
+          "status": "passed"
+        },
+        {
+          "name": "HomePage shows an error when the backend cannot be reached",
+          "status": "passed"
+        },
+        {
+          "name": "HomePage hides the old healthy status when a refetch fails",
+          "status": "passed"
+        },
+        {
+          "name": "HomePage treats a non-JSON proxy error as backend failure",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/inventory/pages/InventoryPage.test.tsx",
+      "tests": [
+        {
+          "name": "Inventory readonly query shows stock, expired and safety quantities with whole-store low stock",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query AND filters are shareable URLs, reset pagination, and include historical options",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query preserves each level's filters and pages on return",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query normalizes invalid page -1",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query normalizes invalid page bad",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query normalizes invalid page 0",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query normalizes invalid page 9007199254740992",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query returns to a valid page when results shrink",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query renders loading, failure and retry without presenting a previous search as current",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query keeps depleted and reversed history and links to the existing receipt detail",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query paginates quantity and position independently and shows the reversal original",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query shows empty histories and an empty batch list",
+          "status": "passed"
+        },
+        {
+          "name": "Inventory readonly query stock invalidation covers all inventory keys",
+          "status": "passed"
+        },
+        {
+          "name": "allows ADMIN to navigate inventory query pages without write actions",
+          "status": "passed"
+        },
+        {
+          "name": "allows STAFF to navigate inventory query pages without write actions",
+          "status": "passed"
+        },
+        {
+          "name": "keeps valid batch results while location-name loading fails and recovers",
+          "status": "passed"
+        },
+        {
+          "name": "fetches historical options beyond 100 entries and sends the selected second-page ID",
+          "status": "passed"
+        },
+        {
+          "name": "hides all select clear icons while keeping deselection",
+          "status": "passed"
+        },
+        {
+          "name": "keeps Chinese composition local and searches only after the text is committed",
+          "status": "passed"
+        },
+        {
+          "name": "syncs the search text with URL navigation and clears uncommitted composition",
+          "status": "passed"
+        },
+        {
+          "name": "preserves pagination when Chinese composition is cancelled without changing the search",
+          "status": "passed"
+        },
+        {
+          "name": "accepts ordinary typing after URL navigation interrupts Chinese composition",
+          "status": "passed"
+        },
+        {
+          "name": "cancels composition when URL navigation keeps the search but changes other filters",
+          "status": "passed"
+        },
+        {
+          "name": "preserves exact BIGINT response strings in inventory, batch-history and receipt navigation",
+          "status": "passed"
+        },
+        {
+          "name": "roundtrips nondefault overview, batch, quantity and location pages",
+          "status": "passed"
+        },
+        {
+          "name": "corrects simultaneous shrinking history totals without overwriting sibling pages or parent filters",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/issue/pages/IssuesPage.test.tsx",
+      "tests": [
+        {
+          "name": "IssuesPage preselects the ingredient from the alert link and shows the FEFO suggestion",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage rechecks changed lines with the backend and asks for a reason only when it says non-FEFO",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage confirms with an idempotency key, refreshes stock queries and rotates the key",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage keeps the inputs and marks the reason on the right row when the backend rejects it",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage sends the reason with the non-FEFO line",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage shows the available quantity from the backend when stock is short",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage explains when the linked ingredient has nothing to issue",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage explains which batch is short when a recheck is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage marks a recheck field error on the row it belongs to",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage reuses the key when the same lines are resubmitted and rotates it after an edit",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage shows the table again when the same suggestion is requested twice",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage does not send a reason that is hidden after switching back to FEFO",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage filters ingredients by category and shows backend statuses on each option",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage selects an ingredient from the list and searches by name",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage explains how to enter grams for a kilogram ingredient",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage lists recent issues grouped per operation with non-FEFO reasons",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage shows an empty state before the first issue",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage tells the user a counted unit only takes whole numbers",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage explains how to pick another batch when there is more than one",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage shows no batch-switching hint when only one batch can be issued",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage keeps the ingredient list open while switching categories",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage reverses an issue with a reason and shows it as reversed",
+          "status": "passed"
+        },
+        {
+          "name": "IssuesPage shows who reversed an issue and why, without a second reverse button",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx",
+      "tests": [
+        {
+          "name": "receipt approvals refreshes a committed submission after its response is lost",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals shows the affected line numbers when approval revalidation fails",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals refreshes a submitted receipt after its successful response is lost",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals refreshes receipt state and stock queries after a stale review conflict",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals sends staff drafts for approval and freezes content without confirmation",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals requires a rejection reason and restores editing while retaining history",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals approves a pending request with its explicit ID and updates stock queries",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals keeps the original request ID when a new approval arrives while a dialog is open",
+          "status": "passed"
+        },
+        {
+          "name": "receipt approvals lets staff request reversal without immediately reversing the receipt",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage creates two lines, navigates, edits existing ids, confirms and invalidates stock",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage keeps failed input, displays the exact line field, and shows no success",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage blocks duplicate submits while the request is pending",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage preserves item ids, values and field-error focus after removing a middle detail card",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage prefills ingredient_id even beyond the first option page",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage opens a known receipt number without requesting a cross-receipt list",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage shows CONFIRMED as a readonly table with historical names, zero prices and null values",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage shows REVERSED as a readonly table with historical names, zero prices and null values",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage retries a lost confirmation after saving edits once with canonical item ids",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage has no location clear icon and deselects the same option to save null",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage refreshes pristine quantities and line count before confirming the displayed receipt",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage preserves dirty edits across background refresh and applies canonical saved rows",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage rejects unsafe direct receipt ids without requesting a rounded id",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage replaces dirty values with canonical rows when the remote receipt becomes CONFIRMED",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage replaces dirty values with canonical rows when the remote receipt becomes REVERSED",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage keeps historical names neutral while options load or fail and formats Taipei time",
+          "status": "passed"
+        },
+        {
+          "name": "GoodsReceiptsPage deletes only after confirming and navigates back after server success",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal shows reversed receipts in red in both the list and detail",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal combines URL filters, paginates, resets the page and preserves filters after returning",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal shows empty results and retries a failed query",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal keeps the reason on failure, blocks duplicate requests and shows original reversal information",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal limits reversal controls by role and state: STAFF",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 query and reversal limits reversal controls by role and state: ADMIN",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions normalizes invalid URL page 1.5",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions normalizes invalid URL page Infinity",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions normalizes invalid URL page 9007199254740992",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions normalizes invalid URL page -2",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions normalizes invalid URL page 0",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions recovers to the last valid page when a deletion reduces the total",
+          "status": "passed"
+        },
+        {
+          "name": "FR07 review regressions preserves query context through create, detail, delete and known-number navigation",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/goods_receipt/pages/ReceiptDetails.test.tsx",
+      "tests": [
+        {
+          "name": "preserves every readonly field while switching between mobile cards and the table",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/storage_location/pages/StorageLocationsPage.test.tsx",
+      "tests": [
+        {
+          "name": "StorageLocationsPage lets staff browse with Chinese storage type labels but hides write actions",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage creates a location and refreshes location and stock queries",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage keeps the form open with inputs and marks the code field on duplicate",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage requires a storage type before sending",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage shows how many batches block deactivation and keeps the location active",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage explains a referenced location must be deactivated instead of deleted",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage sends search, type and status filters as API query parameters",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage closes the dialog and refreshes stock queries after a successful edit",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage deletes an unreferenced location and refreshes stock queries",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage keeps phone cards short by moving edit and delete into a menu",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage scrolls the expanded location to the top so its batches are in view",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage lets staff expand a location to see its stocked batches without move actions",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage uses tables with batch count, nearest expiry and a row menu on wide screens",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage shows breadcrumb and summary cards from the summary API",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage guides admins to create the first location when there are none",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage tells the user when a location has more batches than shown",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage moves a batch to another active location and refreshes stock queries",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage keeps the reason and marks the target field when the move is rejected",
+          "status": "passed"
+        },
+        {
+          "name": "StorageLocationsPage requires a target before sending the move",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "src/features/master_data/pages/MasterData.test.tsx",
+      "tests": [
+        {
+          "name": "master data staff can browse ingredient-categories without maintenance actions",
+          "status": "passed"
+        },
+        {
+          "name": "master data staff can browse ingredients without maintenance actions",
+          "status": "passed"
+        },
+        {
+          "name": "master data staff can browse suppliers without maintenance actions",
+          "status": "passed"
+        },
+        {
+          "name": "master data creates a category and invalidates stock caches",
+          "status": "passed"
+        },
+        {
+          "name": "master data keeps duplicate values and maps backend fields",
+          "status": "passed"
+        },
+        {
+          "name": "master data requires named deactivation confirmation and refreshes stock",
+          "status": "passed"
+        },
+        {
+          "name": "master data keeps a referenced delete dialog open",
+          "status": "passed"
+        },
+        {
+          "name": "master data loads every active category page for ingredient selection",
+          "status": "passed"
+        },
+        {
+          "name": "master data keeps a saving form open when Escape is pressed",
+          "status": "passed"
+        },
+        {
+          "name": "master data shows a loading skeleton, supports retry and distinguishes filtered empty results",
+          "status": "passed"
+        },
+        {
+          "name": "master data sends the selected page and resets paging on search",
+          "status": "passed"
+        },
+        {
+          "name": "master data creates a supplier with a contact method and refreshes receipt options",
+          "status": "passed"
+        },
+        {
+          "name": "master data returns to an available page after a background refresh removes the last page",
+          "status": "passed"
+        },
+        {
+          "name": "master data serializes ingredient create quantity 12.345 and renders the saved response",
+          "status": "passed"
+        },
+        {
+          "name": "master data serializes ingredient edit quantity 4.567 and renders the saved response",
+          "status": "passed"
+        },
+        {
+          "name": "master data serializes ingredient create quantity  and renders the saved response",
+          "status": "passed"
+        },
+        {
+          "name": "master data preserves the entered quantity when the backend rejects its precision",
+          "status": "passed"
+        },
+        {
+          "name": "master data labels the immediately applied filter dialog action as close",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

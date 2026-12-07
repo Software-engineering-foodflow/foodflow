@@ -11,8 +11,8 @@
 | 後端 PostgreSQL 整合（12/07，093c5a1） | 474 通過，1 跳過 | PostgreSQL 17.11；跳過項目見執行輸出 |
 | 郭明儒分工相關整合（12/07） | 36 通過，已算入整套整合 | 共用列鎖 15、盤點 7、報廢與報表 14；現行核准流程與 SRS 直接報廢分別判讀 |
 | 前端報廢、盤點及報表（12/07，093c5a1） | 51 通過，6 個檔案 | 既有 50 項與 TC-FR17-01 元件補測 1 項 |
-| 庫存列鎖與盤點整合 | 22 通過 | `tests/integration/test_concurrency.py`、`tests/integration/test_stocktake.py` |
-| 異動與統計相關整合 | 7 通過 | 領用沖銷 1、儲位變更 1、日期邊界 1、報廢分布資料 1、篩選與分頁 3 |
+| 庫存列鎖與盤點整合（11/29 歷史選測） | 22 通過 | `tests/integration/test_concurrency.py`、`tests/integration/test_stocktake.py` |
+| 異動與統計相關整合（11/29 歷史選測） | 7 通過 | 領用沖銷 1、儲位變更 1、日期邊界 1、報廢分布資料 1、篩選與分頁 3 |
 | FR-15 直接報廢驗收 | 阻擋 | D-1 待審核流程仍在，現行單元測試結果僅證明現有行為 |
 | TC-FR17-01 | 通過 | 12/07 PostgreSQL API 補測 1 項，前端顯示補測 1 項。涵蓋五種篩選、分頁、時間、操作者、來源、增減／前後量、原因及非 FEFO。 |
 
@@ -59,3 +59,16 @@
 - 12 月 7 日於最新快照執行報廢、盤點與報表共六個測試檔。報廢元件測試涵蓋現行待審流程的斷言。
 - TC-FR17-01 補測使用兩筆可區分的領用紀錄。API 明細回傳非 FEFO、原因及 8.000 → 7.000（-1.000），前端確認台北時間、操作者、來源連結、數量、原因與非 FEFO 標記皆可見。
 - FR-15 正式驗收仍依 D-1 阻擋。依 12 月 6 日壓測報告，當次未送出直接報廢請求。
+
+## 2026-12-07 交付複驗
+
+| 層級 | 結果 | 證據 |
+| --- | --- | --- |
+| 後端單元 | 352 項通過 | [pytest JUnit](evidence/westgwa-20261207/pytest-closeout-junit.xml) |
+| PostgreSQL 17.11 整合 | 475 項通過，1 項因 D-1 跳過 | [pytest 輸出](evidence/westgwa-20261207/pytest-closeout-output.txt) |
+| 郭明儒分工相關整合 | 37 項通過，已計入 475；原 36 項加正式納入套件的 TC-FR17-01 | [FR-17 API 測試](../../backend/tests/integration/test_fr17_acceptance.py) |
+| 前端 Vitest 全套 | 321 項通過，含報表欄位與非 FEFO 標記 | [Vitest 結果](evidence/westgwa-20261207/vitest-closeout.json) |
+
+FR-17 查詢驗證了來源單號、來源明細及操作者等欄位與資料庫中對應紀錄相符。前端元件測試另核對台北時間、來源連結、操作者、增減量、前後量、原因與非 FEFO 標記。API 和元件各自執行，跨瀏覽器串接驗證沿用參章的實際範圍。
+
+重跑 API 時，在 backend 目錄使用 uv run pytest tests/integration/test_fr17_acceptance.py 並設定獨立的 TEST_DATABASE_URL，資料庫名稱須以 _test 結尾。重跑元件時，在 frontend 目錄使用 npm test -- --run src/features/reports/transaction-table.test.tsx。

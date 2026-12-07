@@ -1,0 +1,7 @@
+﻿01:05:48 +08:00 diagnostic issue-baseline attempted setup after 200 VU.
+01:06:48 +08:00 setup() execution timed out after 60 seconds. k6 exit 100, zero measured requests.
+2026-12-06T01:08:18.6118015+08:00 restarting the isolated foodflow-load-api container.
+2026-12-06T01:08:26.3620192+08:00
+GET /health HTTP 200 {"status":"ok","database":"ok"}
+01:11:28 +08:00 account-overlap setup GET /employees?search=load-observe HTTP 403. k6 exit 107, zero measured requests.
+2026-12-06T01:12:17.0355541+08:00 retrying only account-overlap with separate setup cookie jars.

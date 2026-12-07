@@ -11,7 +11,7 @@ export function ReceiptList() {
   const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
   const filters = { receipt_number: params.get("receipt_number") ?? "", date_from: params.get("date_from") ?? "",
     date_to: params.get("date_to") ?? "", supplier_id: params.get("supplier_id") ?? "",
-    ingredient_id: params.get("ingredient_id") ?? "", page };
+    ingredient_id: params.get("ingredient_id") ?? "", approval_type: params.get("approval_type") ?? "", page };
   const receipts = useReceipts(filters);
   const suppliers = useReceiptOptions("suppliers", true);
   const ingredients = useReceiptOptions("ingredients", true);
@@ -39,8 +39,9 @@ export function ReceiptList() {
         <TextInput label="查詢單號" size="md" value={filters.receipt_number} onChange={(e) => change("receipt_number", e.currentTarget.value)} />
         <TextInput label="進貨起日" size="md" type="date" value={filters.date_from} onChange={(e) => change("date_from", e.currentTarget.value)} />
         <TextInput label="進貨迄日" size="md" type="date" value={filters.date_to} onChange={(e) => change("date_to", e.currentTarget.value)} />
-        <Select label="查詢供應商" size="md" searchable clearable rightSectionWidth={44} clearButtonProps={{ "aria-label": "清除查詢條件", "aria-hidden": false, tabIndex: 0, style: { width: 44, height: 44, minWidth: 44, minHeight: 44 } }} data={options(suppliers.data)} value={filters.supplier_id || null} onChange={(v) => change("supplier_id", v ?? "")} />
-        <Select label="查詢食材" size="md" searchable clearable rightSectionWidth={44} clearButtonProps={{ "aria-label": "清除查詢條件", "aria-hidden": false, tabIndex: 0, style: { width: 44, height: 44, minWidth: 44, minHeight: 44 } }} data={options(ingredients.data)} value={filters.ingredient_id || null} onChange={(v) => change("ingredient_id", v ?? "")} />
+        <Select label="查詢供應商" size="md" searchable rightSectionWidth={44} data={options(suppliers.data)} value={filters.supplier_id || null} onChange={(v) => change("supplier_id", v ?? "")} />
+        <Select label="查詢食材" size="md" searchable rightSectionWidth={44} data={options(ingredients.data)} value={filters.ingredient_id || null} onChange={(v) => change("ingredient_id", v ?? "")} />
+        <Select label="審核狀態" size="md" data={[{ value: "", label: "全部審核狀態" }, { value: "RECEIPT", label: "待入庫審核" }, { value: "REVERSAL", label: "待沖銷審核" }]} value={filters.approval_type} onChange={(v) => change("approval_type", v ?? "")} />
       </SimpleGrid>
       <Group><Button variant="default" mih={44} onClick={() => setParams({})}>清除篩選</Button></Group>
       {(suppliers.error || ingredients.error) && <Alert color="red" role="alert"><Text>無法載入查詢選單</Text><Button mih={44} onClick={() => { void suppliers.refetch(); void ingredients.refetch(); }}>重新載入查詢選單</Button></Alert>}
@@ -53,7 +54,8 @@ export function ReceiptList() {
       {receipts.data.total > 0 && !receipts.data.items.length && <Text role="status">此頁已無資料，正在返回有效頁面。</Text>}
       {receipts.data.items.map((receipt) => <Paper key={receipt.id} withBorder p="md" radius="md"><Group justify="space-between" wrap="wrap">
         <Stack gap={4}><Text fw={600}>{receipt.receipt_number}</Text><Text>{receipt.receipt_date} · {receipt.supplier_name}</Text></Stack>
-        <Group><Badge>{receipt.status === "DRAFT" ? "草稿" : receipt.status === "CONFIRMED" ? "已確認" : "已沖銷"}</Badge>
+        <Group><Badge color={receipt.status === "REVERSED" ? "red" : undefined}>{receipt.status === "DRAFT" ? "草稿" : receipt.status === "CONFIRMED" ? "已確認" : "已沖銷"}</Badge>
+          {receipt.approvals?.filter((approval) => approval.status === "PENDING").map((approval) => <Badge key={approval.id} color="orange">{approval.type === "RECEIPT" ? "待入庫審核" : "待沖銷審核"}</Badge>)}
           <Button component={Link} variant="light" mih={44} to={`${routes.goodsReceipts}/${receipt.id}?${params}`}>查看 {receipt.receipt_number}</Button></Group>
       </Group></Paper>)}
       {receipts.data.total > receipts.data.page_size && <Pagination value={filters.page} total={Math.ceil(receipts.data.total / receipts.data.page_size)} onChange={(page) => change("page", String(page))} size="lg" styles={{ control: { minWidth: 44, minHeight: 44 } }} />}
