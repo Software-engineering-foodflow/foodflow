@@ -1,0 +1,12 @@
+
+> foodflow-frontend@0.1.0 test
+> vitest run --run src/features/waste src/features/stocktake src/features/reports
+
+
+ RUN  v5.1.0 C:/Users/USER/AppData/Local/Temp/foodflow-final-work/foodflow-093c5a11d2e8a37ed2ab1b34460ee337d17258bf/frontend
+
+
+ Test Files  6 passed (6)
+      Tests  51 passed (51)
+   Start at  23:20:00
+   Duration  9.89s (tests 48%, import 24%, environment 22%, setup 4%, transform 1%)

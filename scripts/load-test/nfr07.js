@@ -4,7 +4,7 @@ import { Counter, Rate, Trend } from 'k6/metrics';
 import exec from 'k6/execution';
 
 // This name resolves inside the isolated Compose project's Docker network.
-const api = 'http://foodflow-load-api:8000/api/v1';
+const api = __ENV.LOAD_API || 'http://foodflow-load-api:8000/api/v1';
 const mode = __ENV.LOAD_MODE || 'overview';
 const vus = Number(__ENV.LOAD_VUS || 10);
 const duration = __ENV.LOAD_DURATION || '3m';
@@ -28,6 +28,7 @@ function requestMetrics(prefix) {
 const totalMetrics = requestMetrics('load');
 const queryMetrics = requestMetrics('query');
 const successfulIssues = new Counter('issue_successes');
+const successfulWastes = new Counter('waste_successes');
 const endpointMetrics = {
   overview_all: requestMetrics('overview_all'),
   overview_location: requestMetrics('overview_location'),
@@ -40,6 +41,7 @@ const endpointMetrics = {
   alerts_location: requestMetrics('alerts_location'),
   alerts_combined: requestMetrics('alerts_combined'),
   issue: requestMetrics('issue'),
+  waste: requestMetrics('waste'),
   employee_update: requestMetrics('employee_update'),
 };
 
@@ -83,6 +85,9 @@ const thresholds = acceptance ? {
 if (acceptance && mode === 'mixed') {
   thresholds.issue_successes = ['count>0'];
   thresholds.issue_5xx = ['count==0'];
+  // D-1 修正後報廢即時扣庫存，混合負載的寫入改為領用與報廢交替。
+  thresholds.waste_successes = ['count>0'];
+  thresholds.waste_5xx = ['count==0'];
 }
 if (mode === 'smoke') {
   thresholds.load_failed = ['rate==0'];
@@ -184,6 +189,7 @@ export function setup() {
   // Keep sample thresholds active even if a measured scenario emits no requests.
   if (thresholds.query_requests) queryMetrics.requests.add(0);
   if (thresholds.issue_successes) successfulIssues.add(0);
+  if (thresholds.waste_successes) successfulWastes.add(0);
   return { adminCookies, staffCookies, target, ingredients, locations: locations.map((item) => item.id) };
 }
 
@@ -206,6 +212,7 @@ function request(method, path, name, cookies, { body = null, query = false, head
   observe(endpointMetrics[name], response);
   if (query) observe(queryMetrics, response);
   if (name === 'issue') successfulIssues.add(Number(response.status === 200));
+  if (name === 'waste') successfulWastes.add(Number(response.status === 200));
 }
 
 function overviewPath(index, location) {
@@ -258,13 +265,22 @@ export function query(data) {
 export function write(data) {
   const step = exec.vu.iterationInScenario + exec.vu.idInTest - 1;
   const ingredient = data.ingredients[step % data.ingredients.length];
-  request('POST', '/issues', 'issue', data.staffCookies, {
-    body: {
-      ingredient_id: Number(ingredient.id),
-      lines: [{ batch_id: Number(ingredient.issueBatchId), quantity: '0.001' }],
-    },
-    headers: { 'Idempotency-Key': crypto.randomUUID() },
-  });
+  const headers = { 'Idempotency-Key': crypto.randomUUID() };
+  // mixed 模式下奇數輪送報廢、偶數輪送領用；其他模式只送領用。
+  if (mode === 'mixed' && exec.vu.iterationInScenario % 2 === 1) {
+    request('POST', '/waste-records', 'waste', data.staffCookies, {
+      body: { batch_id: Number(ingredient.issueBatchId), quantity: '0.001', reason: 'DAMAGED' },
+      headers,
+    });
+  } else {
+    request('POST', '/issues', 'issue', data.staffCookies, {
+      body: {
+        ingredient_id: Number(ingredient.id),
+        lines: [{ batch_id: Number(ingredient.issueBatchId), quantity: '0.001' }],
+      },
+      headers,
+    });
+  }
   sleep(thinkTime);
 }
 
@@ -278,7 +294,7 @@ export function updateEmployee(data) {
 
 export function handleSummary(data) {
   const { metrics } = data;
-  const { load_requests, load_failed, load_duration, query_duration, issue_5xx } = metrics;
+  const { load_requests, load_failed, load_duration, query_duration, issue_5xx, waste_5xx } = metrics;
   if (!load_requests) throw new Error('No measured requests');
   const summary = { mode, duration, thinkTime, acceptance, ...data };
   const display = {
@@ -290,6 +306,7 @@ export function handleSummary(data) {
     averageMs: load_duration.values.avg,
     queryP95Ms: query_duration?.values['p(95)'],
     issueServerErrors: issue_5xx?.values.count,
+    wasteServerErrors: waste_5xx?.values.count,
   };
   return { [output]: JSON.stringify(summary, null, 2) + '\n', stdout: JSON.stringify(display) + '\n' };
 }
