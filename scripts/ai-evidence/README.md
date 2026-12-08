@@ -67,6 +67,15 @@ node scripts/ai-evidence/build-log.mjs              # 彙整全組紀錄成 docs
 
 不要直接改 Excel，改來源後重新產生。
 
+期末交件版可將圖片連結固定在已包含全部佐證圖的主線提交。在專案根目錄執行：
+
+~~~powershell
+$env:FOODFLOW_EVIDENCE_REF = git rev-parse 093c5a1
+node scripts/ai-evidence/build-log.mjs
+~~~
+
+未設定時，工作簿使用本機相對路徑。無法核實成員身分的紀錄維持待確認，未填採用程度的歷史紀錄保留原欄位。
+
 ## 注意
 
 - `turn-NN.png` 是**依對話紀錄重新排版的對話圖**，內容與當時對話一字不差，但不是螢幕截圖。放進 G 文件時圖說請寫「依 Claude Code 對話紀錄自動產生」。關鍵時刻（例如 AI 跳出選擇題）可以另外手動截真圖，放進同一個資料夾，在 `rows.md` 的「截圖／檔案」欄加上檔名。

@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="318" failures="0" errors="0" time="47.65994646">
+    <testsuite name="src/app/layout.test.tsx" timestamp="2026-12-08T14:47:33.969Z" hostname="vm" tests="15" failures="0" errors="0" skipped="0" time="2.752523883">
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; lists every item in order for managers" time="0.505469239">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; hides stocktake and employee accounts from staff but keeps master data for lookup" time="0.234974335">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; marks the current item and matches the home item exactly" time="0.185182676">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; opens the master data group when a child page is loaded directly" time="0.132988575">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; starts open on a 1024px tablet and can collapse" time="0.174457611">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; starts closed on narrow screens and closes after choosing an item" time="0.23652961">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; starts closed as an overlay below 768px" time="0.141409224">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; opens the master data group when a child page is reached by in-app navigation" time="0.278985304">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; marks the master data group when it is collapsed on one of its pages" time="0.087837451">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; closes the overlay when the route changes outside the navigation" time="0.19803298">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout navigation &gt; marks the current item regardless of URL case" time="0.12655829">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout header and user card &gt; drops the top bar on wide screens and puts brand, user and sign out in the sidebar" time="0.092883687">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout header and user card &gt; collapses from the brand row and leaves a top-left expand button" time="0.135973388">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout header and user card &gt; keeps a slim top bar with the toggle and brand on narrow screens" time="0.074805649">
+        </testcase>
+        <testcase classname="src/app/layout.test.tsx" name="AppLayout header and user card &gt; shows the employee and role and signs out to the login page" time="0.144207585">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/router.test.tsx" timestamp="2026-12-08T14:47:33.973Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="1.854278887">
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts implemented /waste-records" time="0.228632324">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts implemented /reports" time="0.227427906">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts implemented /stocktakes" time="0.060639562">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts /ingredients as a working master data page" time="0.147219351">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts /ingredient-categories as a working master data page" time="0.130172684">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts /suppliers as a working master data page" time="0.126641128">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts the working alerts home with server filters" time="0.106729747">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; lands alert action /issues/new?ingredient_id=5 on the 領用 page and marks it active" time="0.103531117">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; lands alert action /waste-records/new?batch_id=9 on the 報廢 page and marks it active" time="0.099404296">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; lands alert action /goods-receipts/new?ingredient_id=5 on the 進貨 page and marks it active" time="0.165727359">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; keeps the app frame for unknown paths" time="0.048571154">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts the inventory query with readonly filters" time="0.134628208">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; still mounts the employee page" time="0.100587955">
+        </testcase>
+        <testcase classname="src/app/router.test.tsx" name="router &gt; mounts the goods receipt entry with draft creation and known-number navigation" time="0.172651244">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/theme.test.ts" timestamp="2026-12-08T14:47:33.975Z" hostname="vm" tests="24" failures="0" errors="0" skipped="0" time="0.012411783">
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; keeps the forest palette, Noto Sans TC and 44px touch targets" time="0.002374346">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; uses forest.8 for filled components and the DESIGN.md text color" time="0.000300148">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines expired with its background at index 0 and text at index 8" time="0.000631334">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines today with its background at index 0 and text at index 8" time="0.00031324">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines soon with its background at index 0 and text at index 8" time="0.000186025">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines lowStock with its background at index 0 and text at index 8" time="0.000200463">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines normal with its background at index 0 and text at index 8" time="0.000187079">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines chilled with its background at index 0 and text at index 8" time="0.000150572">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines frozen with its background at index 0 and text at index 8" time="0.000297904">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines ambient with its background at index 0 and text at index 8" time="0.000135076">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines red with its background at index 0 and text at index 8" time="0.000146926">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines orange with its background at index 0 and text at index 8" time="0.000105042">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines green with its background at index 0 and text at index 8" time="0.000111446">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; maps gray to the DESIGN.md neutrals" time="0.000085412">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; gives every status badge a palette defined in the theme" time="0.000110334">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="theme &gt; defines every var(--ff-*) used anywhere in src" time="0.004561603">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="resolveVariantColors &gt; uses index 0 as background and index 8 as text for light variants" time="0.000427174">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="resolveVariantColors &gt; falls back to Mantine for variant filled with color expired" time="0.000110418">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="resolveVariantColors &gt; falls back to Mantine for variant light with color forest.8" time="0.000066454">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="Button primary style &gt; uses the gradient for {}" time="0.000129632">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="Button primary style &gt; uses the gradient for {&quot;color&quot;:&quot;forest&quot;}" time="0.000048628">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="Button primary style &gt; uses the gradient for {&quot;variant&quot;:&quot;filled&quot;}" time="0.000041775">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="Button primary style &gt; keeps Mantine colors for {&quot;color&quot;:&quot;red&quot;}" time="0.000055635">
+        </testcase>
+        <testcase classname="src/app/theme.test.ts" name="Button primary style &gt; keeps Mantine colors for {&quot;variant&quot;:&quot;default&quot;}" time="0.000046678">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/alerts/alerts.test.tsx" timestamp="2026-12-08T14:47:33.978Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="1.701173189">
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="顯示後端量、狀態、時間及補貨連結，員工沒有設定入口且過期沒有領用" time="0.316882041">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="即期批次的領用與報廢連結依 AD-23 帶食材與批次參數" time="0.127299984">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="狀態篩選送後端並顯示篩選後清單" time="0.207811049">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="管理者設定遇到422保留輸入與欄位錯誤" time="0.172671982">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="過期全數報廢使用預警快照，失敗保留錯誤且不顯示完成" time="0.20926713">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="報廢成功後移除預警並使用重查的伺服器時間" time="0.156048025">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="設定快取存在但重查失敗時不能按鈕或表單提交" time="0.183891076">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="設定儲存0後關框、失效庫存查詢並移除即期及更新伺服器時間" time="0.150324759">
+        </testcase>
+        <testcase classname="src/features/alerts/alerts.test.tsx" name="位置篩選送location_id、區分全店與位置量，清除後恢復全清單" time="0.17585292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/pages/Auth.test.tsx" timestamp="2026-12-08T14:47:33.980Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="2.384416043">
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; blocks form entry while checking an existing session, then redirects" time="0.069162331">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; shows initial session network failure and recovers on retry" time="0.130517398">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; shows initial session server failure and recovers on retry" time="0.036932568">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; settles an expired session and clears operational data without leaving a pending guard" time="0.05175345">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; preserves login inputs after invalid credentials without redirecting" time="0.059812409">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; navigates to the home page after successful login" time="0.045447046">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="authentication &gt; clears operational caches when switching identities and logging out" time="0.009657338">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; redirects successful self-demotion and removes operational caches" time="0.375176665">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; redirects successful self-deactivation and removes operational caches" time="0.26863559">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; redirects successful self-password reset and removes operational caches" time="0.259270899">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; denies staff and never fetches the management API" time="0.009481252">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; keeps create form values and shows field errors when save fails" time="0.183535433">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; requires explicit confirmation for deactivation" time="0.175417382">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; shows empty results and sends search/role/status filters with pagination reset" time="0.231431889">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; returns to page one after editing the last match on page two" time="0.206940838">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; recovers the employee list after retry" time="0.108774807">
+        </testcase>
+        <testcase classname="src/features/auth/pages/Auth.test.tsx" name="employee management &gt; keeps the reset password form on a server failure" time="0.159396095">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" timestamp="2026-12-08T14:47:33.981Z" hostname="vm" tests="39" failures="0" errors="0" skipped="0" time="7.046201956">
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; refreshes a committed submission after its response is lost" time="0.571894391">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; shows the affected line numbers when approval revalidation fails" time="0.115229215">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; refreshes a submitted receipt after its successful response is lost" time="0.324371676">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; refreshes receipt state and stock queries after a stale review conflict" time="0.137762048">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; sends staff drafts for approval and freezes content without confirmation" time="0.237948137">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; requires a rejection reason and restores editing while retaining history" time="0.239149455">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; approves a pending request with its explicit ID and updates stock queries" time="0.069295637">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; keeps the original request ID when a new approval arrives while a dialog is open" time="0.083749056">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="receipt approvals &gt; lets staff request reversal without immediately reversing the receipt" time="0.067048326">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; creates two lines, navigates, edits existing ids, confirms and invalidates stock" time="0.759426711">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; keeps failed input, displays the exact line field, and shows no success" time="0.152585627">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; blocks duplicate submits while the request is pending" time="0.157493171">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; preserves item ids, values and field-error focus after removing a middle detail card" time="0.299767927">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; prefills ingredient_id even beyond the first option page" time="0.156405917">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; opens a known receipt number without requesting a cross-receipt list" time="0.146570313">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; shows CONFIRMED as a readonly table with historical names, zero prices and null values" time="0.041608278">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; shows REVERSED as a readonly table with historical names, zero prices and null values" time="0.046658312">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; retries a lost confirmation after saving edits once with canonical item ids" time="0.310803984">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; has no location clear icon and deselects the same option to save null" time="0.218797592">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; refreshes pristine quantities and line count before confirming the displayed receipt" time="0.283021677">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; preserves dirty edits across background refresh and applies canonical saved rows" time="0.293043737">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; rejects unsafe direct receipt ids without requesting a rounded id" time="0.016976983">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; replaces dirty values with canonical rows when the remote receipt becomes CONFIRMED" time="0.101729422">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; replaces dirty values with canonical rows when the remote receipt becomes REVERSED" time="0.104631882">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; keeps historical names neutral while options load or fail and formats Taipei time" time="0.088773526">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="GoodsReceiptsPage &gt; deletes only after confirming and navigates back after server success" time="0.227590245">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; shows reversed receipts in red in both the list and detail" time="0.117694682">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; combines URL filters, paginates, resets the page and preserves filters after returning" time="0.505484921">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; shows empty results and retries a failed query" time="0.07552134">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; keeps the reason on failure, blocks duplicate requests and shows original reversal information" time="0.139752466">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; limits reversal controls by role and state: STAFF" time="0.027215205">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 query and reversal &gt; limits reversal controls by role and state: ADMIN" time="0.036480221">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; normalizes invalid URL page 1.5" time="0.08809722">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; normalizes invalid URL page Infinity" time="0.081876897">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; normalizes invalid URL page 9007199254740992" time="0.071418847">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; normalizes invalid URL page -2" time="0.065555416">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; normalizes invalid URL page 0" time="0.064754683">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; recovers to the last valid page when a deletion reduces the total" time="0.108461096">
+        </testcase>
+        <testcase classname="src/features/goods_receipt/pages/GoodsReceiptsPage.test.tsx" name="FR07 review regressions &gt; preserves query context through create, detail, delete and known-number navigation" time="0.408796823">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/goods_receipt/pages/ReceiptDetails.test.tsx" timestamp="2026-12-08T14:47:33.986Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.224809067">
+        <testcase classname="src/features/goods_receipt/pages/ReceiptDetails.test.tsx" name="preserves every readonly field while switching between mobile cards and the table" time="0.223373586">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/health/pages/HomePage.test.tsx" timestamp="2026-12-08T14:47:33.986Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.208526754">
+        <testcase classname="src/features/health/pages/HomePage.test.tsx" name="HomePage &gt; shows healthy status from /health" time="0.075173235">
+        </testcase>
+        <testcase classname="src/features/health/pages/HomePage.test.tsx" name="HomePage &gt; shows degraded status when the database is down" time="0.086706757">
+        </testcase>
+        <testcase classname="src/features/health/pages/HomePage.test.tsx" name="HomePage &gt; shows an error when the backend cannot be reached" time="0.013822931">
+        </testcase>
+        <testcase classname="src/features/health/pages/HomePage.test.tsx" name="HomePage &gt; hides the old healthy status when a refetch fails" time="0.020023623">
+        </testcase>
+        <testcase classname="src/features/health/pages/HomePage.test.tsx" name="HomePage &gt; treats a non-JSON proxy error as backend failure" time="0.011575545">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/inventory/pages/InventoryPage.test.tsx" timestamp="2026-12-08T14:47:33.987Z" hostname="vm" tests="26" failures="0" errors="0" skipped="0" time="5.112636065">
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; shows stock, expired and safety quantities with whole-store low stock" time="0.404478167">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; AND filters are shareable URLs, reset pagination, and include historical options" time="0.542391695">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; preserves each level&apos;s filters and pages on return" time="0.214462026">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; normalizes invalid page -1" time="0.144855855">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; normalizes invalid page bad" time="0.111415026">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; normalizes invalid page 0" time="0.116715817">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; normalizes invalid page 9007199254740992" time="0.126072527">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; returns to a valid page when results shrink" time="0.098489659">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; renders loading, failure and retry without presenting a previous search as current" time="0.181593081">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; keeps depleted and reversed history and links to the existing receipt detail" time="0.030853828">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; paginates quantity and position independently and shows the reversal original" time="0.04135411">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; shows empty histories and an empty batch list" time="0.020536259">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="Inventory readonly query &gt; stock invalidation covers all inventory keys" time="0.000957568">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="allows ADMIN to navigate inventory query pages without write actions" time="0.988273861">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="allows STAFF to navigate inventory query pages without write actions" time="0.312903697">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="keeps valid batch results while location-name loading fails and recovers" time="0.0379863">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="fetches historical options beyond 100 entries and sends the selected second-page ID" time="0.217873641">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="hides all select clear icons while keeping deselection" time="0.392863814">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="keeps Chinese composition local and searches only after the text is committed" time="0.133633168">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="syncs the search text with URL navigation and clears uncommitted composition" time="0.138367583">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="preserves pagination when Chinese composition is cancelled without changing the search" time="0.119934624">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="accepts ordinary typing after URL navigation interrupts Chinese composition" time="0.112184258">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="cancels composition when URL navigation keeps the search but changes other filters" time="0.175605198">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="preserves exact BIGINT response strings in inventory, batch-history and receipt navigation" time="0.132619546">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="roundtrips nondefault overview, batch, quantity and location pages" time="0.285380585">
+        </testcase>
+        <testcase classname="src/features/inventory/pages/InventoryPage.test.tsx" name="corrects simultaneous shrinking history totals without overwriting sibling pages or parent filters" time="0.028813398">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/issue/pages/IssuesPage.test.tsx" timestamp="2026-12-08T14:47:33.990Z" hostname="vm" tests="23" failures="0" errors="0" skipped="0" time="8.140318551">
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; preselects the ingredient from the alert link and shows the FEFO suggestion" time="0.603003422">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; rechecks changed lines with the backend and asks for a reason only when it says non-FEFO" time="0.882066336">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; confirms with an idempotency key, refreshes stock queries and rotates the key" time="0.449029873">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; keeps the inputs and marks the reason on the right row when the backend rejects it" time="0.800197034">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; sends the reason with the non-FEFO line" time="0.747999233">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; shows the available quantity from the backend when stock is short" time="0.119988623">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; explains when the linked ingredient has nothing to issue" time="0.060116209">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; explains which batch is short when a recheck is rejected" time="0.614213174">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; marks a recheck field error on the row it belongs to" time="0.652632278">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; reuses the key when the same lines are resubmitted and rotates it after an edit" time="0.690277369">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; shows the table again when the same suggestion is requested twice" time="0.287044761">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; does not send a reason that is hidden after switching back to FEFO" time="1.253774933">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; filters ingredients by category and shows backend statuses on each option" time="0.083608422">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; selects an ingredient from the list and searches by name" time="0.081602105">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; explains how to enter grams for a kilogram ingredient" time="0.061747913">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; lists recent issues grouped per operation with non-FEFO reasons" time="0.074613091">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; shows an empty state before the first issue" time="0.070047259">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; tells the user a counted unit only takes whole numbers" time="0.089584195">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; explains how to pick another batch when there is more than one" time="0.154000765">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; shows no batch-switching hint when only one batch can be issued" time="0.118208892">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; keeps the ingredient list open while switching categories" time="0.077217445">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; reverses an issue with a reason and shows it as reversed" time="0.110385949">
+        </testcase>
+        <testcase classname="src/features/issue/pages/IssuesPage.test.tsx" name="IssuesPage &gt; shows who reversed an issue and why, without a second reverse button" time="0.056015751">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/master_data/pages/MasterData.test.tsx" timestamp="2026-12-08T14:47:33.993Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="3.423272807">
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; staff can browse ingredient-categories without maintenance actions" time="0.233816153">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; staff can browse ingredients without maintenance actions" time="0.182122653">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; staff can browse suppliers without maintenance actions" time="0.110369482">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; creates a category and invalidates stock caches" time="0.239724712">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; keeps duplicate values and maps backend fields" time="0.147751113">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; requires named deactivation confirmation and refreshes stock" time="0.360725444">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; keeps a referenced delete dialog open" time="0.109052084">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; loads every active category page for ingredient selection" time="0.219162297">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; keeps a saving form open when Escape is pressed" time="0.129260413">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; shows a loading skeleton, supports retry and distinguishes filtered empty results" time="0.106107379">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; sends the selected page and resets paging on search" time="0.083902782">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; creates a supplier with a contact method and refreshes receipt options" time="0.103898239">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; returns to an available page after a background refresh removes the last page" time="0.115606793">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; serializes ingredient create quantity 12.345 and renders the saved response" time="0.398001051">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; serializes ingredient edit quantity 4.567 and renders the saved response" time="0.272140246">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; serializes ingredient create quantity  and renders the saved response" time="0.258726875">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; preserves the entered quantity when the backend rejects its precision" time="0.233037957">
+        </testcase>
+        <testcase classname="src/features/master_data/pages/MasterData.test.tsx" name="master data &gt; labels the immediately applied filter dialog action as close" time="0.11706021">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/reports/master-detail.test.tsx" timestamp="2026-12-08T14:47:33.995Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.462526983">
+        <testcase classname="src/features/reports/master-detail.test.tsx" name="全分頁載入，拒絕總數變化、重複與缺頁，不回傳部分結果" time="0.007249835">
+        </testcase>
+        <testcase classname="src/features/reports/master-detail.test.tsx" name="三位精度事件口徑、沖銷不抵損耗、關注排序及台北月界" time="0.003694869">
+        </testcase>
+        <testcase classname="src/features/reports/master-detail.test.tsx" name="跨批搜尋保留整個食材彙總、分單位KPI、四類Tabs與ESC關閉保留搜尋" time="0.38997446">
+        </testcase>
+        <testcase classname="src/features/reports/master-detail.test.tsx" name="後續頁失敗不顯示局部數量，切換區間載入時隱藏舊數字" time="0.060652732">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/reports/reports.test.tsx" timestamp="2026-12-08T14:47:33.995Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="1.451684478">
+        <testcase classname="src/features/reports/reports.test.tsx" name="空查詢下清除未套用篩選會重設全部輸入" time="0.661994629">
+        </testcase>
+        <testcase classname="src/features/reports/reports.test.tsx" name="員工能查統計但不請求報廢分布，總覽載入完整日期區間" time="0.254579715">
+        </testcase>
+        <testcase classname="src/features/reports/reports.test.tsx" name="管理者展開負數沖銷明細與原異動連結" time="0.150471497">
+        </testcase>
+        <testcase classname="src/features/reports/reports.test.tsx" name="分組鍵與單位的字串串接碰撞不會連動展開" time="0.258618767">
+        </testcase>
+        <testcase classname="src/features/reports/reports.test.tsx" name="總覽搜尋不清除未套用篩選，也不重設位置頁" time="0.124776506">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/reports/review-regression.test.tsx" timestamp="2026-12-08T14:47:33.996Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="2.035658376">
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="清除日期驗證錯誤且位置API省略空日期" time="0.570737246">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="表單篩選{ ingredient: &apos;1&apos; }匹配食材但保留整區間總量" time="0.226341798">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="表單篩選{ batch: &apos;2&apos; }匹配食材但保留整區間總量" time="0.196596941">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="表單篩選{ operator: &apos;2&apos; }匹配食材但保留整區間總量" time="0.183148844">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="表單篩選{ kind: &apos;報廢&apos; }匹配食材但保留整區間總量" time="0.223232739">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="表單篩選{ ingredient: &apos;1&apos;, batch: &apos;2&apos;, …(2) }匹配食材但保留整區間總量" time="0.325218766">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="歷史追溯保留URL context且批次導向真正歷程，區間外單筆明確標示" time="0.140034475">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="聚合missing錯誤顯示重試而不渲染總計" time="0.01712381">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="聚合mismatch錯誤顯示重試而不渲染總計" time="0.024659743">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="聚合unit錯誤顯示重試而不渲染總計" time="0.020507922">
+        </testcase>
+        <testcase classname="src/features/reports/review-regression.test.tsx" name="深連結刷新及失敗隱藏cached期間公式但保留單筆" time="0.106685048">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/reports/transaction-table.test.tsx" timestamp="2026-12-08T14:47:33.997Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.151660729">
+        <testcase classname="src/features/reports/transaction-table.test.tsx" name="TC-FR17-01 shows the traceable transaction fields and non-FEFO badge" time="0.150736084">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/stocktake/stocktake.test.tsx" timestamp="2026-12-08T14:47:33.998Z" hostname="vm" tests="13" failures="0" errors="0" skipped="0" time="3.711404221">
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 員工不載入批次且不能預覽確認" time="0.111826802">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 多筆預覽傳送字串及版本；成功失效八組查詢並顯示持久化結果" time="0.723569956">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 預覽後修改 actual 清除舊預覽" time="0.245641383">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 預覽後修改 reason 清除舊預覽" time="0.237543278">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 預覽後修改 add 清除舊預覽" time="0.330722772">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 預覽後修改 remove 清除舊預覽" time="0.218280234">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 409保留輸入、顯示最新量，清除預覽且刷新庫存" time="0.201470483">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 網路失敗可重試相同預覽；pending禁止編輯與連按；無差額成功有明確提示" time="0.22611123">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="管理者盤點 &gt; 預覽pending不重複送出；422欄位錯誤保留輸入" time="0.211482959">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="加入後輸入緊接所選批次列，關閉重開仍保留" time="0.265387796">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="搜尋隱藏已選批次仍保留可編輯輸入" time="0.16568936">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="定期與其他必填、切換清週期、預覽以請求內容正規化原因" time="0.453853735">
+        </testcase>
+        <testcase classname="src/features/stocktake/stocktake.test.tsx" name="非當頁已選批次的422原因、週期、說明錯誤可見" time="0.315993685">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/storage_location/pages/StorageLocationsPage.test.tsx" timestamp="2026-12-08T14:47:33.999Z" hostname="vm" tests="19" failures="0" errors="0" skipped="0" time="3.819166918">
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; lets staff browse with Chinese storage type labels but hides write actions" time="0.308111004">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; creates a location and refreshes location and stock queries" time="0.340684773">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; keeps the form open with inputs and marks the code field on duplicate" time="0.310722958">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; requires a storage type before sending" time="0.175924528">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; shows how many batches block deactivation and keeps the location active" time="0.317933819">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; explains a referenced location must be deactivated instead of deleted" time="0.189123478">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; sends search, type and status filters as API query parameters" time="0.163412812">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; closes the dialog and refreshes stock queries after a successful edit" time="0.203239678">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; deletes an unreferenced location and refreshes stock queries" time="0.217998166">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; keeps phone cards short by moving edit and delete into a menu" time="0.158824937">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; scrolls the expanded location to the top so its batches are in view" time="0.122348995">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; lets staff expand a location to see its stocked batches without move actions" time="0.084594635">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; uses tables with batch count, nearest expiry and a row menu on wide screens" time="0.134474863">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; shows breadcrumb and summary cards from the summary API" time="0.0829298">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; guides admins to create the first location when there are none" time="0.124503953">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; tells the user when a location has more batches than shown" time="0.103916666">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; moves a batch to another active location and refreshes stock queries" time="0.33697536">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; keeps the reason and marks the target field when the move is rejected" time="0.28103042">
+        </testcase>
+        <testcase classname="src/features/storage_location/pages/StorageLocationsPage.test.tsx" name="StorageLocationsPage &gt; requires a target before sending the move" time="0.159718043">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/waste/waste.test.tsx" timestamp="2026-12-08T14:47:34.002Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="2.320746715">
+        <testcase classname="src/features/waste/waste.test.tsx" name="普通申請結果未知時關框重開保留原內容與key並禁止另送全數" time="0.568626587">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="normal 申請成功返回申請第一頁" time="0.279686967">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="full 申請成功返回申請第一頁" time="0.232979881">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="全數申請成功後外層彈窗關閉且成功訊息可見" time="0.176889315">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="取消指定批次後瀏覽器返回會重新開啟申請" time="0.148049732">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="舊版申請清單唯讀並標明 PENDING 未扣庫存" time="0.027251884">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="報廢表單 &gt; 保留網路失敗輸入與key；重試成功才清空並失效八類查詢" time="0.102784505">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="報廢表單 &gt; 修改內容換key；pending不重複送出；顯示欄位錯誤" time="0.110661712">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="報廢表單 &gt; URL預選批次由真API載入，清單空資料如實顯示" time="0.064640313">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="全數報廢固定開框快照；409後重開才用新量與新key" time="0.093417753">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="一般員工清單不出現金額" time="0.029418119">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="全數報廢衝突後實際頁面重讀批次，重開使用最新量" time="0.231121849">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="報廢送出期間禁止切換批次與另開全數報廢" time="0.131393338">
+        </testcase>
+        <testcase classname="src/features/waste/waste.test.tsx" name="全數報廢結果未知時關框重開仍重試原快照與key" time="0.121975007">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/formatDateTime.test.ts" timestamp="2026-12-08T14:47:34.003Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.003593106">
+        <testcase classname="src/shared/formatDateTime.test.ts" name="台北午夜前後與含時區輸入顯示同一業務日期" time="0.002308345">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/shared.test.tsx" timestamp="2026-12-08T14:47:34.003Z" hostname="vm" tests="24" failures="0" errors="0" skipped="0" time="0.096759239">
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; sends JSON body with idempotency key and same-origin credentials" time="0.004166135">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; turns the unified error format into ApiError" time="0.001227587">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; redirects to the login page on 401 and still rejects" time="0.001355779">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; turns a network failure into ApiError with a Chinese message" time="0.000474601">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; rethrows AbortError as is" time="0.00052517">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; rejects a 2xx response that is not JSON" time="0.001236884">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; rejects an accepted status that is not JSON" time="0.000542551">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; returns undefined for 204" time="0.000585306">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="request &gt; does not redirect again when already on the login page" time="0.000943409">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="invalidateStockQueries &gt; invalidates every stock related feature and nothing else" time="0.000721359">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="invalidateStockQueries &gt; query key roots are unique" time="0.000150215">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="invalidateStockQueries &gt; keeps alerts and inventory always stale" time="0.00016251">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="createQueryClient retry &gt; does not retry 4xx ApiError" time="0.000122062">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="createQueryClient retry &gt; retries ApiError 500 at most 3 times" time="0.000059527">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="createQueryClient retry &gt; retries network failure at most 3 times" time="0.000041654">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="createQueryClient retry &gt; retries other errors at most 3 times" time="0.000034032">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="useIdempotencyKey &gt; keeps the key across renders and changes it only on rotate" time="0.011000178">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="alertActionPath &gt; maps each alert action to its route and parameter" time="0.000188109">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="alertActionPath &gt; refuses a waste action without a batch" time="0.000436096">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="StatusBadge &gt; shows text for EXPIRED" time="0.03907751">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="StatusBadge &gt; shows text for EXPIRES_TODAY" time="0.007027593">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="StatusBadge &gt; shows text for EXPIRING_SOON" time="0.012837627">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="StatusBadge &gt; shows text for LOW_STOCK" time="0.004760131">
+        </testcase>
+        <testcase classname="src/shared/shared.test.tsx" name="StatusBadge &gt; shows text for NORMAL" time="0.006885931">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/ui/PageHeader.test.tsx" timestamp="2026-12-08T14:47:34.007Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.182928827">
+        <testcase classname="src/shared/ui/PageHeader.test.tsx" name="PageHeader &gt; shows the title as the page heading with description and actions" time="0.158593232">
+        </testcase>
+        <testcase classname="src/shared/ui/PageHeader.test.tsx" name="PageHeader &gt; renders without description or actions" time="0.022465712">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/ui/Quantity.test.tsx" timestamp="2026-12-08T14:47:34.008Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.043482872">
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 30.000 as 30" time="0.00131974">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 2.500 as 2.5" time="0.000312788">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 0.250 as 0.25" time="0.00015446">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 0.001 as 0.001" time="0.00021976">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 12 as 12" time="0.000121948">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="formatQuantity &gt; formats 10.000 as 10" time="0.000065998">
+        </testcase>
+        <testcase classname="src/shared/ui/Quantity.test.tsx" name="Quantity &gt; renders the fraction separately so it can be smaller" time="0.040003484">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/ui/ui.test.tsx" timestamp="2026-12-08T14:47:34.009Z" hostname="vm" tests="26" failures="0" errors="0" skipped="0" time="0.519765011">
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; shows EXPIRED as a strong badge with a dot and filled background" time="0.065408506">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; shows EXPIRES_TODAY as a strong badge with a dot and filled background" time="0.011717967">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; shows LOW_STOCK as a strong badge with a dot and filled background" time="0.01530687">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; shows EXPIRING_SOON with only a dot" time="0.009712134">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; shows NORMAL as gray text without a dot" time="0.012496678">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; starts with the status word when a detail is given" time="0.0077031">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; formats EXPIRED with -1 days from the backend" time="0.006715242">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; formats EXPIRES_TODAY with 0 days from the backend" time="0.014659241">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; formats EXPIRING_SOON with 2 days from the backend" time="0.010386985">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StatusBadge &gt; formats NORMAL with 5 days from the backend" time="0.005002504">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="ActiveBadge &gt; shows text for active=true" time="0.008566461">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="ActiveBadge &gt; shows text for active=false" time="0.004879246">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="CodeTag &gt; shows the code in the monospace font" time="0.006866042">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="StorageTypeIcon &gt; is decorative and carries the storage type" time="0.008376979">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="PageHeader icon &gt; keeps the h1 name to the title when an icon is shown" time="0.067850734">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="PageHeader breadcrumb &gt; shows the trail above the title joined by slashes" time="0.02666154">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="EmptyState &gt; shows title, description and action" time="0.020849756">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="EmptyState &gt; uses the requested heading level" time="0.0140403">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="DataTable &gt; renders the head and caller rows with an accessible name" time="0.020392025">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="DataTable &gt; drops the outer frame in flush mode" time="0.01243485">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="Toolbar &gt; lays out a labelled search input and filters" time="0.024471546">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="Toolbar &gt; puts unlabelled controls in one row in row mode" time="0.008749076">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="FormModal &gt; does not close on overlay click by default" time="0.038823456">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="FormModal &gt; does not close on overlay click while busy even when outside clicks are allowed" time="0.041583155">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="FormModal &gt; closes with Escape and shows the close button when idle" time="0.035306923">
+        </testcase>
+        <testcase classname="src/shared/ui/ui.test.tsx" name="FormModal &gt; stays open on Escape and overlay click and hides the close button while busy" time="0.018000585">
+        </testcase>
+    </testsuite>
+</testsuites>
