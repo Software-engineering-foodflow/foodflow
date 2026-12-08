@@ -24,19 +24,14 @@ const root = (() => {
 const evidenceDir = path.join(root, "docs", "ai-evidence");
 const outFile = path.join(root, "docs", "G-AI使用紀錄.xlsx");
 
-const members = (() => {
-  try {
-    return [...new Set(Object.values(JSON.parse(fs.readFileSync(path.join(HERE, "members.json"), "utf8"))))];
-  } catch {
-    return [];
-  }
-})();
+const memberAliases = JSON.parse(fs.readFileSync(path.join(HERE, "members.json"), "utf8"));
+const members = [...new Set(Object.values(memberAliases))];
 
 // 早期手寫的 docs/ai-log.md：日期｜成員｜SE activity｜工具｜輸入摘要｜AI 產出｜人工修正與原因
 function legacyRows() {
   const file = path.join(root, "docs", "ai-log.md");
   if (!fs.existsSync(file)) return [];
-  const map = { 環境建置: "管理", 需求: "需求", 架構設計: "設計", 設計: "設計", 實作: "程式", 程式: "程式", 實作審查: "審查", 審查: "審查", 測試: "測試", 除錯: "除錯", 文件: "文件", 管理: "管理" };
+  const map = { 環境建置: "管理", 需求: "需求", 架構設計: "設計", 設計: "設計", 實作: "程式", 程式: "程式", 實作審查: "審查", 審查: "審查", 測試: "測試", 除錯: "除錯", 文件: "文件", 管理: "管理", 流程確認: "管理", 帳號權限實作與驗證: "程式" };
   const names = (() => {
     try {
       return JSON.parse(fs.readFileSync(path.join(HERE, "members.json"), "utf8"));
@@ -61,7 +56,7 @@ function legacyRows() {
       採用程度: "",
       "截圖／檔案": "",
       對應文件章節: "",
-      狀態: "已確認",
+      狀態: who === "待填" ? "待確認" : "已確認",
       來源: "docs/ai-log.md",
     });
   }
@@ -74,7 +69,7 @@ function evidenceRows() {
   for (const dir of fs.readdirSync(evidenceDir)) {
     const f = path.join(evidenceDir, dir, "rows.md");
     if (!fs.existsSync(f)) continue;
-    for (const r of parseRowsMd(fs.readFileSync(f, "utf8"))) rows.push({ ...r, 來源: `docs/ai-evidence/${dir}/rows.md` });
+    for (const r of parseRowsMd(fs.readFileSync(f, "utf8"))) rows.push({ ...r, 成員: memberAliases[r["成員"]] ?? r["成員"], 來源: `docs/ai-evidence/${dir}/rows.md` });
   }
   return rows;
 }
@@ -123,6 +118,8 @@ function pngSize(file) {
 }
 
 const PREVIEW_W = 240; // 預覽圖寬度（像素）
+const evidenceRef = process.env.FOODFLOW_EVIDENCE_REF;
+if (evidenceRef && !/^[0-9a-f]{40}$/i.test(evidenceRef)) throw new Error("FOODFLOW_EVIDENCE_REF must be a full Git commit SHA");
 const PREVIEW_MAX_H = 420; // 太長的圖只顯示到這個高度，完整圖點連結開啟
 const previewCol = columns.indexOf("截圖預覽");
 let images = 0;
@@ -145,7 +142,11 @@ for (const r of rows) {
   sheet.addImage(id, { tl: { col: previewCol + 0.05, row: row.number - 1 + 0.05 }, ext: { width: PREVIEW_W, height }, editAs: "oneCell" });
   row.height = Math.max(row.height ?? 15, height * 0.75 + 24); // 圖下方留一行放連結
   const cell = row.getCell(previewCol + 1);
-  cell.value = { text: shots.length > 1 ? `共 ${shots.length} 張，點此開第 1 張` : "點此開原圖", hyperlink: path.relative(path.dirname(outFile), first).replace(/\\/g, "/") };
+  const sourcePath = path.relative(root, first).split(path.sep).join("/");
+  const url = evidenceRef
+    ? new URL(sourcePath, "https://github.com/Software-engineering-foodflow/foodflow/blob/" + evidenceRef + "/").href
+    : path.relative(path.dirname(outFile), first).split(path.sep).join("/");
+  cell.value = { text: shots.length > 1 ? `共 ${shots.length} 張，點此開第 1 張` : "點此開原圖", hyperlink: url };
   cell.font = { ...font, color: { argb: "FF0563C1" }, underline: true };
   cell.alignment = { vertical: "bottom" };
   images++;

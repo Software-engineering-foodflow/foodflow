@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from app.core.types import PositiveQuantity
 from app.main import API_PREFIX, create_app
-from app.modules.auth.dependencies import get_current_employee
+from app.modules.auth.dependencies import get_current_employee, require_admin
 
 # 公開端點只有在這裡明確列出才可以存在；謝文佳加登入端點時補上。
 PUBLIC_API_PATHS: set[str] = {"/api/v1/auth/login"}
@@ -281,3 +281,106 @@ def test_valid_request_reaches_the_route(probe_app) -> None:
 
     assert response.status_code == 200
     assert response.json() == {"quantity": "12.500"}
+
+
+# TC-FR01-06（FR-01 AC3、SRS §4.1）：每條路由是否掛 require_admin，要跟權限表一致。
+# 新增路由沒有列進來時測試會失敗，提醒同時決定它的權限。True 表示限管理者。
+ROUTE_PERMISSIONS: dict[tuple[str, str], bool] = {
+    # 1. 庫存、批次及預警查詢：管理者、一般員工皆可
+    ("GET", "/api/v1/inventory"): False,
+    ("GET", "/api/v1/inventory/options/{kind}"): False,
+    ("GET", "/api/v1/inventory/{ingredient_id}/batches"): False,
+    ("GET", "/api/v1/inventory/batches/{batch_id}"): False,
+    ("GET", "/api/v1/inventory/batches/{batch_id}/transactions"): False,
+    ("GET", "/api/v1/inventory/batches/{batch_id}/location-changes"): False,
+    ("GET", "/api/v1/alerts"): False,
+    ("GET", "/api/v1/alert-settings"): False,
+    # 2. 進貨、領用、報廢登記：皆可（員工進貨須送審，於 service 判斷）
+    ("GET", "/api/v1/goods-receipts"): False,
+    ("GET", "/api/v1/goods-receipts/options/{kind}"): False,
+    ("POST", "/api/v1/goods-receipts"): False,
+    ("GET", "/api/v1/goods-receipts/{receipt_id}"): False,
+    ("PATCH", "/api/v1/goods-receipts/{receipt_id}"): False,
+    ("DELETE", "/api/v1/goods-receipts/{receipt_id}"): False,
+    ("POST", "/api/v1/goods-receipts/{receipt_id}/confirm"): False,
+    ("POST", "/api/v1/goods-receipts/{receipt_id}/submit"): False,
+    ("POST", "/api/v1/goods-receipts/{receipt_id}/reversal-requests"): False,
+    ("GET", "/api/v1/issues"): False,
+    ("GET", "/api/v1/issues/ingredients"): False,
+    ("POST", "/api/v1/issues/suggestions"): False,
+    ("POST", "/api/v1/issues"): False,
+    ("POST", "/api/v1/issues/{operation_group_id}/reversal"): False,
+    ("GET", "/api/v1/waste-records"): False,
+    ("POST", "/api/v1/waste-records"): False,
+    ("GET", "/api/v1/waste-records/requests"): False,
+    ("GET", "/api/v1/waste-records/batches"): False,
+    ("GET", "/api/v1/waste-records/batches/{batch_id}"): False,
+    ("GET", "/api/v1/waste-records/{record_id}"): False,
+    # 3. 食材、分類、供應商與位置維護：一般員工僅查詢
+    ("GET", "/api/v1/ingredients"): False,
+    ("POST", "/api/v1/ingredients"): True,
+    ("PATCH", "/api/v1/ingredients/{record_id}"): True,
+    ("DELETE", "/api/v1/ingredients/{record_id}"): True,
+    ("GET", "/api/v1/ingredient-categories"): False,
+    ("POST", "/api/v1/ingredient-categories"): True,
+    ("PATCH", "/api/v1/ingredient-categories/{record_id}"): True,
+    ("DELETE", "/api/v1/ingredient-categories/{record_id}"): True,
+    ("GET", "/api/v1/suppliers"): False,
+    ("POST", "/api/v1/suppliers"): True,
+    ("PATCH", "/api/v1/suppliers/{record_id}"): True,
+    ("DELETE", "/api/v1/suppliers/{record_id}"): True,
+    ("GET", "/api/v1/storage-locations"): False,
+    ("GET", "/api/v1/storage-locations/summary"): False,
+    ("GET", "/api/v1/storage-locations/{location_id}/batches"): False,
+    ("POST", "/api/v1/storage-locations"): True,
+    ("PATCH", "/api/v1/storage-locations/{location_id}"): True,
+    ("DELETE", "/api/v1/storage-locations/{location_id}"): True,
+    ("POST", "/api/v1/inventory-batches/{batch_id}/location"): True,
+    # 4. 盤點調整、進貨沖銷（含審核員工送出的進貨與沖銷申請）：限管理者
+    ("GET", "/api/v1/stocktakes/batches"): True,
+    ("POST", "/api/v1/stocktakes/preview"): True,
+    ("POST", "/api/v1/stocktakes"): True,
+    ("POST", "/api/v1/goods-receipts/{receipt_id}/reverse"): True,
+    ("POST", "/api/v1/goods-receipts/{receipt_id}/approvals/{approval_id}/review"): True,
+    # 5. 帳號管理與預警設定：限管理者
+    ("GET", "/api/v1/employees"): True,
+    ("POST", "/api/v1/employees"): True,
+    ("PATCH", "/api/v1/employees/{employee_id}"): True,
+    ("POST", "/api/v1/employees/{employee_id}/password"): True,
+    ("PATCH", "/api/v1/alert-settings"): True,
+    # 6. 異動查詢、期初期末統計：皆可
+    ("GET", "/api/v1/inventory-transactions"): False,
+    ("GET", "/api/v1/inventory-transactions/{transaction_id}"): False,
+    ("GET", "/api/v1/batch-location-changes"): False,
+    ("GET", "/api/v1/reports/stock"): False,
+    # 7. 報廢分布與損失金額：限管理者
+    ("GET", "/api/v1/reports/waste"): True,
+    # 權限表以外：登入、目前使用者、登出
+    ("POST", "/api/v1/auth/login"): False,
+    ("GET", "/api/v1/auth/me"): False,
+    ("POST", "/api/v1/auth/logout"): False,
+}
+
+
+def _depends_on_require_admin(route: RouteContext) -> bool:
+    pending = list(route.dependant.dependencies)
+    while pending:
+        dependency = pending.pop()
+        if dependency.call is require_admin:
+            return True
+        pending.extend(dependency.dependencies)
+    return False
+
+
+def test_admin_only_routes_match_srs_permission_table() -> None:
+    app = create_app()
+    actual = {
+        (method, route.path): _depends_on_require_admin(route)
+        for route in _api_routes(app)
+        if route.path.startswith(API_PREFIX)
+        for method in route.methods
+    }
+
+    assert set(actual) == set(ROUTE_PERMISSIONS), "新增或移除路由時，請同步更新 ROUTE_PERMISSIONS"
+    mismatched = {key: value for key, value in actual.items() if value != ROUTE_PERMISSIONS[key]}
+    assert mismatched == {}, f"路由權限與 SRS §4.1 不一致：{mismatched}"

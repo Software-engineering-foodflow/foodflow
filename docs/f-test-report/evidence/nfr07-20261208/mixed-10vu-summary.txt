@@ -1,0 +1,1 @@
+{"mode":"mixed","requests":1675,"failed":0,"failureRate":0,"rps":9.233826789079389,"averageMs":78.20975496477617,"queryP95Ms":283.309315,"issueServerErrors":0,"wasteServerErrors":0}

@@ -1,0 +1,1 @@
+﻿<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.488" timestamp="2026-12-07T23:17:48.023041+08:00"><testcase classname="tests.integration.test_westgwa_fr17_acceptance" name="test_tc_fr17_01_report_filters_pagination_and_non_fefo_detail" time="0.760" /></testsuite></testsuites>
