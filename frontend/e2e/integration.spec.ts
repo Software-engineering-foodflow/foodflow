@@ -4,6 +4,7 @@ const adminName = process.env.FOODFLOW_E2E_ADMIN_USERNAME;
 const adminPassword = process.env.FOODFLOW_E2E_ADMIN_PASSWORD;
 const staffName = process.env.FOODFLOW_E2E_STAFF_USERNAME;
 const staffPassword = process.env.FOODFLOW_E2E_STAFF_PASSWORD;
+const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:5173";
 const chickenName = "雞胸肉";
 
 function displayedQuantity(value: string) {
@@ -130,8 +131,31 @@ test("TC-SM-01 步驟 6：11/02 批次 A 過期且不自動扣庫存 @sm01-1102"
   await expect(candidates.first()).not.toContainText("2026-11-01");
 });
 
-test("TC-SM-01 步驟 7：報廢待審核流程 D-1 阻擋 @sm01-d1", async () => {
-  test.skip(true, "D-1：待審核流程尚未移除；修正後才可執行報廢段。");
+test("TC-SM-01 步驟 7：員工全數報廢批次 A 並即時扣庫存 @sm01-1102", async ({ page }) => {
+  await login(page, "STAFF");
+  await page.goto("/");
+  const row = page.getByRole("row").filter({ hasText: chickenName }).filter({ hasText: "2026-11-01" });
+  const batchesResponse = await page.request.get("/api/v1/waste-records/batches");
+  expect(batchesResponse.ok()).toBeTruthy();
+  const batch = (await batchesResponse.json()).items.find((item: { ingredient_name: string; expiry_date: string }) =>
+    item.ingredient_name === chickenName && item.expiry_date === "2026-11-01");
+  expect(batch).toBeTruthy();
+  await row.getByRole("button", { name: /全數報廢/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("本次核對數量：2");
+  await dialog.getByRole("button", { name: "確認全數報廢" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "報廢已完成" })).toContainText("報廢已完成");
+  await expect(page.getByRole("row").filter({ hasText: chickenName }).filter({ hasText: "2026-11-01" })).toHaveCount(0);
+
+  const wasteResponse = await page.request.get("/api/v1/waste-records");
+  expect(wasteResponse.ok()).toBeTruthy();
+  const waste = (await wasteResponse.json()).items.find((item: { batch_id: number }) => item.batch_id === batch.id);
+  expect(waste).toMatchObject({ quantity: "2.000", quantity_after: "0.000" });
+  const ledgerResponse = await page.request.get(`/api/v1/inventory/batches/${batch.id}/transactions`);
+  expect(ledgerResponse.ok()).toBeTruthy();
+  expect((await ledgerResponse.json()).items).toContainEqual(expect.objectContaining({
+    type: "WASTE", quantity_delta: "-2.000", quantity_after: "0.000",
+  }));
 });
 
 test("TC-SM-01 步驟 8：管理者盤點批次 B 為 6 @sm01-after-d1", async ({ page }) => {
@@ -150,9 +174,15 @@ test("TC-SM-01 步驟 8：管理者盤點批次 B 為 6 @sm01-after-d1", async (
   await expect(page.getByRole("status", { name: "盤點已完成" })).toBeVisible();
 });
 
-test("TC-SM-01 步驟 9–11：併發領用、重送確認及員工盤點權限 @sm01-after-d1", async ({ browser }) => {
-  const contextA = await browser.newContext({ baseURL: "http://127.0.0.1:5173" });
-  const contextB = await browser.newContext({ baseURL: "http://127.0.0.1:5173" });
+test("TC-SM-01 步驟 9–11：併發領用、重送確認及員工盤點權限 @sm01-after-d1", async ({ browser }, testInfo) => {
+  const contextA = await browser.newContext({
+    baseURL,
+    recordVideo: { dir: testInfo.outputPath("staff-a-video") },
+  });
+  const contextB = await browser.newContext({
+    baseURL,
+    recordVideo: { dir: testInfo.outputPath("staff-b-video") },
+  });
   const staffA = await contextA.newPage();
   const staffB = await contextB.newPage();
   try {
@@ -187,7 +217,10 @@ test("TC-SM-01 步驟 9–11：併發領用、重送確認及員工盤點權限 
     await expect(failures[outcomes[0] ? 1 : 0]).toBeVisible();
     await expect(failures[outcomes[0] ? 1 : 0]).toContainText(displayedQuantity("2"));
 
-    const adminContext = await browser.newContext({ baseURL: "http://127.0.0.1:5173" });
+    const adminContext = await browser.newContext({
+      baseURL,
+      recordVideo: { dir: testInfo.outputPath("admin-video") },
+    });
     const adminPage = await adminContext.newPage();
     await login(adminPage, "ADMIN");
 
@@ -206,7 +239,10 @@ test("TC-SM-01 步驟 9–11：併發領用、重送確認及員工盤點權限 
     expect(firstConfirm.ok()).toBeTruthy();
     expect(await replayConfirm.json()).toEqual(await firstConfirm.json());
 
-    const staffCheckContext = await browser.newContext({ baseURL: "http://127.0.0.1:5173" });
+    const staffCheckContext = await browser.newContext({
+      baseURL,
+      recordVideo: { dir: testInfo.outputPath("staff-check-video") },
+    });
     const staffCheckPage = await staffCheckContext.newPage();
     try {
       await login(staffCheckPage, "STAFF");
@@ -219,9 +255,9 @@ test("TC-SM-01 步驟 9–11：併發領用、重送確認及員工盤點權限 
       const chickenCells = chickenStats.locator("td");
       await expect(chickenCells.nth(1)).toContainText(/進貨.*13\.000/);
       await expect(chickenCells.nth(1)).toContainText(/領用.*-8\.000/);
-      await expect(chickenCells.nth(1)).toContainText(/報廢.*0\.000/); // Waste is blocked by D-1.
+      await expect(chickenCells.nth(1)).toContainText(/報廢.*-2\.000/);
       await expect(chickenCells.nth(1)).toContainText(/盤虧.*-1\.000/);
-      await expect(chickenCells.nth(2)).toContainText(/0\.000.*4\.000/);
+      await expect(chickenCells.nth(2)).toContainText(/0\.000.*2\.000/);
     } finally {
       await staffCheckContext.close();
       await adminContext.close();

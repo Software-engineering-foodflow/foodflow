@@ -1,20 +1,19 @@
 ﻿import { formatDateTime } from "../../../shared/formatDateTime";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useSearchParams, Link } from "react-router";
-import { Alert, Badge, Button, Group, Loader, Pagination, Paper, Stack, Text, Textarea, Title } from "@mantine/core";
+import { Alert, Badge, Button, Group, Loader, Pagination, Paper, Stack, Text, Title } from "@mantine/core";
 import { FormModal } from "../../../shared/ui/FormModal";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageHeader } from "../../../shared/ui/PageHeader";
 import { SearchInput } from "../../../shared/ui/Toolbar";
 import { ClipboardIcon, TrashIcon } from "../../../shared/ui/icons";
 import { routes } from "../../../shared/routes";
-import { useCurrentEmployee } from "../../auth/hooks";
-import { useWasteBatches, useWasteBatch, useWasteRecords, useWasteRequests, useReviewWaste, useFullWaste,
-  useWastePending, wasteErrorInfo, reasonLabel, type WasteRequest } from "../hooks";
+import { useWasteBatches, useWasteBatch, useWasteRecords, useWasteRequests, useFullWaste,
+  useWastePending, reasonLabel } from "../hooks";
 import { WasteForm, type UnresolvedWaste } from "../components/WasteForm";
 import { FullWasteDialog } from "../components/FullWasteDialog";
 
-const statuses = { PENDING: "待審核", APPROVED: "已核准", REJECTED: "已駁回" };
+const statuses = { PENDING: "舊申請：未扣庫存", APPROVED: "舊紀錄：已生效", REJECTED: "舊申請：已駁回" };
 export function WasteRecordsPage() {
   const [params, setParams] = useSearchParams();
   const rawId = params.get("batch_id");
@@ -26,28 +25,22 @@ export function WasteRecordsPage() {
   const [requestPage, setRequestPage] = useState(1);
   const [historyPage, setHistoryPage] = useState(1);
   const [submitted, setSubmitted] = useState(false);
-  const [reviewing, setReviewing] = useState<{ request: WasteRequest; action: "approve" | "reject" } | null>(null);
-  const [rejection, setRejection] = useState("");
   const batches = useWasteBatches(search, page);
   const selected = useWasteBatch(id);
   const selectedBatch = retry?.batch ?? selected.data;
   const requests = useWasteRequests(requestPage);
   const records = useWasteRecords(historyPage);
-  const employee = useCurrentEmployee();
-  const review = useReviewWaste();
-  const reviewingBusy = useRef(false);
   const submittedSuccessfully = () => {
     setSubmitted(true); setOpened(false); setParams({}); setRequestPage(1);
   };
   const full = useFullWaste(submittedSuccessfully);
-  const reviewError = wasteErrorInfo(review.error);
   const pending = useWastePending();
   const close = () => { if (!pending) { setOpened(false); setParams({}); } };
   return <Stack gap="lg" maw={1200} mx="auto" style={{ fontVariantNumeric: "tabular-nums", minWidth: 0 }}>
-    <PageHeader icon={<TrashIcon size={20} />} title="報廢" description="先申請、後審核；核准後才扣庫存並計入報表。"
-      actions={<Button mih={44} onClick={() => { setOpened(true); setSubmitted(false); }}>新增報廢申請</Button>} />
-    {(submitted || full.completed) && <Alert role="status" color="green">報廢申請已送出，待管理員審核。</Alert>}
-    <FormModal opened={opened || Boolean(rawId)} title="報廢申請" busy={pending} onClose={close}>
+    <PageHeader icon={<TrashIcon size={20} />} title="報廢" description="確認後立即扣除庫存並記錄原因與操作人。"
+      actions={<Button mih={44} onClick={() => { setOpened(true); setSubmitted(false); }}>新增報廢</Button>} />
+    {(submitted || full.completed) && <Alert role="status" color="green">報廢已完成，庫存已扣除。</Alert>}
+    <FormModal opened={opened || Boolean(rawId)} title="確認報廢" busy={pending} onClose={close}>
       <Stack>
         {!id && <>
           <SearchInput label="搜尋食材或批號" value={search} disabled={pending}
@@ -74,7 +67,7 @@ export function WasteRecordsPage() {
             retry={retry} onUnresolved={setRetry} onSuccess={submittedSuccessfully} />
           <Group justify="space-between">
             <Button variant="default" mih={44} disabled={pending || Boolean(retry)} onClick={() => setParams({})}>移除批次</Button>
-            <Button variant="default" mih={44} disabled={pending || selected.isFetching || Boolean(retry)} onClick={() => full.open(selectedBatch)}>全數報廢申請</Button>
+            <Button variant="default" mih={44} disabled={pending || selected.isFetching || Boolean(retry)} onClick={() => full.open(selectedBatch)}>全數報廢</Button>
           </Group>
         </>}
         <Button variant="default" mih={44} disabled={pending} onClick={close}>取消</Button>
@@ -82,7 +75,8 @@ export function WasteRecordsPage() {
     </FormModal>
     <FullWasteDialog state={full} />
     <Paper p={20}><Stack>
-      <Title order={2} size="h4">報廢申請</Title>
+      <Title order={2} size="h4">舊版報廢申請（唯讀）</Title>
+      <Alert color="yellow">此清單只供查閱舊版資料。PENDING 代表當時未扣庫存；所有舊申請均不可核准或駁回，也不會自動執行。</Alert>
       {requests.isPending && <Loader aria-label="載入報廢申請" />}
       {requests.error && <Alert color="red" role="alert">{requests.error.message}
         <Button variant="default" onClick={() => void requests.refetch()}>重試申請</Button></Alert>}
@@ -90,44 +84,19 @@ export function WasteRecordsPage() {
       {requests.data?.items.map(r => <Paper key={r.id} withBorder p="md" style={{ overflowWrap: "anywhere" }}>
         <Stack gap="xs">
           <Group justify="space-between"><Text fw={600}>{r.ingredient_name} · {r.batch_number}</Text>
-            <Badge color={r.status === "PENDING" ? "yellow" : r.status === "APPROVED" ? "green" : "gray"}>{statuses[r.status]}</Badge></Group>
+          <Badge color={r.status === "PENDING" ? "yellow" : r.status === "APPROVED" ? "green" : "gray"}>{statuses[r.status]}</Badge></Group>
           <Text>{r.quantity} {r.unit} · {r.location_name} · {reasonLabel(r.reason)} {r.note}</Text>
-          <Text size="sm" c="dimmed">申請：{r.operator_name} · {formatDateTime(r.occurred_at)}</Text>
+          <Text size="sm" c="dimmed">原操作人：{r.operator_name} · {formatDateTime(r.occurred_at)}</Text>
           {r.reviewed_at && <Text size="sm">審核：{r.reviewer_name} · {formatDateTime(r.reviewed_at)} {r.rejection_reason && `· 駁回原因：${r.rejection_reason}`}</Text>}
           <Group>
             {r.transaction_id !== null && <Button component={Link} variant="default" mih={44}
               to={`${routes.reports}?transaction_id=${r.transaction_id}&batch_id=${r.batch_id}`}>查看異動 #{r.transaction_id}</Button>}
-            {r.status === "PENDING" && employee.data?.role === "ADMIN" && <>
-              <Button variant="default" mih={44} disabled={pending} onClick={() => { review.reset(); setReviewing({ request: r, action: "approve" }); }}>核准申請 #{r.id}</Button>
-              <Button variant="default" mih={44} disabled={pending} onClick={() => { review.reset(); setRejection(""); setReviewing({ request: r, action: "reject" }); }}>駁回申請 #{r.id}</Button>
-            </>}
           </Group>
         </Stack>
       </Paper>)}
       {requests.data && <Pagination size="lg" styles={{ control: { minWidth: 44, height: 44, fontSize: 14 } }} value={requestPage} onChange={setRequestPage}
         total={Math.max(1, Math.ceil(requests.data.total / requests.data.page_size))} />}
     </Stack></Paper>
-    <FormModal opened={reviewing !== null} title={reviewing?.action === "approve" ? "核准並扣除庫存" : "駁回報廢申請"}
-      busy={review.isPending} onClose={() => setReviewing(null)} kind="confirm">
-      <Stack>
-        <Text>{reviewing?.request.ingredient_name} · {reviewing?.request.batch_number} · {reviewing?.request.quantity} {reviewing?.request.unit}</Text>
-        {reviewing?.action === "approve" ? <Text>核准時會重新驗證來源及剩餘量，成功後才生效。</Text> :
-          <Textarea label="駁回原因（必填）" required maxLength={2000} value={rejection} disabled={review.isPending} onChange={e => setRejection(e.currentTarget.value)} />}
-        {review.error && <Alert role="alert" color="red">{review.error.message}
-          {reviewError.remaining != null && <Text>最新剩餘量：{String(reviewError.remaining)}，請重新核對申請數量。</Text>}
-        </Alert>}
-        <Group justify="flex-end">
-          <Button variant="default" disabled={review.isPending} onClick={() => setReviewing(null)}>取消審核</Button>
-          <Button color="red" loading={review.isPending} disabled={reviewing?.action === "reject" && !rejection.trim()} onClick={async () => {
-            if (!reviewing || reviewingBusy.current) return;
-            reviewingBusy.current = true;
-            try { await review.mutateAsync({ id: reviewing.request.id, action: reviewing.action, reason: rejection }); setReviewing(null); }
-            catch { /* 保留原因與申請，供核對後重試。 */ }
-            finally { reviewingBusy.current = false; }
-          }}>{reviewing?.action === "approve" ? "核准並報廢" : "確認駁回"}</Button>
-        </Group>
-      </Stack>
-    </FormModal>
     <Paper p={20}><Stack>
       <Title order={2} size="h4">已生效報廢紀錄</Title>
       <Text size="sm" c="dimmed">包含歷史已生效紀錄；僅供查詢，不會再次扣量。</Text>

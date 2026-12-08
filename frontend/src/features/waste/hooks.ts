@@ -29,13 +29,6 @@ export function useWasteRequests(page: number) {
   return useQuery({ queryKey: [...queryKeys.waste.all, "requests", page],
     queryFn: ({ signal }) => api.listRequests(page, signal) });
 }
-export function useReviewWaste() {
-  const client = useQueryClient();
-  return useMutation({ mutationKey: queryKeys.waste.all, mutationFn: api.reviewRequest,
-    onSuccess: () => invalidateStockQueries(client),
-    onError: () => invalidateStockQueries(client),
-  });
-}
 export function useCreateWaste() {
   const client = useQueryClient();
   return useMutation({ mutationKey: queryKeys.waste.all, mutationFn: api.createWaste, onSuccess: () => invalidateStockQueries(client),

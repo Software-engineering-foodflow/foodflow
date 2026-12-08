@@ -5,7 +5,6 @@ from uuid import UUID
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.db import for_update
 from app.core.errors import flush_or_raise
 from app.db.models import (
     GoodsReceipt,
@@ -49,21 +48,6 @@ class SqlAlchemyWasteRepository(WasteRepository):
 
     def request_by_key(self, key):
         return self._session.scalar(self._requests().where(WasteRequest.request_key == key))
-
-    def get_request(self, request_id, *, lock=False):
-        stmt = (
-            self._requests()
-            .where(WasteRequest.id == request_id)
-            .execution_options(populate_existing=True)
-        )
-        if lock:
-            stmt = for_update(stmt).execution_options(populate_existing=True)
-        return self._session.scalar(stmt)
-
-    def save_request(self, request):
-        self._session.add(request)
-        flush_or_raise(self._session)
-        return self.get_request(request.id)
 
     def list_requests(self, page, page_size):
         total = self._session.scalar(select(func.count()).select_from(WasteRequest))

@@ -8,7 +8,7 @@ from app.core.errors import DomainError, FieldError
 from app.core.idempotency import duplicate_operation
 from app.core.types import round_money
 from app.core.uow import UnitOfWork
-from app.db.models import WasteRecord, WasteRequest
+from app.db.models import WasteRecord
 from app.modules.inventory.ledger import StockLedger, StockOp
 from app.modules.waste.repository import WasteRepository
 
@@ -27,37 +27,75 @@ class WasteService:
         self._repository, self._ledger = repository, ledger
         self._uow, self._clock = uow, clock
 
-    def create(self, batch_id, quantity, reason, note, operator_id, key) -> WasteRequest:
+    def create(self, batch_id, quantity, reason, note, operator_id, key) -> WasteRecord:
         note = (note or "").strip() or None
         self._validate(quantity, reason, note)
         with self._uow.transaction():
             self._repository.serialize_operation(key)
-            existing = self._repository.request_by_key(key)
-            if existing:
+            legacy = self._repository.request_by_key(key)
+            if legacy:
                 if (
-                    existing.batch_id,
-                    existing.quantity,
-                    existing.reason,
-                    existing.note,
-                    existing.operator_id,
+                    legacy.batch_id,
+                    legacy.quantity,
+                    legacy.reason,
+                    legacy.note,
+                    legacy.operator_id,
                 ) != (batch_id, quantity, reason, note, operator_id):
                     raise duplicate_operation()
-                return existing
-            if self._ledger.find_operation(key, TransactionType.WASTE):
-                raise DomainError(ErrorCode.STATE_CONFLICT, "此報廢操作已生效，請查看歷史紀錄")
-            if self._repository.batch(batch_id) is None:
+                if legacy.status == "APPROVED" and legacy.record is not None:
+                    return legacy.record
+                raise DomainError(
+                    ErrorCode.STATE_CONFLICT,
+                    "這是舊版報廢申請，未扣庫存且不可處理；請重新確認後建立新報廢紀錄",
+                )
+            batches = self._ledger.lock_batches([batch_id])
+            # 先嘗試鎖要求的批次，再查冪等操作；即使重送內容換成不存在的批次，
+            # 仍須回 409 而不是把它誤報成 404。
+            operations = self._ledger.find_operation(key, TransactionType.WASTE)
+            if operations:
+                if len(operations) != 1:
+                    raise DomainError(ErrorCode.STATE_CONFLICT, "報廢操作帳本資料不一致")
+                tx = operations[0]
+                record = self._repository.by_transaction(tx.id)
+                if (
+                    record is None
+                    or (
+                        record.batch_id,
+                        record.quantity,
+                        record.reason,
+                        record.note,
+                        record.operator_id,
+                    )
+                    != (batch_id, quantity, reason, note, operator_id)
+                ):
+                    raise duplicate_operation()
+                return record
+            if not batches:
                 raise DomainError(ErrorCode.NOT_FOUND, "找不到批次")
             self._require_source(batch_id)
-            return self._repository.save_request(
-                WasteRequest(
-                    request_key=key,
-                    batch_id=batch_id,
+            batch = batches[0]
+            amount = (
+                round_money(quantity * batch.unit_price)
+                if batch.unit_price is not None
+                else None
+            )
+            if amount is not None and amount >= Decimal("1000000000000"):
+                raise DomainError(ErrorCode.RULE_VIOLATION, "報廢金額超過儲存上限")
+            now = self._clock.now()
+            label = REASON_LABELS[reason] + (f"：{note}" if note else "")
+            tx = self._ledger.deduct(
+                batch, quantity, TransactionType.WASTE, StockOp(key, operator_id, now, label)
+            )
+            return self._repository.add(
+                WasteRecord(
+                    batch_id=batch.id,
+                    transaction_id=tx.id,
                     quantity=quantity,
                     reason=reason,
                     note=note,
+                    loss_amount=amount,
                     operator_id=operator_id,
-                    occurred_at=self._clock.now(),
-                    status="PENDING",
+                    occurred_at=now,
                 )
             )
 
@@ -88,73 +126,6 @@ class WasteService:
     def _require_source(self, batch_id):
         if self._repository.source_status(batch_id) != GoodsReceiptStatus.CONFIRMED:
             raise DomainError(ErrorCode.STATE_CONFLICT, "批次來源已失效，無法報廢")
-
-    def approve(self, request_id: int, reviewer_id: int):
-        with self._uow.transaction():
-            request = self.get_request(request_id, lock=True)
-            if request.status == "APPROVED":
-                return request
-            if request.status != "PENDING":
-                raise DomainError(ErrorCode.STATE_CONFLICT, "申請已駁回，不能核准")
-            batches = self._ledger.lock_batches([request.batch_id])
-            if not batches:
-                raise DomainError(ErrorCode.NOT_FOUND, "找不到批次")
-            self._require_source(request.batch_id)
-            batch = batches[0]
-            amount = (
-                round_money(request.quantity * batch.unit_price)
-                if batch.unit_price is not None
-                else None
-            )
-            if amount is not None and amount >= Decimal("1000000000000"):
-                raise DomainError(ErrorCode.RULE_VIOLATION, "報廢金額超過儲存上限")
-            now = self._clock.now()
-            label = REASON_LABELS[request.reason] + (f"：{request.note}" if request.note else "")
-            tx = self._ledger.deduct(
-                batch,
-                request.quantity,
-                TransactionType.WASTE,
-                StockOp(request.request_key, reviewer_id, now, label),
-            )
-            record = self._repository.add(
-                WasteRecord(
-                    batch_id=batch.id,
-                    transaction_id=tx.id,
-                    quantity=request.quantity,
-                    reason=request.reason,
-                    note=request.note,
-                    loss_amount=amount,
-                    operator_id=reviewer_id,
-                    occurred_at=now,
-                )
-            )
-            request.status, request.record_id = "APPROVED", record.id
-            request.reviewer_id, request.reviewed_at = reviewer_id, now
-            return self._repository.save_request(request)
-
-    def reject(self, request_id: int, reviewer_id: int, reason: str):
-        reason = reason.strip()
-        if not reason or len(reason) > 2000:
-            raise DomainError(
-                ErrorCode.RULE_VIOLATION,
-                "請填寫駁回原因（最多 2000 字）",
-                fields=[FieldError("reason", "請填寫駁回原因")],
-            )
-        with self._uow.transaction():
-            request = self.get_request(request_id, lock=True)
-            if request.status == "REJECTED" and request.rejection_reason == reason:
-                return request
-            if request.status != "PENDING":
-                raise DomainError(ErrorCode.STATE_CONFLICT, "申請已審核，不能駁回")
-            request.status, request.rejection_reason = "REJECTED", reason
-            request.reviewer_id, request.reviewed_at = reviewer_id, self._clock.now()
-            return self._repository.save_request(request)
-
-    def get_request(self, request_id, *, lock=False):
-        request = self._repository.get_request(request_id, lock=lock)
-        if request is None:
-            raise DomainError(ErrorCode.NOT_FOUND, "找不到報廢申請")
-        return request
 
     def list_requests(self, page, page_size):
         return self._repository.list_requests(page, page_size)

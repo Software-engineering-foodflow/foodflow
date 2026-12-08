@@ -35,7 +35,7 @@ export function WasteForm({ batch, disabled = false, onSuccess, retry, onUnresol
   }}><Stack>
     <Text>{batch.ingredient_name} · {batch.batch_number} · {batch.location_name}</Text>
     <Text>剩餘量 {batch.remaining_quantity} {batch.unit}；到期日 {batch.expiry_date}</Text>
-    <Text size="sm" c="dimmed">送出後待管理員審核；核准前不扣庫存。</Text>
+    <Text size="sm" c="dimmed">確認後立即扣除庫存並建立報廢紀錄。</Text>
     {unresolved && <Alert color="yellow">上次報廢結果尚未確認，請先重試同筆操作；原數量與原因會保留。</Alert>}
     <TextInput label="報廢數量" inputMode="decimal" value={quantity} required disabled={disabled || mutation.isPending || Boolean(unresolved)}
       error={fieldError("quantity")} onChange={e => { setQuantity(e.currentTarget.value); changed(); }} />
@@ -47,7 +47,7 @@ export function WasteForm({ batch, disabled = false, onSuccess, retry, onUnresol
     {error.message && <Alert role="alert" color="red">{error.message}
       {error.remaining != null && <Text>最新剩餘量：{String(error.remaining)}，請重新核對數量。</Text>}
     </Alert>}
-    {success && <Alert role="status" color="green">報廢申請已送出，待審核</Alert>}
-    <Button type="submit" mih={44} loading={mutation.isPending} disabled={disabled}>送出審核</Button>
+    {success && <Alert role="status" color="green">報廢已完成，庫存已扣除。</Alert>}
+    <Button type="submit" mih={44} loading={mutation.isPending} disabled={disabled}>確認報廢</Button>
   </Stack></form>;
 }

@@ -57,7 +57,7 @@ inputDocuments:
   - **既有**：已有測試，依函式名稱對應。執行 `/bmad-testarch-trace` 時要逐一核對斷言是否真的涵蓋該條需求。
   - **既有（待核對）**：函式名稱相符，但不確定是否有那一項斷言；沒有就補上。
   - **新增**：要新寫。
-  - **暫緩執行**：新增個案照 SRS 寫好，但要等程式修正後才執行（TC-FR15-08）。另有一些既有個案的執行也要等同一個修正，清單見已決定事項 D-1。
+  - **已解除暫緩（2026-12-08）**：D-1 的報廢即時扣量已實作；FR-15 個案可依原 SRS 預期執行。整合測試與 E2E 的本次結果見 F 報告更新紀錄。
 - 測試檔路徑是縮寫：`unit/` 指 `backend/tests/unit/`，`int/` 指 `backend/tests/integration/`；`::函式名稱` 沒寫檔名時，沿用同一格前面的檔案。
 
 ## 與 E、F 文件的對應
@@ -91,9 +91,7 @@ TC-NFR06-09（`verify-stock`）列在貳、整合測試的三、自動化測試�
 
 ## 已決定事項（小組 2026-11-23 確認）
 
-1. **D-1 報廢流程：改程式，不改 SRS。** FR-15 維持「確認後扣除庫存、不簽核」，TC-FR15-08 照 SRS 寫，不修改。
-   - 目前程式有待審核流程：員工送出後是 `PENDING`，管理者核准才扣庫存。這個流程已決定移除，程式修改另開分支處理，不在本計畫範圍。
-   - **待審核流程移除後，才執行 FR-15 相關測試**：TC-FR15-01～09、會用到員工報廢的 TC-FR12-03 與 TC-FR13-03（報廢那一步）、TC-NFR07-05 的報廢負載，以及 TC-SM-01 第 7 步。這是開始條件之一；修正前執行，結果記為「阻擋」，不記「失敗」。
+1. **D-1 報廢流程：改程式，不改 SRS。** FR-15 維持「確認後扣除庫存、不簽核」，TC-FR15-08 照 SRS 寫，不修改。2026-12-08 已實作直接扣量，移除核准／駁回寫入操作；舊 `waste_request` 資料保留為唯讀歷史且不自動處理。FR-15-01～09、TC-FR12-03、TC-FR13-03 報廢步驟、TC-NFR07-05 報廢負載與 TC-SM-01 第 7 步已解除 D-1 阻擋。
 2. **D-2 備份還原演練一律在獨立 compose 環境執行。** `COMPOSE_PROJECT_NAME=foodflow-opstest`、`POSTGRES_PORT=55432`，`DATABASE_URL` 與 `TEST_DATABASE_URL` 也指向 55432；演練開頭先檢查這四個變數（見下方「備份還原演練步驟」）。負責人：黃予岑。
 3. **D-3 NFR-07 負責人與門檻。** 負責人謝文佳。門檻：
    - SRS 原文：庫存與預警查詢 95% 在 3 秒內完成。
@@ -202,7 +200,7 @@ TC-NFR06-09（`verify-stock`）列在貳、整合測試的三、自動化測試�
 ## 開始條件
 
 - [ ] `main` 上 CI 全綠（pytest、Vitest、lint、typecheck）
-- [ ] **FR-15 相關測試：** 移除報廢待審核流程的分支已合併（D-1）。未合併前，D-1 列出的個案不執行（記為「阻擋」），其他個案照常進行
+- [x] **FR-15 相關測試：** D-1 的即時扣量程式已完成；執行結果仍須依實際測試環境紀錄
 - [ ] **備份還原演練：** 獨立 compose 環境可啟動，第 0 步環境變數檢查通過（D-2）
 - [ ] **負載測試：** `seed-load-test` 可用、k6 已安裝（D-3）
 - [ ] 本機 Docker 與 Git Bash 可用
@@ -260,12 +258,12 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-FR15-02** | FR-15 AC2 | 報廢量須大於零且不超過剩餘量；超量時回最新量 | Unit | R-04 | 既有 | `unit/test_waste.py::test_invalid_quantity_does_not_deduct`、`::test_excess_returns_latest_quantity` |
 | **TC-FR15-03** | FR-15 AC3 | 報廢紀錄與異動同交易；損失＝量×單價（ROUND_HALF_UP）；無單價記未知，不記 0 | Unit＋Int | R-07 | 既有 | `unit/test_waste.py::test_unknown_zero_and_half_up`、`int/test_waste_reports.py::test_failure_after_record_flush_rolls_back_everything`、`int/test_verify_stock.py::test_waste_transaction_without_record_fails` |
 | **TC-FR15-06** | FR-15、§5.5 | 報廢重送只生效一次；同 key 不同內容回 409 | Unit＋Int | R-10 | 既有 | `unit/test_waste.py::test_header_required_and_replay_200`、`::test_replay_changed_content_or_actor_is_duplicate`、`int/test_waste_reports.py::test_same_key_different_batches_race_rejects_changed_content` |
-| **TC-FR15-08** | FR-15 本文 | 員工登記報廢並確認後，批次剩餘量立即扣除，並建立報廢紀錄與 WASTE 異動（不經審核） | Int | R-01 | **新增**（暫緩執行） | 照 SRS 寫，不修改。目前程式有待審核流程（回 PENDING），已決定移除（D-1）；修正分支合併後才執行 |
+| **TC-FR15-08** | FR-15 本文 | 員工登記報廢並確認後，批次剩餘量立即扣除，並建立報廢紀錄與 WASTE 異動（不經審核） | Int | R-01 | **新增；D-1 已解除，待整合環境驗證** | 照 SRS 驗收。報廢即時扣量已實作；待隔離 `_test` PostgreSQL 可用後執行 |
 | **TC-FR15-09** | FR-15、NFR-02 | 兩人同時報廢同一批次，不產生負庫存 | Int | R-04 | 既有 | `int/test_waste_reports.py::test_concurrent_waste_with_preloaded_stale_batch` |
 | **TC-FR16-02** | FR-16 AC2 | 預覽後庫存被改（含改回同值），舊確認被拒並要求重新核對 | Int | R-04 | 既有 | `int/test_stocktake.py::test_aba_rejected_even_with_preloaded_quantity`、`::test_concurrent_same_preview_only_one_confirmation`、`::test_second_stale_line_does_not_apply_first` |
 | **TC-FR16-04** | §4.1 | 一般員工不能預覽或確認盤點 | Unit | R-06 | 既有 | `unit/test_stocktake.py::test_all_routes_enforce_admin` |
 | **TC-FR16-05** | FR-16、§5.5 | 多批次盤點中任一筆失敗，全部回滾 | Int | R-04 | 既有 | `int/test_stocktake.py::test_failure_after_second_flush_rolls_back_all` |
-| **TC-SM-01** | SRS §9（SM-1～SM-3）；FR-06、10、11、12、13、15、16、§4.1 | 依 SRS 第 9 節端到端示例 11 個步驟，切換系統日期 10/31、11/01、11/02，依序操作並斷言每列預期結果（見附錄 B） | E2E | R-08、R-05、R-07、R-01 | **新增** | F 文件參、情境 B。Playwright，以 `APP_FIXED_NOW` 切換日期。既有 `test_issues.py::test_section_nine_issue_flow` 只涵蓋領用段。第 7 步要等報廢修正（D-1）後才能通過 |
+| **TC-SM-01** | SRS §9（SM-1～SM-3）；FR-06、10、11、12、13、15、16、§4.1 | 依 SRS 第 9 節端到端示例 11 個步驟，切換系統日期 10/31、11/01、11/02，依序操作並斷言每列預期結果（見附錄 B） | E2E | R-08、R-05、R-07、R-01 | **新增；D-1 已解除，修正後 E2E 待執行** | F 文件參、情境 B。Playwright，以 `APP_FIXED_NOW` 切換日期；第 7 步現在驗證報廢即時扣量及 WASTE 異動，待 Docker PostgreSQL 可用後錄影驗收 |
 | **TC-NFR06-03** | NFR-06 | 還原往返：備份 → 再新增一筆領用 → 還原 → 批次與異動筆數等於 `.counts`，`verify-stock` exit 0，新增的領用消失 | Ops | R-02 | **新增** | 新檔 `ops/test_backup_restore.py`，在獨立 compose 環境（D-2）執行；`ops/test_backup_restore.py` 程式已寫（11/29），尚未在演練環境執行 |
 
 **P0 合計：** 40（既有 36、新增 4）
@@ -334,7 +332,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | **TC-NFR07-02** | NFR-07 | 庫存總覽（無篩選、位置、狀態、名稱搜尋）10 VU 跑 3 分鐘，P95 ≤ 3s，失敗率 < 1% | Perf | R-03 | **新增** | k6 `group('query')` |
 | **TC-NFR07-03** | NFR-07 | 食材批次清單與批次異動歷程 10 VU 跑 3 分鐘，P95 ≤ 3s，失敗率 < 1% | Perf | R-03 | **新增** | 同上 |
 | **TC-NFR07-04** | NFR-07 | 預警首頁 `GET /alerts`（含狀態與位置篩選）10 VU 跑 3 分鐘，P95 ≤ 3s，失敗率 < 1% | Perf | R-03 | **新增** | 風險最高的情境（AD-13 即時計算） |
-| **TC-NFR07-05** | NFR-07、NFR-02 | 混合負載 3 分鐘：8 VU 查詢＋2 VU 領用與報廢；查詢 P95 ≤ 3s；整體失敗率 < 1%；寫入無 5xx；結束後 `verify-stock` exit 0 | Perf | R-03、R-04 | **新增** | 寫入每次產生新 `Idempotency-Key`；報廢部分要等 D-1 修正 |
+| **TC-NFR07-05** | NFR-07、NFR-02 | 混合負載 3 分鐘：8 VU 查詢＋2 VU 領用與報廢；查詢 P95 ≤ 3s；整體失敗率 < 1%；寫入無 5xx；結束後 `verify-stock` exit 0 | Perf | R-03、R-04 | **新增；D-1 已解除，待負載測試** | 寫入每次產生新 `Idempotency-Key`；報廢即時扣量已實作 |
 | **TC-NFR07-07** | NFR-07 | 測試報告記載環境（CPU、記憶體、OS、Docker 版本）、資料量、併發方式、失敗率、P95 | 文件 | R-03 | **新增** | SRS NFR-07 明文要求 |
 
 **P1 合計：** 58（既有 44、新增 14）
@@ -415,7 +413,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | 既有個案核對 | 95 | 約 4～8 小時 | trace 時逐一核對斷言 |
 | **合計** | **25** | **約 44～77 小時** | **四人兼任約 1.5～3 週** |
 
-**前提：** 不含測試報告撰寫；不含移除報廢待審核流程（D-1）的程式修改，那部分另開分支。
+**前提：** 不含測試報告撰寫；D-1 程式修正另於 `fix/waste-immediate-deduction-d1` 分支完成，仍需在隔離 PostgreSQL 可用後執行整合驗證。
 
 ---
 
@@ -424,12 +422,12 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 | 工作 | 負責人 | 目標日期 | 備註 |
 | --- | --- | --- | --- |
 | 測試計畫定稿、測試個案範本 | 黃予岑 | 11/30 | 範本見 [test-case-template.md](test-case-template.md) |
-| TC-FR15-08 撰寫 | 郭明儒 | 12/5 | 照 SRS 寫；待審核流程移除（另開分支）後才執行 |
+| TC-FR15-08 撰寫與驗證 | 郭明儒 | 12/5 | 個案及即時扣量程式已完成；等待隔離 PostgreSQL 驗證 |
 | TC-FR01-06 權限矩陣、TC-FR02-06、TC-FR04-02 | 謝文佳 | 12/5 | 模組負責人 |
 | TC-FR12-04、TC-FR13-03 | 黃予岑 | 12/5 | 模組負責人（`alerts`） |
 | TC-FR10-03 | 黃予岑 | 12/5 | 模組負責人 |
 | Playwright 環境建置 | 田珈榕 | 12/2 | 寫進 F 文件參、一 |
-| TC-SM-01 §9 端到端情境（情境 B）、Demo 腳本與測試資料 | 田珈榕 | 12/7 | 第 7 步等 D-1 修正 |
+| TC-SM-01 §9 端到端情境（情境 B）、Demo 腳本與測試資料 | 田珈榕 | 12/7 | 第 7 步已改為驗證即時扣量及 WASTE 異動；修正後 E2E 待 Docker PostgreSQL 可用後執行 |
 | TC-SM-02 管理者後台流程（情境 A） | 田珈榕 | 12/7 | |
 | F 文件貳 整合測試 IT-01～IT-04（含說明影片） | 田珈榕 | 12/7 | 依泳道圖流程，共用 SRS 第 9 節資料 |
 | F 文件貳 自動化測試 10 案 | 田珈榕 | 12/7 | 9 案為既有測試，直接填個案表格；TC-FR13-03 的測試程式由黃予岑 12/5 補上後再填 |
@@ -454,7 +452,7 @@ P0～P3 代表**優先順序**（時間不夠時先做哪些），不是執行�
 
 | 模組 | 影響 | 回歸範圍 | 驗證方式 |
 | --- | --- | --- | --- |
-| `waste` | 移除待審核流程（D-1）後，報廢建立流程會改變 | `unit/test_waste.py`、`int/test_waste_reports.py`、`frontend/.../waste.test.tsx`、`alerts.test.tsx`（一鍵報廢） | CI 全綠＋TC-SM-01 |
+| `waste` | D-1 已改為確認即扣量並寫入紀錄，改變報廢建立流程 | `unit/test_waste.py`、`int/test_waste_reports.py`、`frontend/.../waste.test.tsx`、`alerts.test.tsx`（一鍵報廢） | 單元與前端測試通過；整合 DB 與 TC-SM-01 待環境可用 |
 | `inventory`、`alerts` | NFR-07 若需補索引 | `int/test_migrations.py`、`int/test_stock_levels.py`、`int/test_inventory_queries.py` | Alembic 單一 head＋CI 全綠 |
 | `cli` | 新增 `seed-load-test` | `int/test_seed_demo.py` | CI 全綠 |
 
