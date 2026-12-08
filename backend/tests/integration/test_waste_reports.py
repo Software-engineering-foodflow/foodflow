@@ -7,15 +7,19 @@ from threading import Barrier
 from uuid import uuid4
 
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
 from app.cli import main as cli_main
 from app.core.clock import FixedClock
+from app.core.config import get_settings
 from app.core.db import get_session_factory
-from app.core.enums import ErrorCode, GoodsReceiptStatus, TransactionType, WasteReason
+from app.core.dependencies import get_clock
+from app.core.enums import EmployeeRole, ErrorCode, GoodsReceiptStatus, TransactionType, WasteReason
 from app.core.errors import DomainError
 from app.core.uow import SqlAlchemyUnitOfWork
 from app.db.models import (
+    Employee,
     GoodsReceipt,
     GoodsReceiptItem,
     InventoryBatch,
@@ -23,6 +27,7 @@ from app.db.models import (
     WasteRecord,
     WasteRequest,
 )
+from app.main import create_app
 from app.modules.inventory.ledger import StockOp
 from app.modules.inventory.ledger_sqlalchemy import SqlAlchemyStockLedger
 from app.modules.reports.dependencies import build_reports_service
@@ -36,6 +41,7 @@ from tests.integration.factories import (
     add_ingredient,
     add_item,
     add_location,
+    make_token,
     seed_batch,
 )
 
@@ -47,7 +53,7 @@ def service(session, now=NOW):
 
 
 def submit(svc, seeded, key=None, quantity="2"):
-    request = svc.create(
+    return svc.create(
         seeded.batch_id,
         Decimal(quantity),
         WasteReason.EXPIRED,
@@ -55,7 +61,6 @@ def submit(svc, seeded, key=None, quantity="2"):
         seeded.operator_id,
         key or uuid4(),
     )
-    return svc.approve(request.id, seeded.operator_id).record
 
 
 def test_persistence_replay_and_read_models(session):
@@ -93,31 +98,13 @@ def test_failure_after_record_flush_rolls_back_everything(session):
         assert observer.get_one(InventoryBatch, seeded.batch_id).remaining_quantity == 10
         assert observer.scalar(select(func.count()).select_from(WasteRecord)) == 0
         assert observer.scalar(select(func.count()).select_from(InventoryTransaction)) == 1
-        assert observer.scalar(select(WasteRequest.status)) == "PENDING"
+        assert observer.scalar(select(func.count()).select_from(WasteRequest)) == 0
     assert cli_main(["verify-stock"]) == 0
 
 
-def test_pending_and_rejected_requests_do_not_enter_reports(session):
+def test_reversed_source_rejects_waste_without_partial_write(session):
     seeded = seed_batch(session)
     svc = service(session)
-    request = svc.create(
-        seeded.batch_id, Decimal("2"), WasteReason.EXPIRED, None, seeded.operator_id, uuid4()
-    )
-    reports = build_reports_service(session)
-    assert reports.waste(DAY, DAY, "ingredient") == []
-    assert reports.stock(DAY, DAY)[0]["closing"] == 10
-    svc.reject(request.id, seeded.operator_id, "keep stock")
-    assert reports.waste(DAY, DAY, "ingredient") == []
-    assert session.scalar(select(func.count()).select_from(WasteRecord)) == 0
-
-
-def test_reversed_source_after_request_keeps_request_pending(session):
-    seeded = seed_batch(session)
-    svc = service(session)
-    application = svc.create(
-        seeded.batch_id, Decimal("2"), WasteReason.EXPIRED, None, seeded.operator_id, uuid4()
-    )
-    request_id = application.id
     ledger = SqlAlchemyStockLedger(session)
     batch = ledger.lock_batches([seeded.batch_id])[0]
     original = session.scalar(
@@ -128,10 +115,16 @@ def test_reversed_source_after_request_keeps_request_pending(session):
     session.get_one(GoodsReceipt, item.receipt_id).status = GoodsReceiptStatus.REVERSED
     session.commit()
     with pytest.raises(DomainError) as caught:
-        svc.approve(request_id, seeded.operator_id)
+        svc.create(
+            seeded.batch_id,
+            Decimal("2"),
+            WasteReason.EXPIRED,
+            None,
+            seeded.operator_id,
+            uuid4(),
+        )
     assert caught.value.code == ErrorCode.STATE_CONFLICT
     with get_session_factory()() as observer:
-        assert observer.get_one(WasteRequest, request_id).status == "PENDING"
         assert observer.get_one(InventoryBatch, seeded.batch_id).remaining_quantity == 0
         assert observer.scalar(select(func.count()).select_from(WasteRecord)) == 0
         assert (
@@ -144,43 +137,59 @@ def test_reversed_source_after_request_keeps_request_pending(session):
         )
 
 
-@pytest.mark.parametrize("actions", [("approve", "approve"), ("approve", "reject")])
-def test_review_same_request_is_serialized(session, actions):
-    seeded = seed_batch(session)
-    request = service(session).create(
-        seeded.batch_id, Decimal("2"), WasteReason.EXPIRED, None, seeded.operator_id, uuid4()
+def test_legacy_requests_remain_readable_and_excluded_from_reports(session):
+    seeded = seed_batch(session, quantity="10")
+    operator = session.get_one(Employee, seeded.operator_id)
+    reviewer = add_employee(session, role=EmployeeRole.ADMIN)
+    session.add_all(
+        [
+            WasteRequest(
+                request_key=uuid4(),
+                batch_id=seeded.batch_id,
+                quantity=Decimal("2"),
+                reason=WasteReason.EXPIRED,
+                note=None,
+                operator_id=operator.id,
+                occurred_at=NOW,
+                status="PENDING",
+            ),
+            WasteRequest(
+                request_key=uuid4(),
+                batch_id=seeded.batch_id,
+                quantity=Decimal("3"),
+                reason=WasteReason.DAMAGED,
+                note="舊資料",
+                operator_id=operator.id,
+                occurred_at=NOW,
+                status="REJECTED",
+                reviewer_id=reviewer.id,
+                reviewed_at=NOW,
+                rejection_reason="保留庫存",
+            ),
+        ]
     )
-    request_id = request.id
-    gate = Barrier(2)
+    session.commit()
 
-    def review(action):
-        with get_session_factory()() as worker:
-            svc = service(worker)
-            svc.get_request(request_id)  # intentionally preload stale pending state
-            gate.wait(timeout=10)
-            try:
-                result = (
-                    svc.approve(request_id, seeded.operator_id)
-                    if action == "approve"
-                    else svc.reject(request_id, seeded.operator_id, "keep stock")
-                )
-                return result.status
-            except DomainError as error:
-                return error.code
-
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        outcomes = list(pool.map(review, actions))
-    with get_session_factory()() as observer:
-        final = observer.get_one(WasteRequest, request_id)
-        count = observer.scalar(select(func.count()).select_from(WasteRecord))
-        if actions == ("approve", "approve"):
-            assert outcomes == ["APPROVED", "APPROVED"] and count == 1
-        else:
-            assert ErrorCode.STATE_CONFLICT in outcomes
-            assert count == (1 if final.status == "APPROVED" else 0)
-        assert (
-            observer.get_one(InventoryBatch, seeded.batch_id).remaining_quantity == 10 - 2 * count
-        )
+    requests, total = service(session).list_requests(1, 20)
+    assert total == 2
+    assert {request.status for request in requests} == {"PENDING", "REJECTED"}
+    rejected = next(request for request in requests if request.status == "REJECTED")
+    assert rejected.rejection_reason == "保留庫存"
+    app = create_app()
+    app.dependency_overrides[get_clock] = lambda: FixedClock(NOW)
+    client = TestClient(app)
+    client.cookies.set(get_settings().auth_cookie_name, make_token(operator.id))
+    response = client.get("/api/v1/waste-records/requests")
+    assert response.status_code == 200, response.text
+    legacy_items = response.json()["items"]
+    assert {item["status"] for item in legacy_items} == {"PENDING", "REJECTED"}
+    assert (
+        next(item for item in legacy_items if item["status"] == "REJECTED")["rejection_reason"]
+        == "保留庫存"
+    )
+    reports = build_reports_service(session)
+    assert reports.waste(DAY, DAY, "ingredient") == []
+    assert reports.stock(DAY, DAY)[0]["closing"] == Decimal("10")
 
 
 @pytest.mark.parametrize("same_key", [False, True])
@@ -309,7 +318,6 @@ def test_real_distribution_unknown_reversal_and_units(session):
         )
         for t in transactions
     ]
-    records = [service(session).approve(r.id, employee.id).record for r in records]
     ledger = SqlAlchemyStockLedger(session)
     ledger.lock_batches([records[0].batch_id])
     ledger.reverse(records[0].transaction, StockOp(uuid4(), employee.id, NOW, "更正"))

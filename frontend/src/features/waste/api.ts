@@ -11,13 +11,9 @@ export const getBatch = (id: number, signal?: AbortSignal) =>
 export const listRecords = (page: number, signal?: AbortSignal) =>
   request<components["schemas"]["WastePage"]>(`${API_PREFIX}/waste-records?page=${page}`, { signal });
 export const createWaste = ({ body, key }: { body: WasteInput; key: string }) =>
-  request<WasteRequest>(`${API_PREFIX}/waste-records`, { method: "POST", body, idempotencyKey: key });
+  request<WasteRecord>(`${API_PREFIX}/waste-records`, { method: "POST", body, idempotencyKey: key });
 export const listRequests = (page: number, signal?: AbortSignal) =>
   request<components["schemas"]["WasteRequestPage"]>(`${API_PREFIX}/waste-records/requests?page=${page}`, { signal });
-export const reviewRequest = ({ id, action, reason }: { id: number; action: "approve" | "reject"; reason?: string }) =>
-  request<WasteRequest>(`${API_PREFIX}/waste-records/requests/${id}/${action}`, {
-    method: "POST", ...(action === "reject" ? { body: { reason } } : {}),
-  });
 export function errorInfo(error: Error | null) {
   return { message: error?.message, status: error instanceof ApiError ? error.status : undefined, fields: error instanceof ApiError ? error.fields : [],
     remaining: error instanceof ApiError ? error.details?.remaining_quantity : undefined };

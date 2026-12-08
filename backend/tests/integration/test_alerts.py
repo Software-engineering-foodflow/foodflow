@@ -2,7 +2,6 @@ from datetime import timedelta
 from decimal import Decimal
 from uuid import uuid4
 
-import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
@@ -156,7 +155,7 @@ def test_expired_waste_refresh_and_taipei_midnight(session):
     before = service(session, after_midnight).evaluate()
     assert before.items[0].status == "EXPIRED"
     waste = build_waste_service(session, SqlAlchemyUnitOfWork(session), FixedClock(after_midnight))
-    request = waste.create(
+    record = waste.create(
         batch.id,
         before.items[0].remaining_quantity,
         WasteReason.EXPIRED,
@@ -164,10 +163,7 @@ def test_expired_waste_refresh_and_taipei_midnight(session):
         employee.id,
         uuid4(),
     )
-    assert service(session, after_midnight).evaluate().items[0].status == "EXPIRED"
-    admin = add_employee(session, role=EmployeeRole.ADMIN)
-    session.commit()
-    waste.approve(request.id, admin.id)
+    assert record.transaction.quantity_after == 0
     refreshed = service(session, after_midnight + timedelta(seconds=1)).list_alerts()
     assert refreshed.items == () and refreshed.generated_at > before.generated_at
 
@@ -356,11 +352,28 @@ def test_tc_fr13_03_alerts_refresh_after_receipt_issue_and_stocktake(session):
     assert low_stock_alert() is None
 
 
-@pytest.mark.skip(
-    reason=(
-        "D-1：報廢待審核流程未移除；報廢後的 LOW_STOCK 轉換標為阻擋，"
-        "待修正後執行。"
-    ),
-)
-def test_tc_fr13_03_waste_alert_transition_blocked_by_d1():
-    pass
+def test_waste_refreshes_low_stock_alert(session):
+    employee = add_employee(session)
+    location = add_location(session)
+    ingredient = add_ingredient(session)
+    ingredient.safety_stock_quantity = Decimal("5")
+    batch = receive_batch(session, ingredient_id=ingredient.id, location_id=location.id,
+                          operator_id=employee.id, quantity="6")
+    session.commit()
+    app = create_app()
+    app.dependency_overrides[get_clock] = lambda: FixedClock(NOW)
+    client = TestClient(app)
+    client.cookies.set(get_settings().auth_cookie_name, make_token(employee.id))
+    assert client.get("/api/v1/alerts").json()["items"] == []
+
+    response = client.post(
+        "/api/v1/waste-records",
+        headers={"Idempotency-Key": str(uuid4())},
+        json={"batch_id": batch.id, "quantity": "1.000", "reason": "DAMAGED"},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["quantity_after"] == "5.000"
+    alerts = client.get("/api/v1/alerts")
+    assert alerts.status_code == 200, alerts.text
+    assert [item["status"] for item in alerts.json()["items"]] == ["LOW_STOCK"]
+    assert alerts.json()["items"][0]["store_available_quantity"] == "5.000"

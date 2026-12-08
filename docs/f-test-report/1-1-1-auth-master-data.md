@@ -243,7 +243,7 @@
 | 實際結果 | （執行後填） |
 | 通過與否 | 未執行；執行者：；日期： |
 
-備註：對應自動化測試：`int/test_goods_receipts.py::test_deactivated_references_display_but_reject_writes`、`unit/test_issue_service.py::test_inactive_ingredient_can_still_be_suggested_and_issued`、`unit/test_waste.py::test_all_waste_known_cost_and_inactive_ingredient_history`。現有報廢單元測試經待審核流程後驗證扣庫存。正式確認步驟依 SRS FR-15 驗收，待 D-1 修正後執行該步。
+備註：對應自動化測試：`int/test_goods_receipts.py::test_deactivated_references_display_but_reject_writes`、`unit/test_issue_service.py::test_inactive_ingredient_can_still_be_suggested_and_issued`、`unit/test_waste.py::test_all_waste_known_cost_and_inactive_ingredient_history`。報廢單元測試現已驗證員工確認即扣庫存；正式 PostgreSQL 整合與 E2E 驗收因本機 Docker engine 未就緒，仍待執行。
 
 #### TC-FR03-04：有啟用食材的分類不可停用
 

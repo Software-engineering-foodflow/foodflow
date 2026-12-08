@@ -2,6 +2,7 @@
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from pathlib import Path
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -42,31 +43,10 @@ def setup():
     uow = FakeUnitOfWork(ledger)
     repo = Mock(spec=WasteRepository)
     records = []
-    requests = []
     batch.current_location = StorageLocation(id=1, name="冷藏庫")
     repo.batch.return_value = batch
     repo.source_status.return_value = GoodsReceiptStatus.CONFIRMED
-    repo.request_by_key.side_effect = lambda key: next(
-        (r for r in requests if r.request_key == key), None
-    )
-    repo.get_request.side_effect = lambda rid, **kwargs: next(
-        (r for r in requests if r.id == rid), None
-    )
-
-    def save_request(request):
-        if request.id is None:
-            request.id = len(requests) + 1
-            request.batch = batch
-            request.operator = employee
-            request.reviewer = None
-            request.record = None
-            requests.append(request)
-        if request.record_id:
-            request.record = records[request.record_id - 1]
-            request.reviewer = employee
-        return request
-
-    repo.save_request.side_effect = save_request
+    repo.request_by_key.return_value = None
 
     def add(record):
         record.id = len(records) + 1
@@ -97,8 +77,7 @@ def request(setup, **kwargs):
 
 
 def create(setup, **kwargs):
-    application = request(setup, **kwargs)
-    return setup[0].approve(application.id, 1).record
+    return request(setup, **kwargs)
 
 
 def test_all_waste_known_cost_and_inactive_ingredient_history(setup):
@@ -109,7 +88,7 @@ def test_all_waste_known_cost_and_inactive_ingredient_history(setup):
     assert len(setup[1].transactions) == 1
     assert setup[1].transactions[0].quantity_before == 2
     assert setup[1].transactions[0].reason == "過期"
-    assert setup[2].commits == 2
+    assert setup[2].commits == 1
     assert "loss_amount" not in waste_response(result, False).model_dump(mode="json")
     assert waste_response(result, True).model_dump(mode="json")["loss_amount"] == "240.00"
 
@@ -177,7 +156,7 @@ def test_replay_changed_content_or_actor_is_duplicate(setup, changed):
 
 @pytest.fixture
 def client(setup):
-    app = create_app()
+    app = create_app(frontend_dist=Path(__file__).parent / "missing-frontend-dist")
     app.dependency_overrides[get_current_employee] = lambda: setup[5]
     app.dependency_overrides[get_waste_service] = lambda: setup[0]
     return TestClient(app)
@@ -216,16 +195,26 @@ def test_api_staff_create_list_detail_never_include_cost(client, setup):
     )
     assert response.status_code == 200
     assert "loss_amount" not in response.json()
-    application = setup[3].save_request.call_args.args[0]
-    assert application.status == "PENDING"
-    assert not setup[1].transactions
-    record = setup[0].approve(application.id, 1).record
+    assert response.json()["quantity_after"] == "0.000"
+    assert setup[3].add.call_count == 1
+    record = setup[3].add.call_args.args[0]
     setup[3].get.return_value = record
     setup[3].list_records.return_value = ([record], 1)
     assert "loss_amount" not in client.get("/api/v1/waste-records/1").text
     assert "loss_amount" not in client.get("/api/v1/waste-records").text
     setup[5].role = EmployeeRole.ADMIN
     assert client.get("/api/v1/waste-records/1").json()["loss_amount"] == "240.00"
+
+
+def test_api_admin_create_includes_cost(client, setup):
+    setup[5].role = EmployeeRole.ADMIN
+    response = client.post(
+        "/api/v1/waste-records",
+        json={"batch_id": 1, "quantity": "2", "reason": "EXPIRED"},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 200
+    assert response.json()["loss_amount"] == "240.00"
 
 
 def test_staff_cannot_read_waste_distribution(client):
@@ -258,50 +247,90 @@ def test_large_loss_amount_matches_published_response_schema(setup):
     assert re.fullmatch(pattern, result["loss_amount"])
 
 
-def test_request_replay_does_not_affect_stock(setup):
-    key = uuid4()
-    first = request(setup, key=key)
-    assert request(setup, key=key).id == first.id
-    assert first.status == "PENDING"
-    assert setup[4].remaining_quantity == 2
-    assert not setup[1].transactions
+def test_legacy_pending_request_is_not_processed_or_changed(setup):
+    from app.db.models import WasteRequest
 
-
-def test_legacy_effective_key_cannot_create_new_request(setup):
     key = uuid4()
-    legacy = create(setup, key=key)
-    setup[3].request_by_key.side_effect = lambda _: None
-    setup[3].save_request.reset_mock()
+    legacy = WasteRequest(
+        id=3, request_key=key, batch_id=1, quantity=Decimal("2"), reason=WasteReason.EXPIRED,
+        note=None, operator_id=1, occurred_at=NOW, status="PENDING",
+    )
+    legacy.batch, legacy.operator, legacy.record = setup[4], setup[5], None
+    setup[3].request_by_key.side_effect = lambda _: legacy
     with pytest.raises(DomainError) as caught:
         request(setup, key=key)
     assert caught.value.code == ErrorCode.STATE_CONFLICT
-    setup[3].save_request.assert_not_called()
-    assert len(setup[1].transactions) == 1
-    assert legacy.quantity == 2
-
-
-def test_reject_requires_reason_and_blocks_approval(setup):
-    application = request(setup)
-    with pytest.raises(DomainError):
-        setup[0].reject(application.id, 1, " ")
-    result = setup[0].reject(application.id, 1, "核對後不報廢")
-    assert result.reviewer_id == 1 and result.reviewed_at == NOW
-    assert result.status == "REJECTED"
-    assert setup[0].reject(application.id, 1, "核對後不報廢").id == result.id
-    with pytest.raises(DomainError):
-        setup[0].approve(result.id, 1)
+    assert legacy.status == "PENDING" and legacy.record_id is None
     assert not setup[1].transactions
 
 
-def test_approval_revalidates_source(setup):
-    application = request(setup)
+def test_legacy_approved_request_replays_existing_record(setup):
+    from app.db.models import WasteRequest
+
+    key = uuid4()
+    existing = create(setup, key=key)
+    legacy = WasteRequest(
+        id=4,
+        request_key=key,
+        batch_id=1,
+        quantity=Decimal("2"),
+        reason=WasteReason.EXPIRED,
+        note=None,
+        operator_id=1,
+        occurred_at=NOW,
+        status="APPROVED",
+        record_id=existing.id,
+    )
+    legacy.batch, legacy.operator, legacy.record = setup[4], setup[5], existing
+    setup[3].request_by_key.side_effect = lambda _: legacy
+
+    replay = create(setup, key=key)
+
+    assert replay is existing
+    assert len(setup[1].transactions) == 1
+    assert setup[4].remaining_quantity == 0
+
+
+def test_legacy_rejected_request_cannot_be_processed(setup):
+    from app.db.models import WasteRequest
+
+    key = uuid4()
+    legacy = WasteRequest(
+        id=5,
+        request_key=key,
+        batch_id=1,
+        quantity=Decimal("2"),
+        reason=WasteReason.EXPIRED,
+        note=None,
+        operator_id=1,
+        occurred_at=NOW,
+        status="REJECTED",
+        reviewer_id=2,
+        reviewed_at=NOW,
+        rejection_reason="保留庫存",
+    )
+    legacy.batch, legacy.operator, legacy.record = setup[4], setup[5], None
+    setup[3].request_by_key.side_effect = lambda _: legacy
+
+    with pytest.raises(DomainError) as caught:
+        request(setup, key=key)
+
+    assert caught.value.code == ErrorCode.STATE_CONFLICT
+    assert legacy.status == "REJECTED" and legacy.rejection_reason == "保留庫存"
+    assert legacy.record_id is None
+    assert not setup[1].transactions
+
+
+def test_create_revalidates_source_before_deduction(setup):
     setup[3].source_status.return_value = GoodsReceiptStatus.REVERSED
     with pytest.raises(DomainError):
-        setup[0].approve(application.id, 1)
-    assert application.status == "PENDING"
+        create(setup)
     assert not setup[1].transactions
 
 
-@pytest.mark.parametrize("action,body", [("approve", {}), ("reject", {"reason": "不可"})])
-def test_staff_cannot_review(client, action, body):
-    assert client.post(f"/api/v1/waste-records/requests/1/{action}", json=body).status_code == 403
+def test_review_write_routes_are_removed(client):
+    assert client.post("/api/v1/waste-records/requests/1/approve").status_code == 404
+    assert (
+        client.post("/api/v1/waste-records/requests/1/reject", json={"reason": "不可"}).status_code
+        == 404
+    )

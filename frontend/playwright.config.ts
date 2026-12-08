@@ -25,6 +25,16 @@ if (!databaseName.endsWith("_test")) {
 }
 const fixedNow = process.env.APP_FIXED_NOW ?? "2026-10-31T10:00:00+08:00";
 const phase = process.env.E2E_PHASE ?? "manual";
+const frontendPort = Number(process.env.E2E_FRONTEND_PORT ?? "5173");
+if (!Number.isInteger(frontendPort) || frontendPort < 1 || frontendPort > 65535) {
+  throw new Error("E2E_FRONTEND_PORT must be a valid TCP port.");
+}
+const frontendBaseUrl = `http://127.0.0.1:${frontendPort}`;
+const slowMo = Number(process.env.E2E_SLOW_MO_MS ?? "0");
+if (!Number.isFinite(slowMo) || slowMo < 0) throw new Error("E2E_SLOW_MO_MS must be a non-negative number.");
+const apiCommand = process.env.E2E_PYTHON
+  ? `"${process.env.E2E_PYTHON}" -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000`
+  : "uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000";
 const dbEnv = { ...localEnv, ...process.env, DATABASE_URL: testDatabaseUrl, TEST_DATABASE_URL: testDatabaseUrl,
   APP_ENV: "test", APP_FIXED_NOW: fixedNow };
 
@@ -38,15 +48,16 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: frontendBaseUrl,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "on",
+    video: process.env.E2E_RECORD_VIDEO === "false" ? "off" : "on",
+    launchOptions: { slowMo },
     ...devices["Desktop Chrome"],
   },
   webServer: [
     {
-      command: "uv run uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000",
+      command: apiCommand,
       cwd: resolve(configDir, "../backend"),
       url: "http://127.0.0.1:8000/health",
       reuseExistingServer: false,
@@ -54,9 +65,9 @@ export default defineConfig({
       env: dbEnv,
     },
     {
-      command: "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+      command: `npm run dev -- --host 127.0.0.1 --port ${frontendPort} --strictPort`,
       cwd: configDir,
-      url: "http://127.0.0.1:5173/health",
+      url: `${frontendBaseUrl}/health`,
       reuseExistingServer: false,
       timeout: 120_000,
       env: { ...process.env, BACKEND_URL: "http://127.0.0.1:8000" },
