@@ -2,6 +2,7 @@
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from pathlib import Path
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -155,7 +156,7 @@ def test_replay_changed_content_or_actor_is_duplicate(setup, changed):
 
 @pytest.fixture
 def client(setup):
-    app = create_app()
+    app = create_app(frontend_dist=Path(__file__).parent / "missing-frontend-dist")
     app.dependency_overrides[get_current_employee] = lambda: setup[5]
     app.dependency_overrides[get_waste_service] = lambda: setup[0]
     return TestClient(app)
@@ -328,8 +329,8 @@ def test_create_revalidates_source_before_deduction(setup):
 
 
 def test_review_write_routes_are_removed(client):
-    assert client.post("/api/v1/waste-records/requests/1/approve").status_code == 405
+    assert client.post("/api/v1/waste-records/requests/1/approve").status_code == 404
     assert (
         client.post("/api/v1/waste-records/requests/1/reject", json={"reason": "不可"}).status_code
-        == 405
+        == 404
     )

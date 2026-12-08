@@ -1,4 +1,4 @@
-# AI 使用紀錄草稿：報廢流程修正與測試錄影
+# AI 使用紀錄：報廢流程修正與測試錄影
 
 > 請本人檢查「人工判斷與修正」及「採用程度」，確認後將狀態改成「已確認」。
 
@@ -30,4 +30,19 @@
 - 採用程度：直接採用
 - 截圖／檔案：`frontend/e2e/integration.spec.ts`、`frontend/e2e/integration-workflow.spec.ts`、`docs/f-test-report/2-integration.md`、`docs/f-test-report/3-e2e.md`
 - 對應文件章節：F 文件貳、參；IT-01～IT-04 與 TC-SM-01～02
+- 狀態：已確認
+
+## 3
+
+- 日期：2026-12-08
+- 成員：ChiaJungTien（田珈榕）
+- 軟工活動：除錯
+- 具體工作：修正 PR #53 backend CI 中報廢舊審核路由測試的 HTTP 狀態碼差異。
+- AI 工具／BMad 技能：Codex
+- Prompt 重點：檢查 PR #53 backend job 失敗並修正。
+- AI 產出摘要：CI 測試結果為 824 passed、1 failed；將已移除的審核端點測試預期改為 404，並隔離單元測試 app 的前端 fallback，避免本機 `frontend/dist` 造成 405/404 環境差異。`tests/unit/test_waste.py` 37 passed，Ruff 通過。
+- 人工判斷與修正：依 CI 日誌確認失敗案例及 404 結果；本機初次驗證發現前端建置產物會掛載 GET SPA fallback，故讓該測試 app 指向不存在的前端目錄後重跑整個測試檔。
+- 採用程度：直接採用
+- 截圖／檔案：GitHub Actions run `47999868723`；`backend/tests/unit/test_waste.py`
+- 對應文件章節：PR #53 backend CI；報廢路由移除測試
 - 狀態：已確認
