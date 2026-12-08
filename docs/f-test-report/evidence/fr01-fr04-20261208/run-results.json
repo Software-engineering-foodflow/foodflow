@@ -1,0 +1,1670 @@
+{
+  "date": "2026-12-08",
+  "commit": "87e25c8",
+  "pytest": "19 passed in 10.83s",
+  "cases": [
+    {
+      "id": "TC-FR01-01",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "登入回應的帳號、角色、含密碼欄位",
+          "observed": [
+            "admin",
+            "ADMIN",
+            false
+          ],
+          "pass": true
+        },
+        {
+          "step": "Cookie 屬性（值已省略）",
+          "observed": [
+            "HttpOnly",
+            "Max-Age=43200",
+            "SameSite=lax"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "INVALID_CREDENTIALS",
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "INVALID_CREDENTIALS",
+          "pass": true
+        },
+        {
+          "step": "不存在帳號／錯密碼訊息",
+          "observed": [
+            "登入失敗，請確認帳號密碼",
+            "登入失敗，請確認帳號密碼"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR01-02",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "登入帳號 ID",
+          "observed": 37,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/logout",
+          "observed": 204,
+          "pass": true
+        },
+        {
+          "step": "清除 Cookie",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR01-03",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/12/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "65 條 API 路由中的公開端點",
+          "observed": [
+            "POST /api/v1/auth/login"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/12",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        },
+        {
+          "step": "回應僅含 error",
+          "observed": [
+            "error"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        },
+        {
+          "step": "回應僅含 error",
+          "observed": [
+            "error"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/9/transactions",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        },
+        {
+          "step": "回應僅含 error",
+          "observed": [
+            "error"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR01-04",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/13/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "GET /employees",
+          "observed": 403,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "FORBIDDEN",
+          "pass": true
+        },
+        {
+          "step": "GET /employees",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "管理者取得員工清單",
+          "observed": 2,
+          "pass": true
+        },
+        {
+          "step": "POST /inventory-batches/10/location",
+          "observed": 403,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "FORBIDDEN",
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/10",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "原儲存位置",
+          "observed": [
+            "10",
+            "冷藏庫 A"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR01-05",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "Token exp（台北時間）",
+          "observed": "2020-11-06T22:00:00+08:00",
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "固定時間下的帳號 ID",
+          "observed": 43,
+          "pass": true
+        },
+        {
+          "step": "重建應用後的固定時間／啟用狀態／Token 版本",
+          "observed": [
+            "2020-11-06T22:00:00+08:00",
+            true,
+            0
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR01-06",
+      "checks": [
+        {
+          "step": "1 庫存／預警查詢",
+          "observed": {
+            "routes": 9,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "2 進貨／領用／報廢",
+          "observed": {
+            "routes": 18,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "3 主資料及換位置",
+          "observed": {
+            "routes": 19,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "4 盤點及進貨沖銷",
+          "observed": {
+            "routes": 4,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "5 帳號及預警設定更新",
+          "observed": {
+            "routes": 5,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "6 異動及庫存統計",
+          "observed": {
+            "routes": 3,
+            "mismatches": []
+          },
+          "pass": true
+        },
+        {
+          "step": "7 報廢統計",
+          "observed": {
+            "routes": 1,
+            "mismatches": []
+          },
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR02-01",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /employees?search=staff01",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /employees",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "DUPLICATE",
+          "pass": true
+        },
+        {
+          "step": "重複帳號訊息",
+          "observed": "帳號已存在",
+          "pass": true
+        },
+        {
+          "step": "GET /employees?search=staff01",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "員工人數／原資料保留",
+          "observed": [
+            1,
+            true
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR02-02",
+      "checks": [
+        {
+          "step": "停用",
+          "observed": [
+            "STATE_CONFLICT",
+            "ADMIN",
+            true
+          ],
+          "pass": true
+        },
+        {
+          "step": "降權",
+          "observed": [
+            "STATE_CONFLICT",
+            "ADMIN",
+            true
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR02-04",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "PATCH /employees/48",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "員工停用",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "INVALID_CREDENTIALS",
+          "pass": true
+        },
+        {
+          "step": "停用後登入沒有 Cookie",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR02-05",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /employees/50/password",
+          "observed": 204,
+          "pass": true
+        },
+        {
+          "step": "Token 版本前後／新密碼雜湊驗證",
+          "observed": [
+            0,
+            1,
+            true
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /auth/me",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "UNAUTHENTICATED",
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 401,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "INVALID_CREDENTIALS",
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "新登入取得 Cookie",
+          "observed": true,
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR02-06",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/14/submit",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/14/approvals/2/review",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /issues",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/11/transactions",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "PATCH /employees/52",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "員工停用",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/14",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "原進貨建立者與建立時間",
+          "observed": [
+            "員工甲",
+            "2026-11-06T02:00:00+00:00"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory-transactions/14",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "原領用操作員、時間、數量",
+          "observed": [
+            "員工甲",
+            "2026-11-06T02:05:00+00:00",
+            "-2.000"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR03-01",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "name"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "category_id"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "unit"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "storage_method"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "safety_stock_quantity"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "安全庫存量預設值",
+          "observed": "0.000",
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "DUPLICATE",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "name"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR03-02",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredients/19",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "DELETE /ingredients/19",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "GET /ingredients",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/15",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "草稿：原單位與進貨引用",
+          "observed": [
+            "kg",
+            19
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/16/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredients/20",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "DELETE /ingredients/20",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "GET /ingredients",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/16",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "有剩餘庫存：原單位與進貨引用",
+          "observed": [
+            "kg",
+            20
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/12",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "有剩餘庫存：批次引用與餘量",
+          "observed": [
+            "20",
+            "5.000"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/17/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /issues",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredients/21",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "DELETE /ingredients/21",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "GET /ingredients",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/17",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "庫存已耗盡：原單位與進貨引用",
+          "observed": [
+            "kg",
+            21
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/13",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "庫存已耗盡：批次引用與餘量",
+          "observed": [
+            "21",
+            "0.000"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR03-03",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/18/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/19/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredients/22",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "食材停用",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "items.0.ingredient_id"
+          ],
+          "pass": true
+        },
+        {
+          "step": "單據與批次筆數未增加",
+          "observed": [
+            3,
+            2
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/20",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "歷史草稿的食材 ID 與名稱",
+          "observed": [
+            22,
+            "雞胸肉"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "庫存總覽找到食材",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/22/batches",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "批次 A、B 餘量",
+          "observed": {
+            "14": "5.000",
+            "15": "2.000"
+          },
+          "pass": true
+        },
+        {
+          "step": "POST /issues/suggestions",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "FEFO 建議批次",
+          "observed": "14",
+          "pass": true
+        },
+        {
+          "step": "POST /issues",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /waste-records",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "報廢原因與損失",
+          "observed": [
+            "EXPIRED",
+            "240.00"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/14",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "ISSUE 後批次餘量",
+          "observed": "2.000",
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/14/transactions",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "ISSUE 異動扣除數量",
+          "observed": [
+            "-3.000"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/15",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "WASTE 後批次餘量",
+          "observed": "0.000",
+          "pass": true
+        },
+        {
+          "step": "GET /inventory/batches/15/transactions",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "WASTE 異動扣除數量",
+          "observed": [
+            "-2.000"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR03-04",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredient-categories/17",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "GET /ingredient-categories",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "分類仍啟用",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredients/23",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "食材停用／分類 ID",
+          "observed": [
+            false,
+            17
+          ],
+          "pass": true
+        },
+        {
+          "step": "PATCH /ingredient-categories/17",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "分類可停用",
+          "observed": false,
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR03-05",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "safety_stock_quantity"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /ingredients",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "不合法資料未儲存",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "接受三位小數",
+          "observed": "1.001",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR04-01",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "name"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "contact_person"
+          ],
+          "pass": true
+        },
+        {
+          "step": "聯絡方式提示包含「至少」",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "實際聯絡欄位",
+          "observed": {
+            "contact_person": "小王",
+            "phone": null,
+            "other_contact": null
+          },
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "實際聯絡欄位",
+          "observed": {
+            "contact_person": null,
+            "phone": "02-12345678",
+            "other_contact": null
+          },
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "實際聯絡欄位",
+          "observed": {
+            "contact_person": null,
+            "phone": null,
+            "other_contact": "分機 101"
+          },
+          "pass": true
+        },
+        {
+          "step": "PATCH /suppliers/17",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "contact_person"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /suppliers?search=phone",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "失敗後保留原電話",
+          "observed": "02-12345678",
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR04-02",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/21/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "DELETE /suppliers/19",
+          "observed": 409,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "REFERENCED",
+          "pass": true
+        },
+        {
+          "step": "GET /suppliers?search=鮮食供應商",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "原供應商 ID 與名稱",
+          "observed": [
+            19,
+            "鮮食供應商"
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/21",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "進貨單保留供應商 ID 與名稱",
+          "observed": [
+            19,
+            "鮮食供應商"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-FR04-03",
+      "checks": [
+        {
+          "step": "POST /auth/login",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredient-categories",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /ingredients",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /suppliers",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /storage-locations",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 201,
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/23/confirm",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "PATCH /suppliers/20",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "供應商停用",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/options/suppliers",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "排除停用供應商",
+          "observed": [],
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "supplier_id"
+          ],
+          "pass": true
+        },
+        {
+          "step": "POST /goods-receipts/22/confirm",
+          "observed": 422,
+          "pass": true
+        },
+        {
+          "step": "  error.code",
+          "observed": "VALIDATION_ERROR",
+          "pass": true
+        },
+        {
+          "step": "  error.fields",
+          "observed": [
+            "supplier_id"
+          ],
+          "pass": true
+        },
+        {
+          "step": "無新增單據或批次",
+          "observed": [
+            2,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/22",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "舊草稿狀態",
+          "observed": "DRAFT",
+          "pass": true
+        },
+        {
+          "step": "GET /goods-receipts/23",
+          "observed": 200,
+          "pass": true
+        },
+        {
+          "step": "歷史供應商 ID、名稱、數量",
+          "observed": [
+            20,
+            "鮮食供應商",
+            "1.000"
+          ],
+          "pass": true
+        }
+      ],
+      "failures": []
+    }
+  ]
+}
