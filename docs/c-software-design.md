@@ -2,14 +2,14 @@
 title: 食序 FoodFlow－軟體設計文件
 status: final
 created: 2026-11-05
-updated: 2026-11-13
+updated: 2026-12-09
 ---
 
 # 食序 FoodFlow：軟體設計文件（C）
 
 第 17 組。需求依據為 SRS v3.0（`docs/srs.md`），完整設計規則見 `_bmad-output/planning-artifacts/architecture/architecture-foodflow-2026-11-05/ARCHITECTURE-SPINE.md`。
 
-> 交件版本：[PDF](c-software-design.pdf)、[Word](c-software-design.docx)，格式參考課程範例（G2）。本文第壹、貳章與交件版本內容相同；附錄是交件版本未收錄的補充設計，仍是有效的設計說明。2026-11-13 依目前程式碼（commit `63438cf`）核對。
+> 交件版本：[PDF](c-software-design.pdf)、[Word](c-software-design.docx)，格式參考課程範例（G2）。本文第壹、貳章與交件版本內容相同；附錄是交件版本未收錄的補充設計，仍是有效的設計說明。2026-12-09 依目前程式碼更新（期末新增進貨審核、報廢改回直接扣庫存、資料表 14 張）。
 >
 > 圖檔由 `diagrams/c-html/` 的 HTML 原始檔產生：`node shot.cjs <html> <輸出.png> [hl=群組&tag=標籤] 2`。
 
@@ -55,7 +55,7 @@ updated: 2026-11-13
 
 第二，**後端應用層為系統核心，負責處理所有商業規則與交易**。後端**採用 Python 搭配 FastAPI 框架**，依八大功能切成 10 個模組，每個模組內再分為 API 層（Controller）、Service 層與 Repository 層。身分驗證以 **JWT 存放於 HttpOnly Cookie，並依角色檢查權限**；挑批次與預警規則以 Strategy、Factory 實作，預警結果經 Adapter 投遞；所有庫存數量變動**一律經由 StockLedger 寫入**，避免各功能各寫一套扣庫存邏輯。
 
-最後，**資料庫層負責所有資料的持久化儲存**。本系統採用 **PostgreSQL 17 作為關聯式資料庫，儲存食材、供應商、儲存位置、進貨單、庫存批次、異動與報廢紀錄等 12 張資料表**，並透過 **SQLAlchemy ORM 與 Alembic 進行資料存取與版本控管**。資料庫以 Docker Compose 啟動並使用持久化 Volume，交易隔離等級為 READ COMMITTED，搭配資料列鎖定確保併發領用時不會產生負庫存。首版沒有背景工作與訊息佇列，預警在每次查詢時即時計算，因此不會與庫存不同步。
+最後，**資料庫層負責所有資料的持久化儲存**。本系統採用 **PostgreSQL 17 作為關聯式資料庫，儲存食材、供應商、儲存位置、進貨單與審核紀錄、庫存批次、異動與報廢紀錄等 14 張資料表**，並透過 **SQLAlchemy ORM 與 Alembic 進行資料存取與版本控管**。資料庫以 Docker Compose 啟動並使用持久化 Volume，交易隔離等級為 READ COMMITTED，搭配資料列鎖定確保併發領用時不會產生負庫存。首版沒有背景工作與訊息佇列，預警在每次查詢時即時計算，因此不會與庫存不同步。
 
 #### （一）前端層
 
@@ -125,7 +125,7 @@ updated: 2026-11-13
 **1. 角色與定位**
 
 - 系統商業規則與交易的所在，對應各模組的 `service.py`。
-- 處理確認入庫、FEFO 領用、報廢、盤點調整、進貨沖銷等需要跨表與鎖定的流程。
+- 處理確認入庫、進貨送審與審核、FEFO 領用、報廢、盤點調整、進貨沖銷等需要跨表與鎖定的流程。
 
 **2. 功能負責項**
 
@@ -139,6 +139,7 @@ updated: 2026-11-13
 | 操作 | 防護方式 | 重送結果 |
 | --- | --- | --- |
 | 確認入庫、進貨沖銷 | 單據狀態機，鎖單頭後檢查狀態 | 回 200 與單據目前狀態，不重複入庫 |
+| 進貨審核、沖銷審核 | 鎖單頭後檢查待審狀態，審核決定與入庫或沖銷在同一交易完成 | 重複或並行審核只生效一次，不重複產生庫存 |
 | 領用、報廢 | 前端帶 Idempotency-Key，鎖定後先查是否已處理 | 回 200 與原結果 |
 | 盤點調整 | 帶預覽時的帳面量與該批次最後一筆異動編號，鎖定後比對 | 任一項不符時回 409 STALE_QUANTITY，要求重新預覽 |
 
@@ -154,6 +155,7 @@ updated: 2026-11-13
 **5. 跨表流程例子**
 
 - 確認入庫：鎖定進貨單頭 → 確認狀態為草稿 → 每一明細建立庫存批次 → 經 StockLedger 寫入批次與入庫異動 → 單據改為已確認。
+- 進貨審核：一般員工送審 → 單據改為待審，不得修改 → 管理者審核時鎖單頭並重新驗證效期與啟用狀態 → 通過即在同一交易內建立批次與入庫異動；駁回須填原因，員工可修改後重送。
 - FEFO 領用：依 id 遞增鎖定候選批次 → 以注入的策略在鎖內重算建議 → 經 StockLedger 逐批扣減並寫入領用異動 → 偏離建議的批次標記為非 FEFO。
 
 **6. 不應包含的部分**
@@ -246,7 +248,7 @@ SQLAlchemy 模型同時作為實體類別，Service 因此間接依賴 SQLAlchem
 
 **1. 角色與定位**
 
-- 以 PostgreSQL 17 持久化儲存全部 12 張資料表，由 Docker Compose 啟動並使用持久化 Volume。
+- 以 PostgreSQL 17 持久化儲存全部 14 張資料表，由 Docker Compose 啟動並使用持久化 Volume。期末新增進貨審核紀錄 `receipt_approval`；`waste_request` 只保留期中前的舊報廢申請供查閱，不再寫入。
 
 **2. 資料完整性**
 
@@ -285,7 +287,7 @@ SQLAlchemy 模型同時作為實體類別，Service 因此間接依賴 SQLAlchem
 | 帳號與權限管理 | `auth` | FR-01、FR-02 | 登入、登出、員工帳號管理 |
 | 基本資料與儲存位置管理 | `master_data` | FR-03、FR-04 | 食材、食材分類、供應商維護 |
 | （同上） | `storage_location` | FR-05 | 位置維護、位置摘要、批次換位置 |
-| 進貨與批次管理 | `goods_receipt` | FR-06、FR-07 | 進貨草稿、確認入庫、進貨沖銷 |
+| 進貨與批次管理 | `goods_receipt` | FR-06、FR-07 | 進貨草稿、員工送審與管理者審核、確認入庫、進貨沖銷與沖銷申請 |
 | 批次庫存查詢 | `inventory` | FR-08、FR-09 | 庫存總覽、批次查詢與異動履歷 |
 | 食材領用與消耗登記 | `issue` | FR-10、FR-11 | FEFO 建議、多批次領用、領用沖銷 |
 | 效期與低庫存預警 | `alerts` | FR-12～FR-14 | 四類預警、建議動作、預警天數設定 |
@@ -293,7 +295,7 @@ SQLAlchemy 模型同時作為實體類別，Service 因此間接依賴 SQLAlchem
 | （同上） | `stocktake` | FR-16 | 盤點預覽與確認調整 |
 | 異動紀錄與統計 | `reports` | FR-17、FR-18 | 異動查詢、位置變更紀錄、期初期末統計、報廢分布 |
 
-另有 `health` 模組提供 `GET /health` 健康檢查，掛在 `/api/v1` 主路由之外、不需登入，不屬於八大功能，也不寫入任何資料表。截至 2026 年 11 月 13 日（commit `244c4be`），八大功能的後端模組與前端頁面皆已實作。
+另有 `health` 模組提供 `GET /health` 健康檢查，掛在 `/api/v1` 主路由之外、不需登入，不屬於八大功能，也不寫入任何資料表。截至 2026 年 12 月 9 日，八大功能的後端模組與前端頁面皆已實作；期末新增進貨審核，並依 SRS 將報廢改回確認後直接扣庫存。
 
 #### （三）切割理由
 
@@ -310,9 +312,9 @@ SQLAlchemy 模型同時作為實體類別，Service 因此間接依賴 SQLAlchem
 | `employee` | `auth` |
 | `ingredient_category`、`ingredient`、`supplier` | `master_data` |
 | `storage_location` | `storage_location` |
-| `goods_receipt`、`goods_receipt_item` | `goods_receipt` |
+| `goods_receipt`、`goods_receipt_item`、`receipt_approval` | `goods_receipt` |
 | `inventory_batch`、`inventory_transaction`、`batch_location_change` | `inventory.StockLedger` |
-| `waste_record` | `waste` |
+| `waste_record`、`waste_request`（僅保留舊資料，不再寫入） | `waste` |
 | `alert_setting` | `alerts` |
 
 `issue`、`stocktake` 沒有自己的資料表，數量變動全部經由 StockLedger 寫入 `inventory_batch` 與 `inventory_transaction`；`storage_location` 的批次換位置也經由 StockLedger 寫入 `batch_location_change`；`reports` 只讀取，不寫入任何資料表。

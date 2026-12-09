@@ -1,0 +1,12 @@
+{
+ "title": "測試計畫",
+ "english": "Test Plan",
+ "date": "中　華　民　國　1 1 5　年　1 2　月　1 6　日",
+ "files": [
+  "docs/e-test-plan.md"
+ ],
+ "toc_levels": 3,
+ "images": {
+  "測試金字塔": "docs/diagrams/e-test-pyramid.png"
+ }
+}
