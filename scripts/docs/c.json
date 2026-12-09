@@ -1,0 +1,12 @@
+{
+ "title": "軟體設計文件",
+ "english": "Software Design Document",
+ "date": "中　華　民　國　1 1 5　年　1 2　月　1 6　日",
+ "files": [
+  "docs/c-software-design.md"
+ ],
+ "toc_levels": 3,
+ "start": "## 壹、系統簡介",
+ "stop": "## 附錄",
+ "heading_shift": 1
+}

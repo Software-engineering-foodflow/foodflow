@@ -41,7 +41,7 @@ const t1=top_('storage_location'),b1=bot('stocktake');
 box('led',620,t1,230,b1-t1,'<b>inventory.<br>StockLedger</b>庫存唯一寫入入口<br><br>批次列鎖<br>餘量、位置<br>異動紀錄');
 const t2=top_('alerts'),b2=bot('reports');
 box('lv',620,t2,230,b2-t2,'<b>stock_levels</b>共用唯讀查詢<br>可用量、低庫存');
-box('db',930,t1,140,b2-t1,'<b>PostgreSQL</b>12 張表<br><br>每張表只有<br>一個模組寫入');
+box('db',930,t1,140,b2-t1,'<b>PostgreSQL</b>14 張表<br><br>每張表只有<br>一個模組寫入');
 drawEdges([
  ...['storage_location','goods_receipt','issue','waste','stocktake'].map(id=>[id,'led',{fs:'r',ts:'l',straightY:1}]),
  ['alerts','lv',{fs:'r',ts:'l',straightY:1,dash:1}],
