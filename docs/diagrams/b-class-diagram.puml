@@ -9,7 +9,9 @@ skinparam classAttributeIconSize 0
 skinparam classBackgroundColor white
 skinparam classHeaderBackgroundColor #ECECEC
 skinparam classBorderColor #777777
-skinparam linetype polyline
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 80
 skinparam dpi 144
 together {
 class "供應商\nSupplier" as Supplier <<entity>> {
@@ -93,12 +95,27 @@ class "進貨單\nGoodsReceipt" as GoodsReceipt <<entity>> {
   +supplier_id : int
   +receipt_date : date
   +status : GoodsReceiptStatus
+  +requires_approval : bool
   +created_by_id : int
   +created_at : datetime
   +confirmed_at : datetime | None
   +/receipt_number : str <<property, readOnly>>
   -- 方法 --
   +receipt_number() : str <<property getter>>
+}
+
+class "進貨審核\nReceiptApproval" as ReceiptApproval <<entity>> {
+  +id : int
+  +receipt_id : int
+  +type : ReceiptApprovalType
+  +status : ReceiptApprovalStatus
+  +requested_by_id : int
+  +requested_at : datetime
+  +request_reason : str | None
+  +reviewed_by_id : int | None
+  +reviewed_at : datetime | None
+  +review_reason : str | None
+  +snapshot : dict
 }
 
 class "進貨明細\nGoodsReceiptItem" as GoodsReceiptItem <<entity>> {
@@ -199,8 +216,11 @@ class "進貨服務\nGoodsReceiptService" as GoodsReceiptService <<service>> {
   -_clock : Clock
   -- 方法 --
   +create(supplier_id, receipt_date, items, operator_id) : GoodsReceipt
-  +update(receipt_id, supplier_id, receipt_date, items) : GoodsReceipt
+  +update(receipt_id, supplier_id, receipt_date, items, operator_id) : GoodsReceipt
   +confirm(receipt_id, operator_id) : GoodsReceipt
+  +submit(receipt_id, operator_id) : GoodsReceipt
+  +request_reversal(receipt_id, operator_id, reason) : GoodsReceipt
+  +review(receipt_id, approval_id, operator_id, approve, reason) : GoodsReceipt
 }
 class "庫存查詢服務\nInventoryService" as InventoryService <<service>> {
   +repository : InventoryRepository
@@ -269,8 +289,12 @@ StockLedger ..> BatchLocationChange : «use»
 StockLedger ..> GoodsReceiptItem : «use»
 legend bottom left
   固定排版 PNG／SVG／draw.io 共用同一模型。PlantUML 自動版面可能不同。
-  原始 12 實體、94 成員、20 關聯與多重度保留；新增實際 Service／契約及使用依賴。
+  13 個現行領域實體，含進貨及沖銷的 ReceiptApproval。
   receipt_number() 為 @property getter 的程式定義；實例以屬性讀取，非一般可呼叫方法。
   主圖僅列核心公開方法；完整簽名以對應 Python 原始碼為準。
 endlegend
+GoodsReceipt "1" -- "0..*" ReceiptApproval : receipt / approvals
+Employee "1" -- "0..*" ReceiptApproval : requested_by
+Employee "0..1" -- "0..*" ReceiptApproval : reviewed_by
+GoodsReceiptService ..> ReceiptApproval : 建立與審核
 @enduml

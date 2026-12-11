@@ -1,21 +1,17 @@
 # FoodFlow 兩個 Use Case 的實作循序圖
 
-依 docs/team-tasks.md 指定的「確認入庫」與「FEFO 領用」編製，對應既有使用案例 UC-06、UC-11。程式檢視基準：`ebb0c32dc5b5fc91f5a546bd797793959bb90941`；日期：2026-11-11。
+依 docs/team-tasks.md 指定的「確認入庫」與「FEFO 領用」編製，對應既有使用案例 UC-06、UC-11。UC-06 依期末進貨審核實作更新。
 
 | Use Case | 功能 | 預覽與原始檔 |
 | --- | --- | --- |
-| UC-06 | 確認入庫（FR-06、FR-07） | [PNG](diagrams/b-sequence-receipt-confirmation.png)／[SVG](diagrams/b-sequence-receipt-confirmation.svg)／[PlantUML](diagrams/b-sequence-receipt-confirmation.puml) |
+| UC-06 | 送審、審核與入庫（FR-06） | [PNG](diagrams/b-sequence-receipt-confirmation.png)／[SVG](diagrams/b-sequence-receipt-confirmation.svg)／[PlantUML](diagrams/b-sequence-receipt-confirmation.puml) |
 | UC-11 | FEFO 建議及確認領用（FR-10、FR-11） | [PNG](diagrams/b-sequence-fefo-issue.png)／[SVG](diagrams/b-sequence-fefo-issue.svg)／[PlantUML](diagrams/b-sequence-fefo-issue.puml) |
 
-## UC-06：確認入庫
+## UC-06 員工送審、管理者審核與入庫
 
-以前端已有草稿為起點，繪出確認入庫的完整服務處理；建立及一般編輯草稿不另拆圖。按確認時若表單有變更，前端先以 PATCH 儲存（獨立交易），成功才送確認；未變更則跳過儲存。確認在同一業務交易內鎖定單頭、檢查狀態與明細、逐筆建立批次及進貨異動，再更新單據狀態。
+前端有未儲存的編輯時，先 PATCH 草稿，再 POST `/submit`。送審交易鎖定草稿、驗證資料並保存待審申請及快照。管理者透過 `/approvals/{approval_id}/review` 審核，Service 鎖定單據及申請後確認仍待審。通過時重驗規則，逐筆呼叫 StockLedger.receive，將批次、進貨異動、單據狀態及審核決定一起提交。失敗時交易回滾並維持待審。駁回須填原因，草稿可修正後再送審。
 
-- 單據已確認時直接查回目前狀態，不再次入庫，不使用 Idempotency-Key。
-- 確認必填數量、到期日及位置；到期日不得早於進貨日或今天；仍須檢查啟用關聯資料、數值精度與單據日期。
-- receive() 會先查進貨日期，建立暫為零餘量的批次並 flush，再透過進貨異動入帳；不是直接將全數庫存寫入後不留異動。
-- GoodsReceiptService 在交易區塊內求得 get() 的回傳資料；離開 UnitOfWork 成功 commit 後，才實際回到 Controller。
-- 404 為單據不存在；409 包含狀態／唯一限制衝突；422 為輸入或規則錯誤；未預期錯誤回 500。驗證或寫入失敗時全部 rollback。
+管理者本人建立且未經一般員工修改的草稿，無待審申請時可經 `/confirm` 直接入庫。直接確認的重送可回傳既有確認結果；重複審核已結案申請會回傳狀態衝突。
 
 ## UC-11：FEFO 領用
 
@@ -37,7 +33,6 @@
 4. Clock 與純 helper 的細部互動以訊息文字或註解摘要，未另加生命線；圖不是逐行執行記錄。
 5. 各 alt 分支表示成功、重放與失敗情境；失敗在實際拋出例外處立即中止，不先完成成功分支再 rollback。
 6. UnitOfWork.transaction() 不自行呼叫 begin()；圖以交易區塊進出及實際 Session.commit()／rollback() 說明交易邊界。
-7. 本次僅新增兩張循序圖與說明，不修改 B／D Word、既有圖表、Schema 或程式，不 commit 或 push。
 
 ## 程式對照
 

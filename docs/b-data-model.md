@@ -2,26 +2,26 @@
 title: 食序 FoodFlow－B 文件實體關聯與欄位說明
 status: draft
 created: 2026-11-06
-updated: 2026-11-06
-schema_revision: '0001'
+updated: 2026-12-11
+schema_revision: '0003'
 ---
 
 # 實體關聯圖與資料字典
 
-本文件供田珈榕整理 B 文件後半使用，範圍為全系統 12 張核心資料表。模型另保留 `waste_request`（共 13 張），僅供查閱升版前的報廢申請歷史；新版不再建立或處理申請，也不修改或刪除此表及舊資料。報廢確認直接建立 `waste_record` 與 WASTE 異動。圖與欄位以現有模型及 migration 為準，需求名詞以 SRS v3.0 為準；本次不變更資料庫設計。
+本文件供田珈榕整理 B 文件後半使用，範圍為 13 張現行作業資料表，含進貨審核 `receipt_approval`。模型另保留 `waste_request`（合計 14 張業務資料表），僅供查閱升版前的報廢申請歷史；新版不再建立或處理申請，也不修改或刪除此表及舊資料。報廢確認直接建立 `waste_record` 與 WASTE 異動。圖與欄位以現有模型及 migration 為準，需求名詞以 SRS v3.0 為準；本次不變更資料庫設計。
 
 來源：
 
 - [SRS v3.0](srs.md)，尤其第 4、5、8 節。
 - [團隊分工](team-tasks.md)。
-- [SQLAlchemy 模型](../backend/app/db/models/)與[初始 migration 0001](../backend/alembic/versions/20261105_0001_initial_schema.py)。
+- [SQLAlchemy 模型](../backend/app/db/models/)與[migration 0003](../backend/alembic/versions/20261130_0003_receipt_approval.py)。
 - [架構主幹](../_bmad-output/planning-artifacts/architecture/architecture-foodflow-2026-11-05/ARCHITECTURE-SPINE.md)。
 
 ## 1. ER 圖
 
 ### 1.1 主外鍵總覽
 
-此圖保留全部 12 張表與全部外鍵，省略一般屬性；適合先看資料流與關聯。
+此圖呈現 13 張現行作業資料表及其外鍵，省略一般屬性；適合先看資料流與關聯。
 
 ![FoodFlow 主外鍵總覽](diagrams/b-er-overview.png)
 
@@ -57,6 +57,9 @@ schema_revision: '0001'
 | `supplier.id` | `goods_receipt.supplier_id` | 1 | 0..N |
 | `ingredient.id` | `goods_receipt_item.ingredient_id` | 1 | 0..N |
 | `storage_location.id` | `goods_receipt_item.location_id` | 0..1 | 0..N |
+| `goods_receipt.id` | `receipt_approval.receipt_id` | 1 | 0..N |
+| `employee.id` | `receipt_approval.requested_by_id` | 1 | 0..N |
+| `employee.id` | `receipt_approval.reviewed_by_id` | 0..1 | 0..N |
 | `goods_receipt.id` | `goods_receipt_item.receipt_id` | 1 | 0..N |
 | `ingredient_category.id` | `ingredient.category_id` | 1 | 0..N |
 | `storage_location.id` | `inventory_batch.current_location_id` | 1 | 0..N |
@@ -172,10 +175,29 @@ schema_revision: '0001'
 | `created_by_id` | `bigint` | FK → `employee.id` | 否 | 建立進貨單的員工 |
 | `created_at` | `timestamptz` | — | 否 | 進貨單建立時間 |
 | `confirmed_at` | `timestamptz` | — | 是 | 確認入庫時間；草稿可空白 |
+| `requires_approval` | `boolean` | default false | 否 | 一般員工建立或修改後為 true |
 
 資料庫限制：
 
 - `goods_receipt.status IN ('DRAFT', 'CONFIRMED', 'REVERSED')`。
+
+### 3.6.1 進貨審核（`receipt_approval`）
+
+| 欄位 | 型別 | 約束 | 說明 |
+| --- | --- | --- | --- |
+| **id** | BIGINT | PK | 審核申請識別鍵 |
+| **receipt_id** | BIGINT | FK | 所屬進貨單，參照 goods_receipt.id |
+| **type** | VARCHAR(32) | 必填 | RECEIPT 入庫或 REVERSAL 沖銷 |
+| **status** | VARCHAR(32) | 必填 | PENDING 待審、APPROVED 通過或 REJECTED 駁回 |
+| **requested_by_id** | BIGINT | FK | 申請人，參照 employee.id |
+| **requested_at** | TIMESTAMPTZ | 必填 | 申請時間 |
+| **request_reason** | TEXT | 可空 | 沖銷申請原因，入庫申請留空 |
+| **reviewed_by_id** | BIGINT | FK / 可空 | 審核人，參照 employee.id |
+| **reviewed_at** | TIMESTAMPTZ | 可空 | 審核時間，待審時留空 |
+| **review_reason** | TEXT | 可空 | 駁回必填，通過可選填 |
+| **snapshot** | JSON | 必填 | 送審時的供應商、進貨日期及明細快照 |
+
+同一張進貨單可累積多輪審核。部分唯一索引 uq_receipt_approval_pending 限制每張單同時最多一筆 PENDING，且同時涵蓋入庫與沖銷。待審時審核人及審核時間皆為空，結案時兩者必填。REJECTED 的原因須包含非空白文字。
 
 ### 3.7 進貨明細（`goods_receipt_item`）
 
@@ -297,7 +319,7 @@ schema_revision: '0001'
 | --- | --- |
 | FR-01～02 帳號權限 | employee；歷史操作者保留，停用不代表刪除。 |
 | FR-03～05 基本資料與位置 | ingredient_category、ingredient、supplier、storage_location；整批移位寫 batch_location_change。 |
-| FR-06～07 進貨與沖銷 | goods_receipt、goods_receipt_item；確認時透過 StockLedger 建批次與異動，沖銷新增 REVERSAL，不覆寫已確認紀錄。 |
+| FR-06～07 進貨與沖銷 | goods_receipt、goods_receipt_item、receipt_approval；通過審核與入庫或沖銷在同一交易提交，並透過 StockLedger 記錄批次與異動，沖銷新增 REVERSAL，不覆寫已確認紀錄。 |
 | FR-08～09 庫存查詢 | inventory_batch、inventory_transaction 及來源進貨；各種庫存量為查詢彙總，不另建庫存總覽表。 |
 | FR-10～11 FEFO 領用 | inventory_batch、inventory_transaction；挑批次規則由 Strategy 處理，不新增領用單資料表。 |
 | FR-12～14 預警 | alert_setting 搭配食材安全庫存與批次到期日即時計算，不儲存預警結果表。 |
@@ -318,4 +340,4 @@ schema_revision: '0001'
 
 ## 6. 本次核對範圍
 
-已核對模型與 migration 0001 的 12 張表、93 個欄位、20 個外鍵，以及可空性與 UNIQUE 限制。PlantUML 圖依相同 metadata 建立。圖與說明為文件草稿，未變更 SRS、模型、migration 或資料庫資料。
+進貨資料模型已核對 SQLAlchemy 模型與 migration 0003，涵蓋 `requires_approval`、審核外鍵、可空性與待審唯一限制。
