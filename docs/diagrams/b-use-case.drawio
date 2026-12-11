@@ -166,7 +166,7 @@
         <mxCell id="n36" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#DDC299;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="245" y="523" width="410" height="54" />
         </mxCell>
-        <mxCell id="n37" value="UC-06  建立進貨單與確認入庫" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#26354A;fontStyle=0;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
+        <mxCell id="n37" value="UC-06  建立、送審與審核入庫" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#26354A;fontStyle=0;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="210" y="540" width="480" height="23" />
         </mxCell>
         <mxCell id="e38" style="edgeStyle=none;rounded=0;endArrow=none;endFill=0;strokeColor=#508998;strokeWidth=1.5" edge="1" parent="1">
@@ -192,7 +192,7 @@
         <mxCell id="n42" value="" style="ellipse;fillColor=#FFFFFF;strokeColor=#DDC299;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="245" y="643" width="410" height="54" />
         </mxCell>
-        <mxCell id="n43" value="UC-08  沖銷進貨" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#26354A;fontStyle=0;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
+        <mxCell id="n43" value="UC-08  申請、審核與沖銷" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=16;fontColor=#26354A;fontStyle=0;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="210" y="660" width="480" height="23" />
         </mxCell>
         <mxCell id="n44" value="" style="rounded=1;arcSize=8;fillColor=#F1F0FA;strokeColor=#BCB2D8;fontFamily=Microsoft JhengHei;" vertex="1" parent="1">

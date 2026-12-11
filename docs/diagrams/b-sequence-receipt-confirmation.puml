@@ -1,9 +1,9 @@
 @startuml b-sequence-receipt-confirmation
 !pragma teoz true
 !pragma sequenceMessageSpan true
-title 食序 FoodFlow｜UC-06 確認入庫循序圖
-caption FR-06、FR-07｜前提：已登入且已有進貨草稿；依目前程式實作
-mainframe <size:18>sd UC-06 確認入庫</size>
+title 食序 FoodFlow｜UC-06 送審、審核與入庫循序圖
+caption FR-06｜前提：已登入且已有進貨草稿；依目前程式實作
+mainframe <size:18>sd UC-06 送審、審核與入庫</size>
 autonumber
 skinparam backgroundColor white
 skinparam shadowing false
@@ -15,7 +15,7 @@ skinparam noteFontSize 18
 skinparam noteFontColor #223344
 skinparam noteBackgroundColor #F7FBFE
 skinparam noteBorderColor #A8C7DC
-skinparam dpi 300
+skinparam dpi 180
 skinparam maxMessageSize 600
 skinparam sequenceMessageAlign left
 skinparam BoxPadding 4
@@ -42,126 +42,151 @@ skinparam sequence {
   GroupHeaderFontColor #111111
 }
 
-actor "操作人員\n一般員工／管理者" as User
-participant "進貨前端\nGoodsReceiptsPage\n／hooks／api" as UI
-participant "API／Controller\nrouter.confirm＋錯誤處理" as API
-participant "GoodsReceipt\nService" as Service
-participant "GoodsReceipt\nRepository\nSqlAlchemy 實作" as Repo
-participant "StockLedger\nSqlAlchemy\nStockLedger" as Ledger
-participant "UnitOfWork\nSqlAlchemy\nUnitOfWork" as UoW
+actor "一般員工" as Staff
+actor "管理者" as Admin
+participant "進貨前端" as UI
+participant "進貨 API" as API
+participant "GoodsReceiptService" as Service
+participant "Repository" as Repo
+participant "StockLedger" as Ledger
+participant "UnitOfWork" as UoW
 database "PostgreSQL" as DB
 
-User -> UI : 核對明細並按「確認入庫」
-activate UI
-opt 表單有尚未儲存的變更
-  ref over UI, DB
-    先 PATCH /api/v1/goods-receipts/{id} 儲存草稿（獨立交易）
-    儲存失敗即停止；若表單未變更，直接沿用已載入單據
-  end ref
+== 一、員工送審 ==
+Staff -> UI : 核對草稿並按「送交審核」
+opt 表單尚有未儲存的編輯
+  UI -> API : PATCH /api/v1/goods-receipts/{id}
+  API -> Service : update(..., operator_id)
+  Service --> API : 草稿儲存結果（獨立交易）
+  API --> UI : 回傳草稿或錯誤
+  break 儲存失敗
+    UI --> Staff : 顯示錯誤，停止送審
+  end
 end
-UI -> API : POST /api/v1/goods-receipts/{receipt_id}/confirm\nconfirmReceipt(id)，攜帶登入 Cookie
-activate API
-note over UI, Service
-  共用 get_current_employee 驗證 JWT、 有效時間、 啟用狀態與 token_version。
-  未登入回 401； 路徑格式錯誤回 422， 均不進入 confirm 業務流程。
-end note
-API -> Service : confirm(receipt_id, operator_id=employee.id)
-activate Service
-Service -> UoW : transaction()：進入業務交易區塊
-note over Service, DB
-  UoW 以 context manager 管理 commit／rollback。 SQLAlchemy 於執行 SQL 時開啟實際交易； 下圖不虛構 begin() 呼叫。
-end note
-Service -> Repo : lock(receipt_id)
-activate Repo
-Repo -> DB : SELECT goods_receipt FOR UPDATE\n並載入回應需要的明細與關聯
-DB --> Repo : 單據／查無資料
-Repo --> Service : receipt 或 None
-deactivate Repo
-
-alt 已是 CONFIRMED：相同單據重送
-  Service -> Repo : get(receipt_id)
-activate Repo
-  Repo -> DB : 讀取目前單據、明細、批次與異動
-  DB --> Repo : 目前完整單據
-  Repo --> Service : GoodsReceipt（不新增批次或異動）
-deactivate Repo
+UI -> API : POST /api/v1/goods-receipts/{id}/submit
+API -> API : 驗證登入 Cookie、帳號及請求格式
+API -> Service : submit(id, operator_id)
+Service -> UoW : 進入 transaction()
+Service -> Repo : lock(id)
+Repo -> DB : SELECT goods_receipt FOR UPDATE
+DB --> Repo : 鎖定單據，讀取明細及各輪審核
+Repo --> Service : GoodsReceipt 或查無單據
+Service -> Service : 確認 DRAFT、無待審申請
+group 驗證送審資料
+  Service -> Repo : 查詢供應商、食材及儲存位置
+  Repo -> DB : 讀取關聯主檔
+  Repo --> Service : 關聯資料及啟用狀態
+  Service -> Service : 檢查日期、必填欄位、數量、單價與效期
+end
+alt 驗證及寫入成功
+  Service -> Service : 產生申請人、時間及送審快照
+  Service -> Repo : 新增 RECEIPT／PENDING，flush()
+  Repo -> DB : INSERT receipt_approval
+  Service -> Repo : get(id)，載入單據及審核歷程
+  Repo --> Service : 待審單據
   Service -> UoW : 正常離開 transaction()
-  UoW -> DB : Session.commit()，釋放列鎖
-  Service --> API : 目前已確認單據
-deactivate Service
-  API --> UI : HTTP 200 ReceiptResponse
-deactivate API
-  UI -> UI : 更新單據快取；invalidateStockQueries()
-  UI --> User : 顯示已確認入庫狀態
-deactivate UI
-else DRAFT 且驗證、寫入全部成功：首次入庫
-  Service -> Service : _draft(receipt)；Clock.now()\n建立 ReceiptItemInput，呼叫 _validate(confirming=True)
-activate UI
-activate API
-activate Service
-  Service -> Repo : supplier(supplier_id)
-activate Repo
-  Repo -> DB : 查詢供應商
-  DB --> Repo : Supplier
-  Repo --> Service : 供應商資料
-deactivate Repo
-  loop 每筆進貨明細
-    Service -> Repo : ingredient(id)；有位置時 location(id)
-activate Repo
-    Repo -> DB : 查詢食材及位置
-    DB --> Repo : Ingredient／StorageLocation
-    Repo --> Service : 關聯資料
-deactivate Repo
-    Service -> Service : 檢查啟用狀態、數量／單價精度、必填欄位\n到期日不得早於進貨日或今天
-  end
-  Service -> Service : StockOp(uuid4(), operator_id, now)
-  loop 每筆明細：同一交易內建立一個批次與一筆進貨異動
-    Service -> Ledger : receive(item, op)
-activate Ledger
-    Ledger -> DB : SELECT GoodsReceipt.receipt_date
-    DB --> Ledger : 進貨日期
-    Ledger -> Ledger : batch_from_item()；新批次 remaining_quantity 暫設 0
-    Ledger -> DB : INSERT inventory_batch；flush 取得批次 id
-    Ledger -> Ledger : apply_quantity_change(RECEIPT, +quantity, op)
-    Ledger -> DB : UPDATE 批次餘量；INSERT 進貨異動；flush
-    DB --> Ledger : 批次及異動寫入（尚未 commit）
-    Ledger --> Service : InventoryTransaction
-deactivate Ledger
-  end
-  Service -> Service : status = CONFIRMED；confirmed_at = now
-  Service -> Repo : flush()
-activate Repo
-  Repo -> DB : UPDATE goods_receipt；flush
-  Service -> Repo : get(receipt_id)
-  Repo -> DB : 載入完整單據及入庫結果
-  DB --> Repo : 完整資料
-  Repo --> Service : GoodsReceipt
-deactivate Repo
-  Service -> UoW : 正常離開 transaction()
-  UoW -> DB : Session.commit()，整張單一併生效
+  UoW -> DB : Session.commit()
   Service --> API : GoodsReceipt
-deactivate Service
-  API -> API : _response(receipt)
   API --> UI : HTTP 200 ReceiptResponse
-deactivate API
-  UI -> UI : 更新單據快取；invalidateStockQueries()
-  UI --> User : 顯示「進貨已確認入庫」
-deactivate UI
-else 任一步驟失敗：在發生處中止，不執行成功分支剩餘呼叫
-  Service -> UoW : 例外離開 transaction()
-activate UI
-activate API
-activate Service
-  UoW -> DB : Session.rollback()，撤回本次全部寫入並釋放鎖
-  Service --> API : DomainError／未預期例外
-deactivate Service
-  API --> UI : HTTP 404／409／422／500 統一錯誤回應
-deactivate API
-  UI --> User : 顯示錯誤；欄位錯誤標示並聚焦供修正
-deactivate UI
+  UI -> UI : 更新單據快取與進貨清單
+  UI --> Staff : 顯示待入庫審核，禁止編輯／刪除草稿
+else 驗證、寫入或提交失敗
+  Service -> UoW : 例外離開交易
+  UoW -> DB : Session.rollback()
+  Service --> API : 回傳業務或系統錯誤
+  API --> UI : 統一錯誤回應
+  UI --> Staff : 顯示錯誤，可重新核對草稿
+end
+
+== 二、管理者審核 ==
+Admin -> UI : 開啟待審單據，檢視申請及明細
+UI -> API : POST /api/v1/goods-receipts/{id}/approvals/{approval_id}/review
+note over UI, API
+  approve 決定通過或駁回，駁回須填 reason。
+  路由驗證管理者權限，失敗時回傳錯誤。
+end note
+API -> Service : review(id, approval_id, operator_id, approve, reason)
+Service -> Service : 檢查審核原因及長度
+Service -> UoW : 進入 transaction()
+Service -> Repo : lock(id)
+Repo -> DB : 鎖定進貨單並讀取目前狀態
+Repo --> Service : GoodsReceipt 或查無單據
+Service -> Repo : lock_approval(id, approval_id)
+Repo -> DB : 鎖定該單據的 receipt_approval
+Repo --> Service : ReceiptApproval 或查無申請
+Service -> Service : 確認申請仍為 PENDING
+alt 通過入庫申請
+  Service -> Service : 確認 DRAFT，呼叫 _confirm()
+  group 逐筆入庫（直接確認也共用此處的 _confirm）
+    Service -> Repo : 重查供應商、食材及儲存位置
+    Repo -> DB : 讀取關聯主檔
+    Repo --> Service : 關聯資料及啟用狀態
+    Service -> Service : 依當日重驗效期、啟用狀態與明細規則
+    Service -> Service : 建立 StockOp（操作者為管理者）
+    loop 每一筆進貨明細
+      Service -> Ledger : receive(item, op)
+      Ledger -> DB : SELECT goods_receipt.receipt_date
+      DB --> Ledger : 進貨日期
+      Ledger -> Ledger : 依來源明細建批次，餘量暫設為 0
+      Ledger -> DB : INSERT inventory_batch；flush 取得批次 ID
+      Ledger -> Ledger : apply_quantity_change(RECEIPT, +quantity, op)
+      Ledger -> DB : UPDATE 批次餘量；INSERT 進貨異動並 flush
+      Ledger --> Service : InventoryTransaction
+    end
+    Service -> Service : 設定 CONFIRMED 與 confirmed_at
+  end
+  Service -> Service : 設定審核狀態 APPROVED
+else 駁回入庫申請
+  Service -> Service : 設定 REJECTED，保留草稿與原庫存
+end
+alt 審核成功
+  Service -> Repo : 保存審核人、時間、原因與結果；flush()
+  Repo -> DB : UPDATE receipt_approval 及本次單據變更
+  Service -> Repo : get(id)，讀取單據與歷程
+  Repo --> Service : GoodsReceipt
+  Service -> UoW : 正常離開 transaction()
+  UoW -> DB : Session.commit()，審核與庫存一併生效
+  Service --> API : GoodsReceipt
+  API --> UI : HTTP 200 ReceiptResponse
+  UI -> UI : 更新單據快取，重新取得清單與庫存
+  UI --> Admin : 顯示審核結果
+else 驗證、寫入或提交失敗
+  Service -> UoW : 例外離開交易
+  UoW -> DB : Session.rollback()，撤回本次所有寫入
+  Service --> API : 404 找不到／409 已處理／其他業務或系統錯誤
+  API --> UI : 統一錯誤回應
+  UI --> Admin : 顯示錯誤，重新核對目前單據狀態
 end
 note over Service, DB
-  確認入庫使用「單頭列鎖＋狀態機」防重送， 不使用 Idempotency-Key。 同一明細的 source_item_id
-  唯一限制亦防止重複批次； Ledger 只 flush， 不 commit。
+  失敗立即中止，同一交易中的批次、異動、單據及審核結果一併撤回。
+  原申請若仍待審則維持 PENDING；另一管理者已結案時回 409。
+  Ledger 只 flush，交易提交與回滾由 UnitOfWork 管理。
 end note
+
+== 三、管理者直接確認（替代路徑） ==
+Admin -> UI : 對符合條件的草稿按「確認入庫」
+UI -> API : POST /api/v1/goods-receipts/{id}/confirm
+API -> Service : confirm(id, operator_id)
+Service -> UoW : 進入 transaction()
+Service -> Repo : lock(id)，先檢查是否已有待審申請
+Repo --> Service : 最新單據及審核狀態
+alt 已確認且無待審申請
+  Service -> Repo : get(id)，查回既有結果
+else 符合直接確認條件的 DRAFT
+  Service -> Service : 驗證管理者為建單人，requires_approval 為 false
+  ref over Service, DB
+    共用第二段的 _confirm：重驗、逐筆入庫、設定 CONFIRMED
+  end ref
+  Service -> Repo : flush()，get(id)
+else 狀態或權限不符
+  Service -> UoW : 例外離開，回滾並回傳錯誤
+end
+opt 成功確認或查回既有結果
+  Service -> UoW : 正常離開 transaction()
+  UoW -> DB : Session.commit()
+  Service --> API : GoodsReceipt
+  API --> UI : HTTP 200 ReceiptResponse
+  UI -> UI : 更新單據快取與庫存查詢
+  UI --> Admin : 顯示已確認入庫
+end
 @enduml

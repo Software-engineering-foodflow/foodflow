@@ -30,9 +30,9 @@ rectangle "食序 FoodFlow：餐飲食材庫存與效期預警系統" {
     usecase "UC-05 儲存位置管理" as U05
   }
   package "3.0 進貨與批次管理模組" as P3 {
-    usecase "UC-06 建立進貨單與確認入庫" as U06
+    usecase "UC-06 建立、送審與審核入庫" as U06
     usecase "UC-07 查詢進貨" as U07
-    usecase "UC-08 沖銷進貨" as U08
+    usecase "UC-08 申請、審核與沖銷" as U08
   }
   package "4.0 批次庫存查詢模組" as P4 {
     usecase "UC-09 查詢庫存總覽" as U09
@@ -95,6 +95,8 @@ admin -- U02
 admin -- U03
 admin -- U04
 admin -- U05
+staff -- U08
+admin -- U06
 admin -- U08
 admin -- U13
 admin -- U15

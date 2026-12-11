@@ -51,6 +51,14 @@ package "進貨" #ECFDF5 {
     * created_by_id : bigint <<FK>>
   }
 
+  entity "進貨審核\nreceipt_approval" as receipt_approval {
+    *id : BIGINT <<PK>>
+    --
+    *receipt_id : BIGINT <<FK>>
+    *requested_by_id : BIGINT <<FK>>
+     reviewed_by_id : BIGINT <<FK>>
+  }
+
   entity "進貨明細\ngoods_receipt_item" as goods_receipt_item {
     * id : bigint <<PK>>
     --
@@ -132,4 +140,7 @@ legend bottom left
   複合唯一：(operation_group_id, batch_id)，詳見欄位說明
   基數依現有 schema；確認入庫等業務限制另由 Service 檢查
 endlegend
+goods_receipt ||--o{ receipt_approval : receipt_id
+employee ||..o{ receipt_approval : requested_by_id
+employee |o..o{ receipt_approval : reviewed_by_id
 @enduml

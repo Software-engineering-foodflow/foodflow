@@ -10,7 +10,9 @@ skinparam classAttributeIconSize 0
 skinparam classBackgroundColor white
 skinparam classHeaderBackgroundColor #ECECEC
 skinparam classBorderColor #777777
-skinparam linetype polyline
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 80
 skinparam dpi 192
 together {
 class "供應商\nSupplier" as Supplier <<entity>> {
@@ -72,8 +74,11 @@ class "進貨服務\nGoodsReceiptService" as GoodsReceiptService <<service>> {
   -_clock : Clock
   -- 方法 --
   +create(supplier_id, receipt_date, items, operator_id) : GoodsReceipt
-  +update(receipt_id, supplier_id, receipt_date, items) : GoodsReceipt
+  +update(receipt_id, supplier_id, receipt_date, items, operator_id) : GoodsReceipt
   +confirm(receipt_id, operator_id) : GoodsReceipt
+  +submit(receipt_id, operator_id) : GoodsReceipt
+  +request_reversal(receipt_id, operator_id, reason) : GoodsReceipt
+  +review(receipt_id, approval_id, operator_id, approve, reason) : GoodsReceipt
 }
 
 class "進貨單\nGoodsReceipt" as GoodsReceipt <<entity>> {
@@ -81,12 +86,27 @@ class "進貨單\nGoodsReceipt" as GoodsReceipt <<entity>> {
   +supplier_id : int
   +receipt_date : date
   +status : GoodsReceiptStatus
+  +requires_approval : bool
   +created_by_id : int
   +created_at : datetime
   +confirmed_at : datetime | None
   +/receipt_number : str <<property, readOnly>>
   -- 方法 --
   +receipt_number() : str <<property getter>>
+}
+
+class "進貨審核\nReceiptApproval" as ReceiptApproval <<entity>> {
+  +id : int
+  +receipt_id : int
+  +type : ReceiptApprovalType
+  +status : ReceiptApprovalStatus
+  +requested_by_id : int
+  +requested_at : datetime
+  +request_reason : str | None
+  +reviewed_by_id : int | None
+  +reviewed_at : datetime | None
+  +review_reason : str | None
+  +snapshot : dict
 }
 
 class "進貨明細\nGoodsReceiptItem" as GoodsReceiptItem <<entity>> {
@@ -169,7 +189,12 @@ StockLedger ..> GoodsReceiptItem : «use»
 legend bottom left
   實線為領域關聯；虛線為使用依賴。類別成員與多重度直接沿用完整圖。
   僅顯示兩端都在本視圖內的關聯；完整關聯請參照 b-class-diagram。
-  PNG／SVG 與 draw.io 使用固定排版，PlantUML 自動排版可能不同。
+  GoodsReceiptService 指向 ReceiptApproval 的虛線表示建立與審核申請。
   receipt_number() 標示 @property getter 定義；實際使用 receipt.receipt_number 讀取。
 endlegend
+GoodsReceipt "1" -- "0..*" ReceiptApproval : receipt / approvals
+Employee "1" -- "0..*" ReceiptApproval : 申請人
+Employee "0..1" -- "0..*" ReceiptApproval : 審核人
+GoodsReceiptService ..> ReceiptApproval
+GoodsReceipt -[hidden]left-> ReceiptApproval
 @enduml

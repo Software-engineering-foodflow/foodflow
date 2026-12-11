@@ -78,8 +78,12 @@ Controller 接收登入、登出與帳號維護請求，由 AuthService 執行�
 
 本模組對應 FR-06、FR-07，以 GoodsReceipt 表示一次向同一供應商收貨的單據，GoodsReceiptItem 表示各筆到貨明細。單頭關聯供應商與建立員工，明細關聯食材及預定入庫位置，保存數量、單價、到期日與備註；進貨單號由識別碼衍生顯示。
 
-GoodsReceiptService 協調草稿建立、修改、刪除、查詢、確認入庫及管理者沖銷。草稿可暫存未填完整的明細，確認入庫時則檢查必填資料、數量、到期日與有效的關聯資料。系統在同一交易內鎖定單頭，透過 StockLedger.receive 為每筆明細建立對應的 InventoryBatch 與進貨異動；source_item_id 的唯一限制防止同一明細重複建立批次。已確認單據不直接編輯，重送確認不得重複入庫；沖銷僅限符合規則且沒有後續數量異動的完整進貨批次，並以反向異動保留歷史，不刪除原進貨紀錄。
+ReceiptApproval 保存入庫與沖銷申請的類型、狀態、快照、申請人及審核人、時間與原因。GoodsReceipt 的 DRAFT、CONFIRMED、REVERSED 為庫存狀態，與各輪申請的 PENDING、APPROVED、REJECTED 分開。requires_approval 記錄是否經一般員工建立或修改；管理者本人建立且未經員工修改的草稿，在沒有待審申請時可直接確認。
 
+GoodsReceiptService 透過 submit、request_reversal 建立待審申請。待入庫期間禁止修改或刪除草稿，待沖銷期間庫存仍可使用。review 在同一 UnitOfWork 內鎖定單據及申請，通過時重驗條件，再透過 StockLedger.receive 或 StockLedger.reverse 寫入庫存帳本並一併提交審核結果。失敗時回滾，申請維持待審。駁回須填原因，保留原庫存與歷程。
+
+
+[進貨模組類別圖](diagrams/domain-modules/b-class-03-receiving.svg)
 
 ### 四、批次庫存查詢模組
 
@@ -124,7 +128,7 @@ GoodsReceiptService 協調草稿建立、修改、刪除、查詢、確認入庫
 | --- | --- | --- |
 | 帳號與權限 | Employee | 識別操作人員、角色與帳號狀態。 |
 | 基本資料與儲存位置 | IngredientCategory、Ingredient、Supplier、StorageLocation | 維護作業基礎資料及位置。 |
-| 進貨與批次入庫 | GoodsReceipt、GoodsReceiptItem、InventoryBatch | 保存到貨來源、確認入庫與進貨沖銷。 |
+| 進貨與批次入庫 | GoodsReceipt、GoodsReceiptItem、ReceiptApproval、InventoryBatch | 保存到貨來源、入庫與沖銷審核歷程。 |
 | 批次庫存查詢 | Ingredient、InventoryBatch | 查詢總量、效期、位置及批次歷程。 |
 | 食材領用與消耗 | InventoryBatch、InventoryTransaction | FEFO 建議、領用驗證與扣庫存。 |
 | 效期與低庫存預警 | AlertSetting、Ingredient、InventoryBatch | 即時計算效期及低庫存提醒。 |
@@ -149,9 +153,9 @@ SQLAlchemy 模型同時作為領域實體，Service 不直接操作 SQLAlchemy S
 
 #### （二）完整領域物件關聯
 
-圖 2 沿用 B 文件正式領域類別圖，呈現 12 個核心實體及其關聯，作為本章物件協作說明的共同依據。圖中的實體屬性與關聯保持原樣；本次不變更類別圖、資料庫 Schema 或程式。
+圖 2 包含 ReceiptApproval。每張 GoodsReceipt 可對應多輪審核；每輪有一名申請人，結案後記錄一名審核人。
 
-![圖 2　食序 FoodFlow 領域類別圖（沿用 B 文件正式版本）](diagrams/b-class-diagram.png)
+![圖 2　食序 FoodFlow 領域類別圖（含進貨審核）](diagrams/b-class-diagram.png)
 
 
 #### （三）文件依據與範圍
@@ -159,3 +163,12 @@ SQLAlchemy 模型同時作為領域實體，Service 不直接操作 SQLAlchemy S
 編製依據：docs/srs.md（SRS v3.0）、docs/c-software-design.md、docs/diagrams/b-class-diagram.puml，以及目前帳號、儲存位置、進貨、庫存查詢、StockLedger、UnitOfWork 與 Clock 的原始碼。章節安排參考第 2 組「D－物件設計文件」範例，業務內容以 FoodFlow 文件為準。
 
 本文件為第 17 組物件設計文件草稿，涵蓋「壹、系統簡介」與「貳、物件設計」，供後續校對與排版使用；其他模組的設計規劃應於整合完成後再與實作核對。
+
+
+### UC-06 進貨循序圖
+
+一般員工送審後，管理者通過即在同一交易完成入庫。圖中也呈現駁回及回滾分支。
+
+![UC-06 員工送審、管理者審核與入庫](diagrams/b-sequence-receipt-confirmation.png)
+
+流程對照既有整合測試，包含草稿凍結、駁回重送、管理者直接確認的權限限制、通過時重驗、交易回滾與併發審核。[進貨整合測試](../backend/tests/integration/test_goods_receipts.py)
