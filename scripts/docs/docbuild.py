@@ -64,6 +64,9 @@ def fmt(p, before=0, after=6, line=19, align=None, indent=0, first=0, keep=False
 LINK = re.compile(r"!?\[([^\]]*)\]\(([^)]*)\)")
 
 
+WEB_LINK = re.compile(r"\[([^\]]*)\]\((https?://[^)]+)\)")
+
+
 def clean(text):
     """連結只留文字；圖片連結另外處理。"""
     text = re.sub(r"<br\s*/?>", "\n", text)
@@ -71,7 +74,29 @@ def clean(text):
     return text
 
 
+def add_hyperlink(p, url, text, size=12, bold=False):
+    """網址連結做成可點的超連結（藍字底線）；repo 內的相對路徑仍只留文字。"""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    r_id = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), r_id)
+    run = p.add_run(text)
+    set_font(run, size, bold, TNR)
+    run.font.color.rgb = RGBColor(0x05, 0x63, 0xC1)
+    run.font.underline = True
+    h.append(run._r)
+    p._p.append(h)
+
+
 def add_inline(p, text, size=12, bold=False):
+    parts = WEB_LINK.split(text)
+    if len(parts) > 1:
+        for k in range(0, len(parts), 3):
+            if parts[k]:
+                add_inline(p, parts[k], size, bold)
+            if k + 2 < len(parts):
+                add_hyperlink(p, parts[k + 2], parts[k + 1], size, bold)
+        return
     text = clean(text)
     # **粗體** 與 `程式碼`
     for i, part in enumerate(re.split(r"(\*\*.+?\*\*|`[^`]+`)", text)):
