@@ -33,22 +33,48 @@
 - 用 Testing Library 依角色與 label 找元素，模擬使用者操作，不依賴 CSS class。
 - API 回應用假資料替代，檢查畫面依後端回傳顯示狀態，前端不自己計算。
 
-### （三）執行方式
+### （三）測試驅動程式與執行方式
+
+**1. 驅動程式與替身**
+
+每一層測試都由一個驅動程式（driver）呼叫被測程式、比對結果；被測程式依賴的元件，依層級換成替身（stub／fake）或用真實元件：
+
+| 層級 | 驅動程式（driver） | 被測對象 | 替身或真實元件 |
+| --- | --- | --- | --- |
+| 後端單元測試 | pytest 測試函式：直接建立 Service 物件、呼叫方法，再用 `assert` 檢查回傳值與替身裡的紀錄 | Service 與 domain 規則（FEFO 排序、效期分類、數量檢查等） | Repository 換成假儲存庫；庫存寫入換成 `FakeStockLedger`；交易換成 `FakeUnitOfWork`；時間換成 `FixedClock`（共用替身放在 `backend/tests/fakes/`，各模組的假儲存庫寫在各自的測試檔裡） |
+| 後端整合測試 | pytest 測試函式透過 FastAPI `TestClient` 送出 HTTP 請求（例如 `POST /api/v1/issues`）；併發個案用 Python `threading` 開兩個執行緒、兩條資料庫連線同時送出 | API → Service → Repository → PostgreSQL 整條路徑 | 全部用真實元件，資料庫為專用的 `foodflow_test`；只有時間固定 |
+| 前端元件測試 | Vitest 執行測試，Testing Library 的 `render` 畫出元件，再模擬點擊與輸入 | React 頁面與元件 | 後端 API 以 `vi.stubGlobal("fetch", …)` 換成假回應 |
+| 整合流程 IT-01～04、端對端 | Playwright 腳本（`frontend/e2e/*.spec.ts`）控制 Chromium 瀏覽器，依畫面上的欄位名稱與按鈕操作 | 整個系統：前端＋後端＋資料庫 | 全部用真實元件；系統日期以 `APP_FIXED_NOW` 固定 |
+| 備份還原演練 | `pytest -m ops` 依序執行備份、還原腳本，並比對還原前後的資料 | 備份與還原腳本、資料庫 | 獨立的 Docker Compose 演練資料庫（見伍、備份還原演練） |
+
+例如 TC-FR02-02「最後一名管理者不可停用或降權」：驅動程式是 `unit/test_auth_service.py::test_last_admin_cannot_be_disabled_or_demoted`。它建立 `AuthService`，給一個只有一名管理者的假員工儲存庫，再呼叫停用與降權，斷言兩次都丟出 `DomainError(STATE_CONFLICT)`，且這名管理者仍為啟用的 `ADMIN`。
+
+**2. 執行步驟**
+
+1. 準備環境：Docker Desktop（執行 PostgreSQL 17 容器）、Python 3.13 與 uv、Node.js 24 與 npm。
+2. 啟動資料庫：在專案根目錄執行 `docker compose up -d db`。根目錄 `.env` 的 `TEST_DATABASE_URL` 指向名稱以 `_test` 結尾的資料庫（`foodflow_test`），整合測試只會連這個資料庫，不會動到開發資料。
+3. 依下列指令執行要跑的範圍：
 
 ```bash
-# 後端（先啟動資料庫：docker compose up -d db）
+# 後端
 cd backend
+uv sync                       # 第一次執行先安裝套件
 uv run pytest                 # 單元＋整合全部
 uv run pytest tests/unit      # 只跑單元測試
 uv run pytest -k issue        # 只跑名稱含 issue 的測試
+uv run pytest tests/unit/test_auth_service.py::test_last_admin_cannot_be_disabled_or_demoted -v   # 只跑一個個案
 uv run pytest --cov=app --cov-branch   # 加上敘述與分支覆蓋率
 uv run pytest -m ops          # 備份還原演練，只能在獨立 compose 環境執行（見伍、備份還原演練）
 
 # 前端
 cd frontend
-npm test
+npm ci                        # 第一次執行先安裝套件
+npm test                      # Vitest 元件測試
 npm run test:coverage         # 加上覆蓋率
+npm run test:e2e              # 端對端（步驟見參、END-TO-END 測試計畫）
 ```
+
+4. 判讀結果：pytest 最後一行顯示通過與未執行的數量，例如 `N passed, 11 deselected`（11 為預設不跑的 ops 演練）；有失敗時會列出檔案、函式名稱與斷言前後的值。Vitest、Playwright 同樣在結尾列出通過與失敗數。
 
 `backend/tests/ops/` 的備份還原測試會覆蓋資料庫，預設不執行（`pyproject.toml` 的 `addopts` 有 `-m "not ops"`，pytest 會把它們列為 deselected），CI 與一般的 `uv run pytest` 都不會執行。命令列自己加 `-m` 時會蓋掉這個設定，要排除 ops 請寫成 `-m "not ops and ..."`。
 

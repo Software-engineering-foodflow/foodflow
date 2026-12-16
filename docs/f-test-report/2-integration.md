@@ -14,18 +14,22 @@
 
 依 B 文件泳道圖（[b-analysis-sections-3-5.md](../b-analysis-sections-3-5.md) 第三章、[b-swimlane-diagrams.md](../b-swimlane-diagrams.md)）的四段主要流程，各寫一個整合測試：
 
-| 編號 | 流程 | 串接的模組 | 對應需求 |
-| --- | --- | --- | --- |
-| IT-01 | 進貨入庫 | `goods_receipt` → `inventory`（StockLedger）→ `alerts` | FR-06、FR-08、FR-09、FR-12 |
-| IT-02 | FEFO 領用 | `issue` → `inventory`（StockLedger）→ `alerts`、`reports` | FR-10、FR-11、FR-13、FR-17 |
-| IT-03 | 預警到報廢 | `alerts` → `waste` → `inventory`（StockLedger）→ `reports` | FR-12、FR-14、FR-15、FR-18 |
-| IT-04 | 盤點調整 | `stocktake` → `inventory`（StockLedger）→ `reports` | FR-16、FR-17、§4.1 |
+| 編號 | 流程 | 串接的模組 | 泳道圖活動 | 對應需求 |
+| --- | --- | --- | --- | --- |
+| IT-01 | 進貨入庫 | `goods_receipt` → `inventory`（StockLedger）→ `alerts` | [3.1] 草稿 → [3.2] 確認入庫 → [4.1]、[4.2] 查庫存與來源 → [6.1] 效期提醒 | FR-06、FR-08、FR-09、FR-12 |
+| IT-02 | FEFO 領用 | `issue` → `inventory`（StockLedger）→ `alerts`、`reports` | [5.1] FEFO 建議 → [5.2] 改選批次 → [5.3] 確認領用（超量被拒）→ [6.2] 低庫存 → [8.1] 異動 | FR-10、FR-11、FR-13、FR-17 |
+| IT-03 | 預警到報廢 | `alerts` → `waste` → `inventory`（StockLedger）→ `reports` | [6.1～6.3] 預警首頁 → [7.2] 過期全數報廢 → [8.3] 報廢分布 → [8.2] 期間統計 | FR-12、FR-14、FR-15、FR-18 |
+| IT-04 | 盤點調整 | `stocktake` → `inventory`（StockLedger）→ `reports` | [1.3] 員工盤點被拒 → [7.3] 盤點預覽 →（[5.3] 員工領用）→ [7.3] 重新核對 → [8.1] 異動 | FR-16、FR-17、§4.1 |
+
+「泳道圖活動」對應 B 文件全系統泳道圖上的 `[1.1]`～`[8.3]` 編號，依序就是該段測試實際走過的活動。
 
 模組之間的介面另有自動化測試（見「三、自動化測試」）。
 
 ### （三）測試環境
 
 本機使用 Docker Compose PostgreSQL 17、Python 3.13、Node.js 24、npm 與 Playwright Chromium。`DATABASE_URL` 與 `TEST_DATABASE_URL` 分別指向一般資料庫及專用 `_test` 資料庫；本次所有測試與重設僅使用 `foodflow_test`。資料庫由 Alembic 管理，API 以 `APP_FIXED_NOW` 固定日期，前端由 Vite proxy 導向本機 API。Playwright 影片存於 `frontend/test-results/`。2026-12-08 已完成全部四段 IT 畫面流程及 PostgreSQL pytest 整合測試（473 passed）；IT 與 E2E 操作影片採 1200ms 慢動作。
+
+**執行方式：**IT-01～IT-04 的驅動程式是 Playwright 腳本 [`frontend/e2e/integration-workflow.spec.ts`](../../frontend/e2e/integration-workflow.spec.ts)，以瀏覽器照下列步驟操作並比對畫面與數量。每段測試名稱帶有標籤 `@it-01`～`@it-04`，依序在 `frontend/` 執行 `npx playwright test e2e/integration-workflow.spec.ts --grep @it-01`（其餘類推），中間不重設資料。執行前用環境變數 `APP_FIXED_NOW` 指定系統日期，Playwright 會依此自動啟動後端與前端：IT-01、IT-02 用 `2026-10-31T10:00:00+08:00`，IT-03、IT-04 用 `2026-11-02T10:00:00+08:00`。登入帳號由 `FOODFLOW_E2E_ADMIN_USERNAME`／`FOODFLOW_E2E_STAFF_USERNAME` 等環境變數提供。「三、自動化測試」的 473 項則以 `cd backend && uv run pytest tests/integration` 執行，驅動程式說明見「壹、二（三）」。
 
 ### （四）整合策略
 
