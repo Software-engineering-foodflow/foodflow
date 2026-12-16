@@ -1,0 +1,315 @@
+2026-12-16T07:07:15.745062015Z INFO:     172.20.0.4:34150 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.743471088Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.743536000Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.758634577Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.758692353Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.772767622Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.773387497Z INFO:     172.20.0.4:34576 - "GET /api/v1/alerts?status=EXPIRED HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.772829990Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.781849380Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.782230606Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.793187877Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.801106036Z INFO:     172.20.0.4:34496 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.793249820Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.801514977Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.801634264Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.821563164Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.822083836Z INFO:     172.20.0.4:34134 - "GET /api/v1/inventory HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.821631741Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.830383258Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.830444248Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.838532103Z INFO:     172.20.0.4:34382 - "GET /api/v1/inventory/batches/162/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.838342877Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.838383722Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.844528549Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.844578603Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.850278242Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.850922200Z INFO:     172.20.0.4:34244 - "GET /api/v1/inventory/12/batches HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.850346811Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.857089832Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.857137999Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.862857316Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.863525016Z INFO:     172.20.0.4:34316 - "GET /api/v1/alerts HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.862943913Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.869003133Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.869046741Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.874595083Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.874660807Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.875804257Z INFO:     172.20.0.4:34258 - "GET /api/v1/inventory?location_id=4 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.887107931Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.887208180Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.897863008Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.897910619Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.902639120Z INFO:     172.20.0.4:34300 - "GET /api/v1/inventory?status=EXPIRED HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.904081782Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.904132477Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.915173779Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.915251239Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.920389068Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.923184232Z INFO:     172.20.0.4:34430 - "GET /api/v1/inventory/batches/129/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.920458725Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.943008428Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.957968740Z INFO:     172.20.0.4:34392 - "GET /api/v1/inventory?search=load-ingredient-00 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.943124731Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.958112654Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.958280409Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.964141881Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.964205224Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.971226695Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.971272720Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.974571800Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.974651593Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.974302461Z INFO:     172.20.0.4:34100 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.987535818Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.987600872Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.990882506Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.991033674Z INFO:     172.20.0.4:34096 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:15.990930332Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:15.997204200Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:15.997253050Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.002346522Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.003583130Z INFO:     172.20.0.4:34544 - "GET /api/v1/alerts?status=EXPIRING_SOON&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.002389011Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.009276123Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.009338349Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.014094957Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.014136179Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.019099969Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.014166505Z INFO:     172.20.0.4:34408 - "GET /api/v1/inventory?location_id=4 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.019140787Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.024037365Z INFO:     172.20.0.4:34270 - "GET /api/v1/inventory/batches/143/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.024114631Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.024184539Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.029933036Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.029982007Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.035851286Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.035895770Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.042859861Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.037019987Z INFO:     172.20.0.4:34450 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.042912065Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.048756051Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.048805411Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.053629283Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.048669504Z INFO:     172.20.0.4:34092 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.053670171Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.061068698Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.061110629Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.065995536Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.066069606Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.065979560Z INFO:     172.20.0.4:34216 - "GET /api/v1/alerts?status=EXPIRES_TODAY HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.071258323Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.071306937Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.075999575Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.077167992Z INFO:     172.20.0.4:34182 - "GET /api/v1/inventory/6/batches HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.076052825Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.081226142Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.081272633Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.086401028Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.086260626Z INFO:     172.20.0.4:34580 - "GET /api/v1/inventory?search=load-ingredient-00 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.086468203Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.089774336Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.095795235Z INFO:     172.20.0.4:34504 - "GET /api/v1/inventory?status=LOW_STOCK HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.089840244Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.095863893Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.095905648Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.100450600Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.100514736Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.107961949Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.108031703Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.110018747Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.108040177Z INFO:     172.20.0.4:34372 - "GET /api/v1/inventory/batches/190/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.110060803Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.122791180Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.122836838Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.125852022Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.125994118Z INFO:     172.20.0.4:34332 - "GET /api/v1/inventory?status=EXPIRING_SOON HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.125895292Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.136334002Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.136375699Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.142582839Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.142650931Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.142404283Z INFO:     172.20.0.4:34418 - "GET /api/v1/inventory/batches/41/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.148193255Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.148277396Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.154698467Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.154740682Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.155171903Z INFO:     172.20.0.4:34170 - "GET /api/v1/inventory/batches/88/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.159941219Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.160008748Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.166194466Z INFO:     172.20.0.4:34226 - "GET /api/v1/inventory/batches/106/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.166269085Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.166312680Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.169462523Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.169506825Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.179662833Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.179731597Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.182892970Z INFO:     172.20.0.4:34312 - "GET /api/v1/alerts?status=EXPIRING_SOON HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.183347969Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.183391227Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.197507411Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.197865924Z INFO:     172.20.0.4:34570 - "GET /api/v1/alerts?status=LOW_STOCK&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.197558857Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.200109403Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.200206198Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.215956122Z INFO:     172.20.0.4:34030 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.212482179Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.212528998Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.216060169Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.216102953Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.223687807Z INFO:     172.20.0.4:34298 - "GET /api/v1/inventory/10/batches HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.223805434Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.224125227Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.227909549Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.227980412Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.238377159Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.238436562Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.247719547Z INFO:     172.20.0.4:34486 - "GET /api/v1/inventory?status=EXPIRES_TODAY HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.245838821Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.245924774Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.252668054Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.252729902Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.259524253Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.261313208Z INFO:     172.20.0.4:34350 - "GET /api/v1/alerts?status=EXPIRES_TODAY&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.259576681Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.272406384Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.272460489Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.288701798Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.288762421Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.296840340Z INFO:     172.20.0.4:34434 - "GET /api/v1/inventory?search=load-ingredient-00 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.297439085Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.323580192Z INFO:     172.20.0.4:34194 - "GET /api/v1/alerts HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.297511734Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.323752381Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.323844916Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.445587920Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.456437169Z INFO:     172.20.0.4:34556 - "GET /api/v1/alerts HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.445640979Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.626302496Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.626244338Z INFO:     172.20.0.4:34528 - "GET /api/v1/alerts?status=EXPIRES_TODAY HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.626386437Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.636449473Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.636501172Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.648728307Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.648774389Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.660974050Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.661022894Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:07:16.683760163Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:07:16.638182143Z INFO:     172.20.0.4:34586 - "GET /api/v1/alerts?location_id=3 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.651860152Z INFO:     172.20.0.4:34614 - "GET /api/v1/alerts?location_id=3 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.663252302Z INFO:     172.20.0.4:34502 - "GET /api/v1/inventory/batches/64/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:07:16.683816095Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:08.542687207Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:08.542750572Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:08.688398018Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:08.688465489Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:08.792948517Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:08.792998220Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:08.886727481Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:08.886781564Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:08.894332522Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:08.572746803Z INFO:     172.20.0.4:35530 - "GET /api/v1/inventory HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:08.795774517Z INFO:     172.20.0.4:35564 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:08.932725457Z INFO:     172.20.0.4:34640 - "GET /api/v1/alerts?status=EXPIRES_TODAY&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:08.894398589Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:09.060548372Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:09.060589467Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:09.137335121Z INFO:     172.20.0.4:34142 - "GET /api/v1/alerts?status=EXPIRING_SOON&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:09.114933122Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:09.114995134Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:09.193584790Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:09.193635020Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:09.315155981Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:09.315225089Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:09.317836285Z INFO:     172.20.0.4:35756 - "GET /api/v1/inventory?location_id=4 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:09.337522763Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:09.337566245Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:11.236293047Z INFO:     172.20.0.4:34622 - "GET /api/v1/alerts?status=LOW_STOCK HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:11.236251237Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:11.236333927Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:11.265026528Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:11.265098048Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.549899631Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.549949232Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.611618498Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.611665806Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.628996497Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.552831044Z INFO:     172.20.0.4:34118 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:51.649097299Z INFO:     172.20.0.4:35726 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:51.629046453Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.749316937Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.749362956Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.770189699Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.794908900Z INFO:     172.20.0.4:34708 - "GET /api/v1/alerts?status=EXPIRING_SOON&location_id=6 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:51.770255117Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.876202471Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.876270810Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.922727649Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.938055838Z INFO:     172.20.0.4:34296 - "GET /api/v1/inventory?status=LOW_STOCK HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:51.922777454Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:51.982776105Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:51.982825585Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:53.276298925Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:53.278152771Z INFO:     172.20.0.4:35808 - "GET /api/v1/alerts?location_id=3 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:08:53.276351147Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:08:53.387979119Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:08:53.388020026Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:22.290154718Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:22.292907427Z INFO:     172.20.0.4:34254 - "GET /api/v1/inventory?location_id=4 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:22.290204527Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:22.316407001Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:22.316452069Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.103720882Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.110714873Z INFO:     172.20.0.4:51184 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.103763912Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.148495848Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.148616036Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.223118068Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.223174793Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.231024637Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.231076502Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.235631180Z INFO:     172.20.0.4:35712 - "GET /api/v1/inventory?location_id=4 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.243621592Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.243668111Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.247541705Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.247583441Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.252563990Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.252611529Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.247992656Z INFO:     172.20.0.4:34116 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.258660065Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.258709144Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.260534418Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.260209432Z INFO:     172.20.0.4:34230 - "GET /api/v1/inventory/batches/190/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.260575928Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.271619674Z INFO:     172.20.0.4:35548 - "GET /api/v1/alerts?location_id=3 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.270586626Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.270634281Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.305062332Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.305113675Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.306393100Z INFO:     172.20.0.4:34072 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.316019965Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.316060318Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.788018812Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.788061386Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:25.823515176Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:25.788911845Z INFO:     172.20.0.4:34066 - "POST /api/v1/issues HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:25.823570983Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:26.090617867Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:26.098868569Z INFO:     172.20.0.4:35666 - "GET /api/v1/inventory/batches/190/transactions HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:26.090661542Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:26.197175716Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:26.197219808Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:57.252278261Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:57.257257292Z INFO:     172.20.0.4:34694 - "GET /api/v1/alerts?status=EXPIRING_SOON HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:57.252331501Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:57.279105401Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:57.279186861Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:58.297136121Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:58.297258334Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:58.301641587Z INFO:     172.20.0.4:51180 - "GET /api/v1/alerts?location_id=3 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:58.313884651Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:58.313935855Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:58.665855514Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:58.667565077Z INFO:     172.20.0.4:35592 - "GET /api/v1/inventory?search=load-ingredient-00 HTTP/1.1" 500 Internal Server Error
+2026-12-16T07:09:58.665900157Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)
+2026-12-16T07:09:58.782292720Z   File "/workspace/backend/app/modules/auth/dependencies.py", line 69, in get_current_employee
+2026-12-16T07:09:58.782336676Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/21/3o7r)

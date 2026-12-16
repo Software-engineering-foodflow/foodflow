@@ -8,10 +8,13 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
 
+POOL_SIZE = 5
+
 
 def create_db_engine(url: str, *, connect_timeout: int = 3) -> Engine:
     return create_engine(
         url,
+        pool_size=POOL_SIZE,
         isolation_level="READ COMMITTED",
         pool_pre_ping=True,
         hide_parameters=True,  # 例外與日誌不帶 SQL 參數（例如 password_hash）

@@ -1,0 +1,23 @@
+2026-12-16 07:06:27.662222+00|idle in transaction|ClientRead|1|1|0.01|0
+2026-12-16 07:06:37.878749+00|idle|ClientRead|2|0||0
+2026-12-16 07:06:48.091432+00|idle in transaction|ClientRead|15|15|2.46|0
+2026-12-16 07:06:58.306224+00|idle in transaction|ClientRead|15|15|12.67|0
+2026-12-16 07:07:08.464186+00|idle in transaction|ClientRead|15|15|22.83|0
+2026-12-16 07:07:18.633358+00|idle in transaction|ClientRead|15|5|1.13|0
+2026-12-16 07:07:28.78824+00|idle|ClientRead|1|0||0
+2026-12-16 07:07:28.78824+00|idle in transaction|ClientRead|14|2|1.05|0
+2026-12-16 07:07:38.925255+00|idle|ClientRead|1|0||0
+2026-12-16 07:07:38.925255+00|idle in transaction|ClientRead|14|4|1.14|0
+2026-12-16 07:07:49.065727+00|idle in transaction|ClientRead|15|8|8.69|0
+2026-12-16 07:07:59.301601+00|idle in transaction|ClientRead|15|8|18.92|0
+2026-12-16 07:08:09.470105+00|idle|ClientRead|1|0||0
+2026-12-16 07:08:09.470105+00|idle in transaction|ClientRead|14|4|0.27|0
+2026-12-16 07:08:19.608642+00|idle|ClientRead|2|0||0
+2026-12-16 07:08:19.608642+00|idle in transaction|ClientRead|13|6|0.77|0
+2026-12-16 07:08:29.766813+00|idle in transaction|ClientRead|15|11|7.26|0
+2026-12-16 07:08:39.930878+00|idle in transaction|ClientRead|15|11|17.43|0
+2026-12-16 07:08:50.12635+00|idle in transaction|ClientRead|15|11|27.62|0
+2026-12-16 07:09:00.328284+00|idle in transaction|ClientRead|15|9|6.06|0
+2026-12-16 07:09:10.51181+00|idle in transaction|ClientRead|15|9|16.24|0
+2026-12-16 07:09:20.667532+00|idle in transaction|ClientRead|15|9|26.40|0
+2026-12-16 07:09:30.848316+00|idle in transaction|ClientRead|15|8|3.43|0

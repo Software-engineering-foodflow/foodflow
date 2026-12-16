@@ -2,6 +2,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string] $OutputDirectory,
     [switch] $SmokeOnly,
+    [switch] $CapacityOnly,
+    [switch] $AscendingOnly,
     [switch] $ObservationOnly
 )
 
@@ -56,6 +58,35 @@ function Save-StockCheck($Name) {
     if ($code -ne 0) {
         throw "Stock check failed (exit $code)."
     }
+}
+
+if ($CapacityOnly -or $AscendingOnly) {
+    if ($SmokeOnly -or $ObservationOnly -or ($CapacityOnly -and $AscendingOnly)) {
+        throw 'Use -CapacityOnly or -AscendingOnly alone.'
+    }
+    $levels = if ($AscendingOnly) { @(50, 75, 100, 150, 200) } else { @(100, 75, 50) }
+    Invoke-Scenario 'smoke-2vu' 'smoke' 2 '15s' 0
+    Save-StockCheck 'verify-2'
+    foreach ($vus in $levels) {
+        $name = "mixed-${vus}vu"
+        Invoke-Scenario $name 'mixed' $vus '3m' 0
+        Save-StockCheck "verify-$vus"
+        $metrics = (Get-Content -Raw (Join-Path $results "$name.json") | ConvertFrom-Json).metrics
+        if ($metrics.query_requests.values.count -lt 1 -or
+            $null -eq $metrics.query_duration.values.'p(95)' -or
+            $metrics.query_duration.values.'p(95)' -gt 3000 -or
+            $null -eq $metrics.load_failed.values.rate -or
+            $metrics.load_failed.values.rate -ge 0.01 -or
+            $metrics.issue_successes.values.count -lt 1 -or
+            $metrics.waste_successes.values.count -lt 1 -or
+            $metrics.issue_5xx.values.count -ne 0 -or
+            $metrics.waste_5xx.values.count -ne 0) {
+            Write-Warning "$name missed the capacity target."
+            $acceptanceFailed = $true
+        }
+    }
+    if ($acceptanceFailed) { exit 99 }
+    return
 }
 
 if (-not $ObservationOnly) {

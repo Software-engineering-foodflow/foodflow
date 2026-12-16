@@ -12,7 +12,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.admission import AdmissionMiddleware
 from app.core.config import REPO_ROOT, get_settings
+from app.core.db import POOL_SIZE
 from app.core.enums import ErrorCode
 from app.core.errors import (
     ERROR_RESPONSES,
@@ -149,6 +151,7 @@ def create_app(
     _install_exception_handlers(app)
 
     # /api/v1 預設需要登入（AD-15）；公開端點要掛在另外明確的公開路由。
+    app.add_middleware(AdmissionMiddleware, limit=POOL_SIZE, prefix=API_PREFIX)
     api_router = APIRouter(
         prefix=API_PREFIX,
         dependencies=[Depends(get_current_employee)],

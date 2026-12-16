@@ -7,7 +7,9 @@ import exec from 'k6/execution';
 const api = __ENV.LOAD_API || 'http://foodflow-load-api:8000/api/v1';
 const mode = __ENV.LOAD_MODE || 'overview';
 const vus = Number(__ENV.LOAD_VUS || 10);
-const duration = __ENV.LOAD_DURATION || '3m';
+const ramp = __ENV.LOAD_RAMP === '1';
+const profile = __ENV.LOAD_PROFILE === '1';
+const duration = ramp ? '4m' : (__ENV.LOAD_DURATION || '3m');
 const thinkTime = Number(__ENV.LOAD_THINK_SECONDS || 1);
 const output = __ENV.LOAD_SUMMARY || 'summary.json';
 const acceptance = __ENV.LOAD_ACCEPTANCE === '1';
@@ -50,6 +52,27 @@ function constantVus(count, fn) {
 }
 
 function scenariosForMode() {
+  if (profile) {
+    if (mode !== 'mixed' || ramp || acceptance || !Number.isInteger(vus) || vus < 5 || vus % 5) {
+      throw new Error('Profile requires mixed mode, non-acceptance, no ramp and multiples of 5 VUs');
+    }
+    if (!['3m', '5m'].includes(duration)) throw new Error('Profile requires 3m or 5m');
+    const scenario = (exec, target) => ({
+      executor: 'ramping-vus', exec, startVUs: 0, gracefulStop: '30s',
+      stages: [{ duration: '30s', target }, { duration: duration === '5m' ? '270s' : '150s', target }],
+    });
+    return { query: scenario('query', vus * 4 / 5), writer: scenario('write', vus / 5) };
+  }
+  if (ramp) {
+    if (mode !== 'mixed' || acceptance) throw new Error('Ramp requires non-acceptance mixed mode');
+    const scenario = (exec, step) => ({
+      executor: 'ramping-vus', exec, startVUs: 0, gracefulStop: '30s',
+      stages: Array.from({ length: 8 }, (_, i) => (i + 1) * step).flatMap(target => [
+        { duration: '10s', target }, { duration: '20s', target },
+      ]),
+    });
+    return { query: scenario('query', 40), writer: scenario('write', 10) };
+  }
   switch (mode) {
     case 'overview':
     case 'history':
@@ -296,7 +319,8 @@ export function handleSummary(data) {
   const { metrics } = data;
   const { load_requests, load_failed, load_duration, query_duration, issue_5xx, waste_5xx } = metrics;
   if (!load_requests) throw new Error('No measured requests');
-  const summary = { mode, duration, thinkTime, acceptance, ...data };
+  const summary = { mode, duration, thinkTime, acceptance, ...(ramp ? { ramp } : {}),
+    ...(profile ? { profile, targetVUs: vus } : {}), ...data };
   const display = {
     mode,
     requests: load_requests.values.count,

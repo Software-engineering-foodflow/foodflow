@@ -3,10 +3,10 @@
 from datetime import date, datetime
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session
 
 from app.core.db import for_update
-from app.db.models import AlertSetting, InventoryBatch
+from app.db.models import AlertSetting, Ingredient, InventoryBatch, StorageLocation
 from app.db.queries.stock_levels import stock_level_stmt
 from app.modules.alerts.repository import (
     AlertRepository,
@@ -26,28 +26,24 @@ class SqlAlchemyAlertRepository(AlertRepository):
 
     def batches(self, location_id: int | None) -> list[BatchSnapshot]:
         stmt = (
-            select(InventoryBatch)
-            .where(InventoryBatch.remaining_quantity > 0)
-            .options(
-                joinedload(InventoryBatch.ingredient), joinedload(InventoryBatch.current_location)
+            select(
+                InventoryBatch.id,
+                InventoryBatch.batch_number,
+                InventoryBatch.ingredient_id,
+                Ingredient.name,
+                Ingredient.unit,
+                InventoryBatch.current_location_id,
+                StorageLocation.name,
+                InventoryBatch.remaining_quantity,
+                InventoryBatch.expiry_date,
             )
+            .join(InventoryBatch.ingredient)
+            .join(InventoryBatch.current_location)
+            .where(InventoryBatch.remaining_quantity > 0)
         )
         if location_id is not None:
             stmt = stmt.where(InventoryBatch.current_location_id == location_id)
-        return [
-            BatchSnapshot(
-                row.id,
-                row.batch_number,
-                row.ingredient_id,
-                row.ingredient.name,
-                row.ingredient.unit,
-                row.current_location_id,
-                row.current_location.name,
-                row.remaining_quantity,
-                row.expiry_date,
-            )
-            for row in self._session.scalars(stmt)
-        ]
+        return [BatchSnapshot(*row) for row in self._session.execute(stmt)]
 
     def stocks(self, today: date, location_id: int | None) -> list[StockSnapshot]:
         return [

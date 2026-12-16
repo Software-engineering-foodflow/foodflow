@@ -61,13 +61,21 @@ def test_only_stock_ledger_assigns_protected_batch_fields() -> None:
     assert violations == []
 
 
-def test_no_async_def_in_app() -> None:
-    """AD-6、T8。"""
+def test_only_asgi_admission_can_await() -> None:
+    """AD-6、T8：只有 ASGI 入口可等待名額，路由及依賴仍須同步。"""
+    admission = APP_ROOT / "core" / "admission.py"
     violations = [
         _location(path, node)
         for path in _source_files(APP_ROOT)
         for node in _nodes(path)
         if isinstance(node, ast.AsyncFunctionDef | ast.AsyncFor | ast.AsyncWith)
+        if not (
+            path == admission
+            and (
+                (isinstance(node, ast.AsyncFunctionDef) and node.name == "__call__")
+                or isinstance(node, ast.AsyncWith)
+            )
+        )
     ]
     assert violations == []
 

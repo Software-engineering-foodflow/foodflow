@@ -125,6 +125,7 @@ git diff --exit-code -- src/shared/api/schema.d.ts
 | 庫存核對 | `uv run python -m app.cli verify-stock`，有差異時以非零狀態結束 | `backend/` |
 | 灌示範資料 | `uv run python -m app.cli seed-demo`，說明見下方 | `backend/` |
 | Demo（單一 port） | 先在 `frontend/` 執行 `npm run build`，再於 `backend/` 執行 `uv run uvicorn app.main:create_app --factory --host 0.0.0.0`，打開 http://localhost:8000 （區網裝置改用本機 IP） | |
+| 100 人容量測試 | `uv run uvicorn app.main:create_app --factory --host 0.0.0.0 --workers 4`，使用獨立壓測庫。[環境與重跑步驟](scripts/load-test/README.md#100-人容量目標) | `backend/` |
 | 固定時間測跨日 | `.env` 設 `APP_FIXED_NOW=2026-11-18T09:00:00+08:00`（`APP_ENV=production` 時無效） | |
 | 備份資料庫 | `scripts/backup.sh`，產物在 `backups/`，說明見下方 | repo 根目錄（Git Bash） |
 | 還原資料庫 | 先停後端，`scripts/restore.sh backups/<檔名>.dump`，說明見下方 | repo 根目錄（Git Bash） |
