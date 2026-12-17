@@ -43,3 +43,4 @@
 | 2026-12-06 00:34 | 謝文佳 | feat/ops-nfr07-load-test | NFR-07 測資、k6 壓測與 F 報告 | 3 | [20261206-user-nfr07](20261206-user-nfr07/) |
 | 2026-12-08 | ChiaJungTien | fix/d1-waste-e2e-test-evidence | D-1 報廢修正、E2E／IT 錄影及 PR #53 CI 修正 | 摘要 | [20261208-chiajungtien-d1-waste-e2e](20261208-chiajungtien-d1-waste-e2e/) |
 | 2026-12-17 | 謝文佳 | fix/nfr07-capacity-report | NFR-07 並行控制、全級距壓測與 F 報告 | 摘要 | [20261217-user-nfr07-capacity](20261217-user-nfr07-capacity/) |
+| 2026-12-17 | 謝文佳 | docs/nfr07-recheck | NFR-07 高負載複測與報告更新 | 摘要 | [20261217-user-nfr07-recheck](20261217-user-nfr07-recheck/) |
