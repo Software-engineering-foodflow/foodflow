@@ -12,7 +12,7 @@
 - AI 工具／BMad 技能：Codex；bmad-review（文件審查）
 - Prompt 重點：完成田珈榕分工的 E2E 整合測試與 Demo 資料；使用專用 `_test` PostgreSQL，固定日期並保留 D-1 報廢限制。
 - AI 產出摘要：新增 Playwright 測試、執行 runner、設定檔、資料庫守門測試與 demo seed；補上 alerts integration 測試。E2E 執行結果為 6 個通過、1 個 D-1 個案跳過。
-- 人工判斷與修正：使用者確認 Ken 是黃予岑，並指定執行田珈榕的任務；要求保存既有修改、基於最新 `main` 建分支並推送。使用者保留 D-1 阻擋狀態（待本人核對）。
+- 人工判斷與修正：使用者確認 Ken 是黃予岑，並指定執行田珈榕的任務；要求保存既有修改、基於最新 `main` 建分支並推送。使用者保留 D-1 阻擋狀態。
 - 採用程度：直接採用
 - 截圖／檔案：`docs/ai-evidence/20261202-chiajungtien-01a23569/turn-04.png`、`turn-08.png`、`turn-15.png`、`transcript.md`
 - 對應文件章節：F 文件參章 E2E 測試計畫；`frontend/e2e/`
@@ -27,7 +27,7 @@
 - AI 工具／BMad 技能：Codex；bmad-review
 - Prompt 重點：參照既有測試個案格式完成進貨與庫存章節；檢查整合測試與 E2E 文件是否仍需修改，依實際執行結果更新。
 - AI 產出摘要：更新 `1-1-3-receipt-inventory.md`、`2-integration.md`、`3-e2e.md`，新增 `demo-script.md` 與整合 E2E 規格文件。
-- 人工判斷與修正：使用者要求更新文件，並指定將這次新增及修改的內容放到新分支推送至 GitHub；執行結果須區分已通過項目、D-1 跳過項目及尚未執行的 pytest 整合測試（待本人核對）。
+- 人工判斷與修正：使用者要求更新文件，並指定將這次新增及修改的內容放到新分支推送至 GitHub；執行結果須區分已通過項目、D-1 跳過項目及尚未執行的 pytest 整合測試。
 - 採用程度：直接採用
 - 截圖／檔案：`docs/ai-evidence/20261202-chiajungtien-01a23569/turn-09.png`、`turn-14.png`、`turn-15.png`、`transcript.md`
 - 對應文件章節：F 文件壹（一）、貳、參；Demo 腳本

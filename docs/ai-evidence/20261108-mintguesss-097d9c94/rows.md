@@ -12,11 +12,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-ux
 - Prompt 重點：依基準頁整理色彩 token（含效期狀態色）、字級、間距、圓角陰影、圖示風格，以及頁首/工具列/表格/卡片/表單/標籤/空狀態等元件樣式，情境為平板觸控＋桌機＋手機，按鈕 44px
 - AI 產出摘要：docs/design/DESIGN.md：含 Mantine 9 主題 token、八大元件規範；將基準頁多處未達 WCAG AA 對比的顏色加深（如今日到期字色、次要文字、表頭、按鈕漸層）；標註多處 [ASSUMPTION] 待確認
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：指定以自己選定的 storage-demo.html 為視覺基準，並列出要涵蓋的 token、元件與使用情境（1024×768 觸控、按鈕 44px、狀態同時用文字與顏色）；產出後沒有要求修改，直接作為後續全站設計系統的依據。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-01.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-02.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：C（UI 設計規範）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 2
 
@@ -31,7 +31,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-04.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-05.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 3
 
@@ -42,11 +42,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build 審查子代理人
 - Prompt 重點：（流程自動觸發，無額外使用者指示；延續前一任務的審查步驟）
 - AI 產出摘要：Review Triage Log 24 列寫入 spec；10 項修正（含按鈕 hover、錯誤欄位光暈誤判等查證）、3 項記入 deferred-work.md；最終 179 個測試、lint、typecheck、build 全過，commit a32361b
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：審查意見由 AI 分類並修正，過程中沒有逐條介入；後來實際看畫面，發現跟基準頁差太多，才另外提出改版。
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-05.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-06.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-07.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 4
 
@@ -61,7 +61,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-08.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 5
 
@@ -76,7 +76,7 @@
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-09.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 6
 
@@ -91,7 +91,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-10.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-11.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-12.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-13.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-14.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-15.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 7
 
@@ -106,7 +106,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-16.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-17.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：C（UI 設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 8
 
@@ -117,11 +117,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build subagent
 - Prompt 重點：承接前一任務的改版 spec，待另一並行工作（FEFO）完成後接續實作
 - AI 產出摘要：後端 376 測試、ruff 通過；前端 188 測試、lint/typecheck/build 通過；1024/1366 截圖比對基準頁；完成後發起三層審查
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：看過系統後指出畫面跟 storage-demo.html 差太多、主頁背景太綠，決定前後端一起改；實作過程沒有介入，完成後開伺服器自己看過，再提出後面幾輪修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-17.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 9
 
@@ -132,11 +132,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build 審查子代理人
 - Prompt 重點：（流程自動觸發，延續前一任務的審查步驟）
 - AI 產出摘要：修正重點：庫存異動後位置清單/摘要未更新、手機版位置說明遺失、換位置回應型別錯誤、今日到期計數缺測試、停用列區分變弱；最終後端 376 測試、前端 188 測試全過，commit a29dfae
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：審查意見由 AI 分類並修正，沒有逐條介入；要求先併入 main、自己檢查過才能推上去。
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-17.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-21.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-22.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 10
 
@@ -151,7 +151,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-25.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 11
 
@@ -166,7 +166,7 @@
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-26.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-27.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 12
 
@@ -181,7 +181,7 @@
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-29.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-30.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-31.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：C（UI 設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 13
 
@@ -192,11 +192,11 @@
 - AI 工具／BMad 技能：Claude Code + ship skill
 - Prompt 重點：把縮小側邊欄的按鈕改簡單並改小一點，然後直接推上去開 PR
 - AI 產出摘要：圖示改為雙箭頭、按鈕視覺縮至 30px 但保留 44px 隱形可點範圍；DESIGN.md 同步記錄此做法；217 測試與 lint/typecheck/build 全過；開出 PR #20
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：覺得收合側欄的按鈕太複雜也太大，要求改簡單、改小，改完直接開 PR。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-32.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 14
 
@@ -211,7 +211,7 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-33.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 15
 
@@ -226,7 +226,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-34.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：D（元件實作）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 16
 
@@ -241,7 +241,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-35.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 17
 
@@ -252,8 +252,8 @@
 - AI 工具／BMad 技能：Claude Code + uvicorn
 - Prompt 重點：（背景任務通知觸發，非使用者主動提問）
 - AI 產出摘要：查看背景任務紀錄確認無錯誤訊息後重啟伺服器；第二次停止後判斷可能為外部中止（非程式錯誤），建議使用者改用獨立終端機視窗啟動以避免被回收
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：沒有另外要求修改；伺服器只用來讓自己檢視畫面，不影響程式。
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-097d9c94/turn-36.png、docs/ai-evidence/20261108-mintguesss-097d9c94/turn-37.png、docs/ai-evidence/20261108-mintguesss-097d9c94/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認

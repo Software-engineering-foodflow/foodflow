@@ -11,7 +11,7 @@
 - AI 產出摘要：建立 500 項食材、5,000 個批次、20,000 筆種子異動。10 人查詢及查詢＋領用達門檻，完整混合個案的報廢步驟依 D-1 阻擋。100 人為首個越界的已測級距。完成 F 報告、11 份 k6 摘要、庫存核對及 114 項相關整合測試。
 - 人工判斷與修正：要求先對照專案壓測規定與老師的 F 範本，確認應補的報告欄位、API 情境與判讀方式後，同意依修訂方向實作。
 - 採用程度：直接採用
-- 截圖／檔案：docs/ai-evidence/20261206-user-nfr07/transcript.md、docs/f-test-report/4-stress.md、docs/f-test-report/evidence/nfr07-20261206/python-post-review.txt
+- 截圖／檔案：docs/ai-evidence/20261206-user-nfr07/transcript.md、docs/project-docs/f-test-report/4-stress.md、docs/project-docs/f-test-report/evidence/nfr07-20261206/python-post-review.txt
 - 對應文件章節：F 肆、壓力測試（NFR-07）
 - 狀態：已確認
 

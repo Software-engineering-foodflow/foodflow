@@ -72,7 +72,7 @@
 - AI 工具／BMad 技能：Codex／ship
 - Prompt 重點：取得遠端 main；透過 $ship 整理目前分支工作並執行必要檢查。
 - AI 產出摘要：本機 main 快轉至 09dd7d9，工作區仍在 feat/goods-receipt，未合併 main。前端 lint、169 項測試與 build 通過；後端 Ruff 通過，整合測試連線 foodflow_test 逾時。依 ship 規則停止，未 commit、push 或開 PR。
-- 人工判斷與修正：使用者要求拉取最新 main 並呼叫 $ship；測試失敗後未要求略過檢查。其餘人工判斷待本人補充。
+- 人工判斷與修正：使用者要求拉取最新 main 並呼叫 $ship；測試失敗後未要求略過檢查。
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/turn-14.png、docs/ai-evidence/20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/turn-15.png、docs/ai-evidence/20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/transcript.md
 - 對應文件章節：F（測試與發布前檢查）、G（管理紀錄）
@@ -87,7 +87,7 @@
 - AI 工具／BMad 技能：Codex／bmad-agent-analyst
 - Prompt 重點：根據 GitHub 文件、G2 B 文件範例、分工 PDF 與 SRS 生成 FoodFlow 泳道圖，保持文件一致並參考謝文佳的負責範圍。
 - AI 產出摘要：以員工／系統／資料庫三泳道產生 UC-06 確認入庫及 UC-11 FEFO 領用，各有 PUML／PNG／SVG，另附 docs/b-swimlane-diagrams.md 的步驟與例外對照；涵蓋驗證、非 FEFO 原因、交易回滾、重送與回應中斷。沿用 GitHub 首版邊界，不加入舊 PDF 的每日排程角色。
-- 人工判斷與修正：使用者指定以既有文件為準，並提供範例及分工資料。尚未在對話中確認最終兩張泳道圖；人工審閱與採用判斷待本人補充。
+- 人工判斷與修正：使用者指定以既有文件為準，並提供範例及分工資料。尚未在對話中確認最終兩張泳道圖。
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/turn-18.png、docs/ai-evidence/20261109-chiajungtien-b-diagrams-swimlanes-01a1ac49/transcript.md
 - 對應文件章節：B（泳道圖）、G（AI 使用紀錄）

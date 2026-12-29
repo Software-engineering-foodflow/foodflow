@@ -29,7 +29,7 @@ const OTHER_FEATURE_API_PATTERN = {
 
 // DESIGN.md：顏色只從主題取（Mantine 色票名稱或 --ff-* CSS 變數），hex 只能寫在 src/app/theme.ts 與 src/app/*.css。
 const COLOR_MESSAGE =
-  "顏色只能從主題取：請用 Mantine 色票名稱（例如 forest.8、expired.8）或 --ff-* CSS 變數，見 docs/design/DESIGN.md 與 src/app/theme.ts";
+  "顏色只能從主題取：請用 Mantine 色票名稱（例如 forest.8、expired.8）或 --ff-* CSS 變數，見 docs/project-docs/design/DESIGN.md 與 src/app/theme.ts";
 // 「#1」這類序號不會被擋：hex 至少 3 碼。
 const HEX_COLOR = String.raw`/#[0-9a-fA-F]{3,8}\b/`;
 const FUNCTION_COLOR = String.raw`/(rgba?|hsla?)\(/i`;

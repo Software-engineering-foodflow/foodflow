@@ -56,7 +56,7 @@ $env:LOAD_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $loadAdminSec
 ## 執行並保存證據
 
 ```powershell
-./scripts/load-test/run.ps1 -OutputDirectory docs/f-test-report/evidence/nfr07-your-run
+./scripts/load-test/run.ps1 -OutputDirectory docs/project-docs/f-test-report/evidence/nfr07-your-run
 ```
 
 執行器先跑 2 VU、15 秒 smoke，再依序執行 10 VU 驗收、50／100／200 VU 階梯測試和帳號修改觀察。各正式情境 3 分鐘，每個 VU 一次送出一筆請求，回應後等 1 秒。若只跑 smoke，加 `-SmokeOnly` 並指定獨立輸出目錄。若只補做帳號修改觀察，加 `-ObservationOnly`。一輪連續共約 28 分鐘，另有容器啟動和帳號準備時間。
@@ -75,7 +75,7 @@ D-1 修正後，混合情境與階梯維持 80% 查詢、20% 寫入，每個寫�
 
 ```powershell
 docker run -d --name foodflow-load-api @loadContainerArgs $loadImage /venv/bin/uvicorn app.main:create_app --factory --host 0.0.0.0 --workers 4
-./scripts/load-test/run.ps1 -CapacityOnly -OutputDirectory docs/f-test-report/evidence/nfr07-your-capacity-run
+./scripts/load-test/run.ps1 -CapacityOnly -OutputDirectory docs/project-docs/f-test-report/evidence/nfr07-your-capacity-run
 ```
 
 每個程序在 ASGI 入口允許 5 個 API 請求同時處理，其他請求先排隊。四個程序各自建立連線池，常駐容量合計 20，需保留健康檢查與其他服務的連線餘裕。請一併記錄 CPU、記憶體、程序數及資料庫版本。
@@ -87,7 +87,7 @@ docker run -d --name foodflow-load-api @loadContainerArgs $loadImage /venv/bin/u
 使用相同的四程序設定，從新的演練庫啟動，改用下列指令。先跑 smoke，再依序執行 50、75、100、150、200 VU，每級 3 分鐘。每級獨立啟動 k6，沿用 API 與資料庫，場間核對庫存。150、200 VU 用來觀察超過目標後的表現。執行器會對所有級距套用同一門檻，若回傳 99，請查看哪個級距未達標。
 
 ```powershell
-./scripts/load-test/run.ps1 -AscendingOnly -OutputDirectory docs/f-test-report/evidence/nfr07-your-ascending-run
+./scripts/load-test/run.ps1 -AscendingOnly -OutputDirectory docs/project-docs/f-test-report/evidence/nfr07-your-ascending-run
 ```
 
 以 `load_requests.values.rate` 和 `query_duration.values["p(95)"]` 分別檢查吞吐量及查詢延遲。相鄰級距的人數差不同，計算每增加 25 VU 的變化量時，將兩級測值之差乘以 25 再除以人數差。若變化量接近固定，才支持線性關係。
@@ -115,7 +115,7 @@ foreach ($level in '10','50','75','100','150','200','250','300','325','350','400
 }
 ```
 
-各場獨立彙整，以 `vus` 首次達到目標人數的秒數回推 30 秒為時間原點。取 180 秒，每 3 秒分組；統計方法同下方連續升載圖。沒有完成請求的區間不計回應時間百分位。用全場的 `load_requests`、`load_failed`、`load_duration` 及 `query_duration` 核對 k6 摘要，摘要亦包含收尾請求。各場的時間序列與摘要見[逐場證據](../../docs/f-test-report/evidence/nfr07-20261216-levels)。
+各場獨立彙整，以 `vus` 首次達到目標人數的秒數回推 30 秒為時間原點。取 180 秒，每 3 秒分組；統計方法同下方連續升載圖。沒有完成請求的區間不計回應時間百分位。用全場的 `load_requests`、`load_failed`、`load_duration` 及 `query_duration` 核對 k6 摘要，摘要亦包含收尾請求。各場的時間序列與摘要見[逐場證據](../../docs/project-docs/f-test-report/evidence/nfr07-20261216-levels)。
 
 ### 高負載三次複測
 
@@ -124,7 +124,7 @@ foreach ($level in '10','50','75','100','150','200','250','300','325','350','400
 1. 按 300、325、350、400 VU 的順序各執行三次。使用上節的 k6 指令，另傳 `-e LOAD_DURATION=5m`，保留 `LOAD_PROFILE=1`、`LOAD_MODE=mixed` 與 1 秒操作間隔。每場前 30 秒升至目標，維持 270 秒。
 2. 各場分檔，例如 `mixed-300-r1vu.json` 及 `300-r1.csv.gz`。場後對本場的資料庫執行 `verify-stock` 並記錄退出碼，停止本場 API。每場的執行時間、查詢 P95、總請求數與失敗數須和原始時間序列一致。連續性異常時排除中斷場並記錄原因。
 3. 每場查詢 P95 ≤ 3 秒、整體失敗率 < 1%、領用及報廢各有成功紀錄且皆無 5xx、庫存核對一致才達標。三場達標為通過，部分達標為臨界，零場達標為不通過。僅在 350 人三場全通過且 400 人三場全未通過時加測 375 人三場。
-4. 每級的 P95、RPS 和平均回應時間以各場數值取算術平均，另外保留個別結果和範圍。取查詢 P95 居中的一場繪圖，每 3 秒一點，共 100 點。各場原始摘要、三秒彙整及庫存核對見[後段證據](../../docs/f-test-report/evidence/nfr07-20261216-high)。
+4. 每級的 P95、RPS 和平均回應時間以各場數值取算術平均，另外保留個別結果和範圍。取查詢 P95 居中的一場繪圖，每 3 秒一點，共 100 點。各場原始摘要、三秒彙整及庫存核對見[後段證據](../../docs/project-docs/f-test-report/evidence/nfr07-20261216-high)。
 
 ### 連續升載圖表
 
@@ -166,7 +166,7 @@ for attempt in range(15):
         time.sleep(1)
 '@ | docker exec -i foodflow-load-api /venv/bin/python -
 if ($LASTEXITCODE -ne 0) { throw 'Health check failed.' }
-./scripts/load-test/run.ps1 -OutputDirectory docs/f-test-report/evidence/nfr07-your-run/observation -ObservationOnly
+./scripts/load-test/run.ps1 -OutputDirectory docs/project-docs/f-test-report/evidence/nfr07-your-run/observation -ObservationOnly
 ```
 
 ## 重跑造資料整合測試

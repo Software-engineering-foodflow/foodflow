@@ -14,6 +14,6 @@
 - AI 產出摘要：`docs/f-test-report/`：README（分工、截止日、寫法、交件方式）、各模組個案檔（已列好編號、需求與對應測試函式）；完成儲存位置與領用 15 個、預警 16 個個案，以及自動化測試章節與單元測試開頭
 - 人工判斷與修正：確定期末分工（黃予岑 E 主編與單元測試彙整、自動化測試、備份還原；田珈榕整合與 E2E；謝文佳壓力測試；郭明儒 F、G），預警模組改由黃予岑撰寫以平衡工作量；以 Claude Code 審查後修正 7 處（verify-stock 實際只有 4 個測試檔呼叫、TC-FR11-01 缺少重置資料、TC-FR05-04 與 TC-FR05-05 前置條件不完整、前端測試檔數、int/ 目錄縮寫說明、進度檔個案數）；第二輪審查再修 6 處（演練環境補 `DATABASE_URL`、`ops` marker 不進 CI、D-1 暫緩清單補 TC-FR12-03 等、前端測試數改為實測 22 檔 341 個、整合測試排程、Ken 統一為黃予岑）
 - 採用程度：小幅修改
-- 截圖／檔案：docs/f-test-report/README.md、docs/f-test-report/1-1-2-storage-issue.md、docs/f-test-report/1-1-4-alerts.md、docs/ai-evidence/20261123-mintguesss-7d7ecf31/transcript.md（Claude Code 部分；session 以 /clear 結束後自動更新）
+- 截圖／檔案：docs/project-docs/f-test-report/README.md、docs/project-docs/f-test-report/1-1-2-storage-issue.md、docs/project-docs/f-test-report/1-1-4-alerts.md、docs/ai-evidence/20261123-mintguesss-7d7ecf31/transcript.md（Claude Code 部分；session 以 /clear 結束後自動更新）
 - 對應文件章節：E 測試計畫、F 專案測試報告
 - 狀態：已確認

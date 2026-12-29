@@ -53,14 +53,14 @@ AI 只寫得出對話裡看得到的事。每次 commit 前，打開自己新產
 ```powershell
 node scripts/ai-evidence/capture.mjs --all          # commit 前執行：起草紀錄列、補抓漏掉的對話（已處理過的會略過）
 node scripts/ai-evidence/capture.mjs --all --force  # 全部重產（已確認的 rows.md 不會被覆寫）
-node scripts/ai-evidence/build-log.mjs              # 彙整全組紀錄成 docs/G-AI使用紀錄.xlsx
+node scripts/ai-evidence/build-log.mjs              # 彙整全組紀錄成 docs/G-AI使用紀錄-軟工期末.xlsx
 ```
 
 `--png-all` 每一輪都產圖；`--no-rows` 不起草紀錄列；`--no-png` 不產圖。
 
 ## 彙整成 Excel
 
-`build-log.mjs` 會把所有 `rows.md` 加上早期手寫的 `docs/ai-log.md`，整理成 `docs/G-AI使用紀錄.xlsx`：
+`build-log.mjs` 會把所有 `rows.md` 加上早期手寫的 `docs/ai-evidence/ai-log.md`，整理成 `docs/G-AI使用紀錄-軟工期末.xlsx`：
 
 - **紀錄表**：軟工活動、採用程度、成員、狀態有下拉選單；還沒確認的列是黃底；「截圖預覽」欄嵌入第一張對話圖的縮圖，點連結開原圖
 - **統計**：各軟工活動 × 採用程度的次數、每位成員的紀錄數，報告可直接引用

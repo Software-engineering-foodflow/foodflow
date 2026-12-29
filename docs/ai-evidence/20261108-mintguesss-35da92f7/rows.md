@@ -16,7 +16,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：A 專案管理
-- 狀態：待確認
+- 狀態：已確認
 
 ## 2
 
@@ -31,7 +31,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：C（軟體設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 3
 
@@ -42,11 +42,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：依核准的 spec 實作 FEFO 建議、鎖批次扣庫存、非FEFO原因驗證等後端邏輯。
 - AI 產出摘要：新增 app/modules/issue/ 下 strategies、repository、service、schemas、router 等檔案，並串接三條 API。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：先核准規格才開始實作；實作過程沒有介入，完成後開系統自己操作測試，再提出後面幾輪修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 4
 
@@ -57,11 +57,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：（為實作過程中自行跑測試時發現的錯誤，非使用者另外提出）
 - AI 產出摘要：將 BatchCandidate(remaining_quantity=...) 改為位置參數建構，通過 AD-5 架構測試。
-- 人工判斷與修正：（待本人補充，為 AI 自行發現並修正，非使用者指出）
+- 人工判斷與修正：這項誤判是 AI 自己發現並修正，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 5
 
@@ -72,11 +72,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：為新增的排隊策略與服務邏輯補上單元測試。
 - AI 產出摘要：新增 test_fefo_strategy.py、test_manual_strategy.py、test_issue_service.py，共169個單元測試全數通過。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試內容沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 6
 
@@ -87,11 +87,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：依 Story 2.2 既有併發測試寫法，補上 issue 模組的整合測試。
 - AI 產出摘要：新增 test_issues.py，修正等待鎖偵測條件（改偵測「被任一連線擋住」），整合測試13個通過，後端共412個測試全過。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：等待鎖的誤判是 AI 自己發現並修正，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 7
 
@@ -102,11 +102,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：依 spec 與既有頁面樣式慣例（StorageLocationsPage）開發領用頁 UI 與資料串接。
 - AI 產出摘要：新增 features/issue/api.ts、hooks.ts、pages/IssuesPage.tsx，修正表格巢狀 tbody 及重新取得建議未清除舊結果的問題。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：實際操作後認為領用結果只顯示在最上面不夠、食材選單太簡陋、單位不符合中小餐廳習慣，要求重新評估。
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 8
 
@@ -117,11 +117,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：為新頁面補齊前端測試，涵蓋建議、確認領用、錯誤顯示等情境。
 - AI 產出摘要：新增 IssuesPage.test.tsx，修正 Select 元件 role 應為 combobox 及表格存在的判斷依據，前端185個測試與lint/typecheck/build全過。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試內容沒有提出修改；後來手動操作發現選單問題，這份測試當時沒有測到。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 9
 
@@ -132,11 +132,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build（三個並行 review subagent）
 - Prompt 重點：依 bmad-build step-04，對完整 diff 同時進行三種角度的程式碼審查。
 - AI 產出摘要：修正「重按取得建議表格變空白」「送出後未取消重新檢查」「改回FEFO後隱藏原因仍送出」「錯誤未逐列清除」等4個前端bug，並補對應測試；後端422個、前端190個測試全過。
-- 人工判斷與修正：（待本人補充，約30項發現與取捨由 AI 自行核實判定，對話中未見使用者直接介入）
+- 人工判斷與修正：審查發現的取捨由 AI 判定，本人沒有逐條介入，改以自己開系統操作來驗收。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-02.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 10
 
@@ -147,11 +147,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：依 step-05 彙整審查結果與最終驗證數據，完成 spec 文件收尾。
 - AI 產出摘要：更新 spec-5-1-5-3-fefo-issue.md 的 Review Triage Log 與 status（in-review→done），列出1024×768/1366×768版面待人工確認事項。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：文件整理沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-01.png、docs/ai-evidence/20261108-mintguesss-35da92f7/turn-03.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：C（軟體設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 11
 
@@ -162,11 +162,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-walkthrough
 - Prompt 重點：執行 bmad-walkthrough，請 AI 整理並說明本次變更的意圖、位置與規模。
 - AI 產出摘要：產出 walkthrough 說明（25個檔案變更、2個模組、約1,200行邏輯），列出已定案的分支與story合併決策供回顧。
-- 人工判斷與修正：（待本人補充，使用者僅接收說明，對話中未表達意見）
+- 人工判斷與修正：用來了解這次改了什麼，看完後沒有直接接受，要求開啟系統自己測試。
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-04.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：C（軟體設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 12
 
@@ -177,11 +177,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：使用者要求「開啟系統讓我測試」，請 AI 啟動服務並說明操作方式。
 - AI 產出摘要：執行 alembic upgrade head，以 PowerShell 啟動前後端服務，提供 /issues/new 測試流程及還原資料的方式（seed-demo --reset）。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：要求開啟系統讓自己測試，並依實際操作結果提出下一輪修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-05.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 13
 
@@ -196,7 +196,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：B 需求分析
-- 狀態：待確認
+- 狀態：已確認
 
 ## 14
 
@@ -207,11 +207,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：依上述決策，於領用頁加入最近領用紀錄區塊與分類篩選選單。
 - AI 產出摘要：後端新增食材分類/效期狀態/低庫存欄位與領用紀錄分組查詢；前端新增 IngredientPicker.tsx、RecentIssues.tsx 並串接頁面。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：這一輪的方向來自本人試用後的意見：要留領用紀錄、食材多要能分類選、單位要合理；做完再試，又指出雞蛋不該有小數、小數點容易誤看、欄位沒對齊。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 15
 
@@ -222,11 +222,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：為新增的分類/紀錄功能補測試覆蓋率。
 - AI 產出摘要：後端新增測試驗證選項帶分類/狀態/低庫存資訊，後端424個、前端194個測試全過，含lint/typecheck/build。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試內容沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 16
 
@@ -237,11 +237,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：（AI自行發現API行為異常並排查，過程未見使用者介入）
 - AI 產出摘要：確認 uvicorn --reload 只在首次修改 repository.py 時觸發，之後改 router 未重新載入；重啟後端服務解決。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：問題由 AI 自己發現並排除，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-06.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 17
 
@@ -252,11 +252,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：使用者指出雞蛋等計數單位不應有小數、小數顯示易誤看、需要對齊，且填錯領用無法更正。
 - AI 產出摘要：AI 說明架構 AD-5「異動只能新增」限制，提出以「沖銷」反向紀錄更正，並就整數單位限制提出三個選項，記錄使用者選擇結果。
-- 人工判斷與修正：使用者對「沖銷領用」選擇 AI 建議選項；但對「雞蛋整數限制」選擇「只改顯示不擋輸入」而非 AI 建議的「後端共用規則擋小數」（註：後續 AI 實作仍加入後端驗證規則，與此選擇是否一致待本人確認）。
+- 人工判斷與修正：指出紀錄填錯無法更正，並提出修改、刪除也應留下紀錄，因此決定做「沖銷領用」；雞蛋整數限制沒有採用 AI 建議的後端擋輸入，選擇只改顯示。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：B 需求分析
-- 狀態：待確認
+- 狀態：已確認
 
 ## 18
 
@@ -267,11 +267,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：依決策實作沖銷領用與單位限制，並改善小數顯示易誤看的問題。
 - AI 產出摘要：新增 units.py 共用整數單位驗證規則、沖銷領用 API 與前端「沖銷」按鈕流程，新增 Quantity.tsx 統一數量顯示格式（去除多餘0、淡化小數部分）。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：沖銷功能是依本人提出的「填錯要能更正、而且要留紀錄」而做；做完再試，要求拿掉「不會有非 FEFO 情況」的文字。
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 19
 
@@ -282,11 +282,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：為新功能（沖銷、整數單位驗證、數量顯示）補測試。
 - AI 產出摘要：後端新增沖銷與整數單位測試，445個測試通過；修正前端因顯示格式變動產生的測試失敗，並排查jsdom下Textarea autosize相容性問題，205個測試通過。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試內容沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 20
 
@@ -297,11 +297,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：（AI自行發現沖銷API異常並排查，過程未見使用者介入）
 - AI 產出摘要：確認熱重載未生效，重新啟動後端服務後確認沖銷路由可正常回應。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：問題由 AI 自己發現並排除，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-07.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 21
 
@@ -316,7 +316,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：B 需求分析
-- 狀態：待確認
+- 狀態：已確認
 
 ## 22
 
@@ -327,11 +327,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：參考儲存位置頁的動畫寫法為領用頁加上動畫；調整示範資料使多種食材有兩個以上可用批次。
 - AI 產出摘要：修改 app/cli.py 示範資料種子，新增 issue.module.css、motion.ts，調整 IngredientPicker 分類點擊邏輯（第一版嘗試以阻止失焦維持清單開啟），重灌後五種食材各有兩批次。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：要求補資料讓非 FEFO 情況測得到、切換分類時選單不要關閉、互動要有動畫；做完再試，指出選單還是會關閉，這部分沒有通過，要求重做。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 23
 
@@ -342,11 +342,11 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：為選單分類保持開啟與單批次時不顯示提示的行為補測試。
 - AI 產出摘要：新增/修改22項測試全數通過，後端446個、前端207個測試與lint/typecheck/build全過。
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試雖然通過，但實際操作選單仍會關閉，因此沒有以測試結果為準，要求再查原因。
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-08.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：E（測試計畫）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 24
 
@@ -361,7 +361,7 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 25
 
@@ -376,7 +376,7 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-09.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 26
 
@@ -391,7 +391,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-10.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 27
 
@@ -402,8 +402,8 @@
 - AI 工具／BMad 技能：Claude Code＋ship skill
 - Prompt 重點：使用者輸入 /ship，請 AI 完成送出流程。
 - AI 產出摘要：確認分支與未commit變更、執行全專案測試（後端446個、前端208個）後，以使用者帳號commit並push，開立PR #19，並產出AI使用紀錄草稿 docs/ai-evidence/20261108-mintguesss-35da92f7/rows.md 待使用者補充確認。
-- 人工判斷與修正：（待本人補充，/ship 由使用者觸發指令，過程未見其他明確人工修正）
+- 人工判斷與修正：自己測過、選單問題修好後，才下指令提交並開 PR。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261108-mintguesss-35da92f7/turn-11.png、docs/ai-evidence/20261108-mintguesss-35da92f7/transcript.md
 - 對應文件章節：A 專案管理
-- 狀態：待確認
+- 狀態：已確認

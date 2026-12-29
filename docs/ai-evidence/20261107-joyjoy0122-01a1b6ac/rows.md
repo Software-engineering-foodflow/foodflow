@@ -11,11 +11,11 @@
 - AI 工具／BMad 技能：Codex／bmad-agent-analyst（Mary）
 - Prompt 重點：依 FoodFlow 現有 SRS 與分工要求產生內容，G2 範例僅參考架構；使用 SRS 名詞，不納入首版以外功能。
 - AI 產出摘要：三份 B 文件中的系統定位與邊界、八大功能模組及 26 項細功能，並對應 FR-01～FR-18。
-- 人工判斷與修正：使用者要求以 repo 文件為主要依據，指定在 docs 建立文件，並再次強調首版範圍與 SRS 用語；其餘待本人補充。
-- 採用程度：
+- 人工判斷與修正：要求以 repo 文件為主、範例只參考架構，並指定 use case 名稱用 SRS 的名詞、不能出現首版沒做的功能；系統概述內容認可，但要求改成 docs 底下獨立的 b- 文件。
+- 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-07.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-10.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-11.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/transcript.md
 - 對應文件章節：docs/b-system-overview.md；docs/b-functional-requirements.md
-- 狀態：待確認
+- 狀態：已確認
 
 ## 紀錄 2
 
@@ -30,7 +30,7 @@
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-17.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-18.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-22.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/transcript.md
 - 對應文件章節：docs/b-system-analysis.md／一、使用案例圖；docs/diagrams/b-use-case-no-generalization.drawio
-- 狀態：待確認
+- 狀態：已確認
 
 ## 紀錄 3
 
@@ -41,11 +41,11 @@
 - AI 工具／BMad 技能：Codex／bmad-agent-analyst（Mary）
 - Prompt 重點：區分使用案例圖、架構圖與流程圖，依分工產生兩個核心使用案例的詳細規格。
 - AI 產出摘要：UC-06 確認入庫與 UC-11 FEFO 領用，包含角色、需求對應、前置條件、觸發事件、主流程、替代流程、例外與後置條件。
-- 人工判斷與修正：使用者確認文件定位後，指定產生兩份詳細規格；規格內容的逐條採用判斷待本人補充。
-- 採用程度：
+- 人工判斷與修正：先問清楚 use case 圖與核心 Use Case 規格說明各該放在文件哪裡，確認後才指定產生兩份詳細規格；之後要求再核對是否符合分工文件與期中報告重點。
+- 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-24.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-25.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/transcript.md
 - 對應文件章節：docs/b-system-analysis.md／二、核心 Use Case 規格說明
-- 狀態：待確認
+- 狀態：已確認
 
 ## 紀錄 4
 
@@ -60,4 +60,4 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-26.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/turn-27.png、docs/ai-evidence/20261107-joyjoy0122-01a1b6ac/transcript.md
 - 對應文件章節：B 文件前半與期中報告分工核對
-- 狀態：待確認
+- 狀態：已確認

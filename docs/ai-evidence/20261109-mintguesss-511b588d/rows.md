@@ -12,11 +12,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-agent-architect
 - Prompt 重點：要求逐項核對C1~C5與現有程式碼是否相符、新增前端架構章節並畫結構圖、補子系統切割、檢查與SRS/架構主幹一致性、status改為final，且不要commit
 - AI 產出摘要：修改c-software-design.md（C1~C5加驗證狀態欄、刪除不存在的C2備份腳本內容、修正第5.6節盤點防護描述等）、新增docs/diagrams/c-frontend-architecture.puml與png、status改為final
-- 人工判斷與修正：使用者明確下達5項具體修正要求，並限定「不要commit」（其餘細節待本人補充）
+- 人工判斷與修正：開出 5 項具體修正要求，並限定不要 commit；對 AI 核對出來的不符項目，先要求說明第 3、4 項的依據，看懂後才決定處理方式。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-02.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：C（軟體設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 2
 
@@ -31,7 +31,7 @@
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-02.png、docs/ai-evidence/20261109-mintguesss-511b588d/turn-03.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：C（架構一致性）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 3
 
@@ -46,7 +46,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-04.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 4
 
@@ -57,11 +57,11 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-agent-architect
 - Prompt 重點：同第4輪「10項全做」指示，涵蓋架構主幹文字修正部分
 - AI 產出摘要：更新ARCHITECTURE-SPINE.md多處敘述，包含前後端檔案命名改為snake_case且同名、AD-7鎖定範圍與key_share說明修正等
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：先要求 AI 詳細說明第 3、4 項，看過依據後才決定 10 項全部修正。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-04.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：C（架構主幹）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 5
 
@@ -76,7 +76,7 @@
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-05.png、docs/ai-evidence/20261109-mintguesss-511b588d/turn-06.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：C（架構主幹／軟體設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 6
 
@@ -91,4 +91,4 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-511b588d/turn-07.png、docs/ai-evidence/20261109-mintguesss-511b588d/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認

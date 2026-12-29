@@ -13,7 +13,7 @@
 - AI 產出摘要：調整報廢 API、服務與資料存取，更新前端報廢流程及測試，並同步資料模型、測試設計與 F 文件。
 - 人工判斷與修正：使用者指定以程式碼為主處理 D-1，文件有需要時一併修正；之後確認 1200ms 慢動作速度並要求完成剩餘錄影與整合測試錄影。
 - 採用程度：直接採用
-- 截圖／檔案：`backend/app/modules/waste/`、`frontend/src/features/waste/`、`docs/f-test-report/`
+- 截圖／檔案：`backend/app/modules/waste/`、`frontend/src/features/waste/`、`docs/project-docs/f-test-report/`
 - 對應文件章節：D-1 報廢流程；F 文件整合與 E2E 測試
 - 狀態：已確認
 
@@ -28,7 +28,7 @@
 - AI 產出摘要：Playwright E2E 7 項通過；IT-01～IT-04 畫面流程通過並錄影；PostgreSQL 後端整合測試 473 passed；更新 `2-integration.md` 與 `3-e2e.md`。
 - 人工判斷與修正：使用者先看過範例並確認 1200ms 速度可接受，指示依此速度完成剩餘影片。測試影片留在本機 `frontend/test-results/`（Git 忽略目錄）。
 - 採用程度：直接採用
-- 截圖／檔案：`frontend/e2e/integration.spec.ts`、`frontend/e2e/integration-workflow.spec.ts`、`docs/f-test-report/2-integration.md`、`docs/f-test-report/3-e2e.md`
+- 截圖／檔案：`frontend/e2e/integration.spec.ts`、`frontend/e2e/integration-workflow.spec.ts`、`docs/project-docs/f-test-report/2-integration.md`、`docs/project-docs/f-test-report/3-e2e.md`
 - 對應文件章節：F 文件貳、參；IT-01～IT-04 與 TC-SM-01～02
 - 狀態：已確認
 

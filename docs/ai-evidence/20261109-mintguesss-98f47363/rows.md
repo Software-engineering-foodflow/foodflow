@@ -16,7 +16,7 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-01.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：C（架構）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 2
 
@@ -31,7 +31,7 @@
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-02.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 3
 
@@ -46,7 +46,7 @@
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-02.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 4
 
@@ -57,11 +57,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build（step-04-review，三個審查 subagent）
 - Prompt 重點：依流程同時派出三個獨立審查 agent 檢查實作，再由主 agent 核實每項發現並分類為要修／駁回／延後
 - AI 產出摘要：共 21 項發現，9 項列入需修正、1 項延後記入 deferred-work.md、11 項駁回，分類理由寫入 spec 的 Review Triage Log
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：審查意見由 AI 逐項核實分類，本人沒有逐條介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-02.png、docs/ai-evidence/20261109-mintguesss-98f47363/turn-03.png、docs/ai-evidence/20261109-mintguesss-98f47363/turn-04.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 5
 
@@ -72,11 +72,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build（重跑 step-03 re-implement subagent）
 - Prompt 重點：將審查認定要修的項目回饋給實作 subagent 重做，並補測新增的版本檢查情境
 - AI 產出摘要：第二版實作通過 AI 自行抽測的三個關鍵情境（schema 版本不符、正常還原、確認後連線複查）
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：修正內容沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-04.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 6
 
@@ -87,11 +87,11 @@
 - AI 工具／BMad 技能：Claude Code + bmad-build（step-04-review r2）
 - Prompt 重點：比照第一輪流程，重新派出三個審查 agent 確認修正是否完整，並核對與第一輪重複的發現
 - AI 產出摘要：新發現中僅 2 項需修正（alembic_version 空表誤擋還原、dump 檔權限未設 600），其餘與第一輪重複或駁回
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：第二輪審查由 AI 執行並分類，本人沒有逐條介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-04.png、docs/ai-evidence/20261109-mintguesss-98f47363/turn-05.png、docs/ai-evidence/20261109-mintguesss-98f47363/turn-06.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：F（測試報告）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 7
 
@@ -102,11 +102,11 @@
 - AI 工具／BMad 技能：Claude Code（SendMessage 回饋給實作 subagent 修正）
 - Prompt 重點：將兩項一行即可修復的問題交回實作 subagent 處理，修好後依 spec 驗證清單重新驗證
 - AI 產出摘要：修正後語法檢查與驗證清單皆通過，spec 狀態標記為 done，sprint 狀態改為 review
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：修正內容沒有提出修改；要求六項收尾事項都處理完才能提交。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-06.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：D（物件設計）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 8
 
@@ -121,7 +121,7 @@
 - 採用程度：小幅修改
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-07.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 9
 
@@ -136,7 +136,7 @@
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-08.png、docs/ai-evidence/20261109-mintguesss-98f47363/turn-09.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認
 
 ## 10
 
@@ -147,8 +147,8 @@
 - AI 工具／BMad 技能：Claude Code（讀取背景任務 log、curl 健康檢查）
 - Prompt 重點：系統通知 8000 後端背景程序失敗，需判斷服務是否真的中斷
 - AI 產出摘要：確認 /health 仍正常，退出的只是外層 uv run 程序而非伺服器本身；404 是因為切回 feat/backup 分支後缺少進貨單相關 API 所致，與 Story 9.1 無關
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：問題由 AI 查明原因，本人沒有介入，也沒有要求修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261109-mintguesss-98f47363/turn-10.png、docs/ai-evidence/20261109-mintguesss-98f47363/transcript.md
 - 對應文件章節：A（專案管理）
-- 狀態：待確認
+- 狀態：已確認

@@ -16,7 +16,7 @@
 - 用了什麼（BMAD skill／工具）：
 - AI 哪裡錯：
 - 怎麼修：
-- 是否已記錄 `docs/ai-log.md`：是／否
+- 是否已記錄 `docs/ai-evidence/ai-log.md`：是／否
 
 ## 檢查清單
 

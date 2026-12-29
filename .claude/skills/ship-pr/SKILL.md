@@ -20,7 +20,7 @@ description: 把目前分支的工作一次收尾：產生 AI 使用紀錄、com
 4. **寫 commit 訊息**：格式 `<類型>(<模組>): <中文描述>`，類型為 feat、fix、docs、test、refactor、chore、style。一行，描述這次做了什麼，例如 `feat(issue): FEFO 領用建議與扣庫存`。
 5. **寫 PR 說明**（繁體中文，簡短）：
    - 做了什麼（2～4 點）
-   - 對應的 Story 或 FR 編號（看 `_bmad-output/planning-artifacts/epics.md`）
+   - 對應的 Story 或 FR 編號（看 `docs/_bmad-output/planning-artifacts/epics.md`）
    - 怎麼測試（實際跑過的指令或操作）
    - 改到共用檔案（`frontend/src/shared/`、`frontend/src/app/`、`backend/app/core/`、`backend/app/db/models/`）時，列出來提醒組員
 6. **執行**（在專案根目錄）：

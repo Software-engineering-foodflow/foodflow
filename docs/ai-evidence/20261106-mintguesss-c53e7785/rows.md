@@ -27,7 +27,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：延續上一任務，由 AI 依架構文件與 PRD 自行調查並產出儲存位置 API 設計
 - AI 產出摘要：產出 epic-2-context.md 與 spec-2-1-manage-storage-locations.md，定義四條 /storage-locations API、權限、停用與刪除的防呆規則
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：指定先做 Story 2.1，看過規格後核准並繼續，沒有要求修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-02.png、docs/ai-evidence/20261106-mintguesss-c53e7785/turn-03.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：C（儲存位置 API 設計）
@@ -42,7 +42,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：核准 spec 後下達「Approve and continue」，由 AI 依規格自行完成後端與前端程式
 - AI 產出摘要：新增 storage_location 後端模組與四條 API、前端 StorageLocationsPage 取代原占位頁，含搜尋/篩選、權限控制 UI
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：核准規格後才開始實作；實作過程沒有介入，之後開伺服器自己驗證，再提出版面與操作上的修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-04.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：D 物件設計
@@ -72,7 +72,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build（三審查 subagent 並行）
 - Prompt 重點：使用者已同意審查全程使用 subagent，無需逐次詢問；AI 依流程逐項驗證分類
 - AI 產出摘要：三位審查者共提出 21 項發現，修正其中 4 組（補測試缺口 3 組、分頁刪除最後一筆後停在空白頁的 bug 1 組），其餘記錄為誤判或影響小，寫入 Review Triage Log 並提交 commit cd401c2
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：同意審查照流程派三個 subagent；發現項目由 AI 分類處理，本人沒有逐條介入。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-04.png、docs/ai-evidence/20261106-mintguesss-c53e7785/turn-05.png、docs/ai-evidence/20261106-mintguesss-c53e7785/turn-06.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：F 測試報告
@@ -87,7 +87,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：下達「做 Story 2.2」，AI 自行調查現有庫存分類帳機制並設計新 API
 - AI 產出摘要：產出 spec-2-2-batch-relocation.md，定義 GET 批次清單與 POST 換位置 API，含鎖定與異動紀錄規則
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：指定做 Story 2.2，看過規格後核准並繼續，沒有要求修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-07.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：C（整批換位置 API 設計）
@@ -117,7 +117,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build
 - Prompt 重點：延續同一任務，AI 自主補齊測試覆蓋
 - AI 產出摘要：新增 test_batch_relocation_service.py 與 test_batch_relocation.py，後端 358 個、前端 115 個測試通過
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：測試內容沒有提出修改。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-08.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：F 測試報告
@@ -132,7 +132,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build（三審查 subagent 並行）
 - Prompt 重點：延續既有授權，AI 依流程派出三位審查者並逐項驗證分類
 - AI 產出摘要：三位審查者共提出 24 項發現，驗證後修正 9 項（含補測試、分頁顯示提示），其餘記錄為誤判或影響小
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：審查發現由 AI 分類處理，本人沒有逐條介入。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-08.png、docs/ai-evidence/20261106-mintguesss-c53e7785/turn-09.png、docs/ai-evidence/20261106-mintguesss-c53e7785/turn-10.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：F 測試報告
@@ -147,7 +147,7 @@
 - AI 工具／BMad 技能：Claude Code＋bmad-build（Edge Case Hunter 審查發現）
 - Prompt 重點：審查 subagent 指出潛在死結，AI 自行確認並設計修正方案
 - AI 產出摘要：撰寫整合測試重現死結、確認舊版 FOR UPDATE 鎖確實會卡住，改用 FOR NO KEY UPDATE（key_share）解除死結並保留原有競態防護，359 個後端測試全過，提交 commit 59fdad6
-- 人工判斷與修正：（待本人補充，此為 AI 自行發現並驗證修正，對話中未見使用者介入）
+- 人工判斷與修正：這個死結問題是 AI 審查時發現並修正，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-10.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：D 物件設計
@@ -162,7 +162,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：要求「開啟伺服器讓我驗證系統」
 - AI 產出摘要：確認開發資料庫 migration 已是最新、啟動 uvicorn 與 npm dev，提供驗證步驟建議（新增/停用/刪除位置、換位置、員工權限測試）
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：要求開啟伺服器自己驗證，測完後針對收合按鈕、位置代碼與名稱建立方式提出意見。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-11.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：F 測試報告
@@ -176,7 +176,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：測試後提出一系列問題：此頁是否僅供進貨使用、位置代碼如何制定、名稱與食材能否預先建立選擇、是否屬於食材模組工作
 - AI 產出摘要：說明本頁僅管理位置主檔與整批換位置、進貨在 Epic 3 由其他同學負責、位置代碼無固定格式但建議命名規則、食材預建與選擇屬於其他模組範疇
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：提問確認這頁是不是只供進貨使用、位置代碼怎麼訂、名稱與食材能不能預先建立，用來釐清跟食材模組的分工。
 - 採用程度：僅參考
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-12.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：B 需求分析
@@ -191,7 +191,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：要求「收合從按鈕改成放在最右邊的箭頭式」
 - AI 產出摘要：以 Mantine 內建 AccordionChevron 取代原按鈕文字，維持 44px 點擊範圍，前端測試與 lint 皆通過
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：試用後認為收合不該用按鈕，指定改成放在最右邊的箭頭。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-12.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：C（介面設計）
@@ -206,7 +206,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：認為畫面「過於簡潔，響應式可讀性及美觀都不佳」，要求改善
 - AI 產出摘要：拆分表單元件、改寫頁面版面，依媒體查詢切換表格與卡片佈局，並以無頭瀏覽器在三種寬度截圖驗證，前端 119 個測試通過
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：認為畫面過於簡潔，響應式版面的可讀性和美觀都不好，要求修改；改完後認可元件位置，但仍覺得不夠美觀，再要求調整一輪。
 - 採用程度：大幅修改
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-13.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：C（響應式介面設計）
@@ -251,7 +251,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：要求「展開時應該自動往下對齊展開的那項，方便讀取」
 - AI 產出摘要：以 CSS scroll-margin-top 搭配 useEffect 捲動至展開項目，手機版新增「⋯」操作選單取代整排按鈕，手機頁面長度減少約四分之一，前端 121 個測試通過
-- 人工判斷與修正：（待本人補充）
+- 人工判斷與修正：要求展開時自動往下對齊該項目；試用後發現重新整理後第一次展開不會對齊，要第二次才成功，退回重修。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-19.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：C（互動設計）
@@ -266,7 +266,7 @@
 - AI 工具／BMad 技能：Claude Code
 - Prompt 重點：同一任務中測試新增後未能偵測到預期的捲動行為，AI 自行除錯
 - AI 產出摘要：確認捲動邏輯實際有觸發，問題出在測試將 mock 掛在 Element.prototype 而非實際卡片元素上，改為直接在卡片元素 mock 後測試通過
-- 人工判斷與修正：（待本人補充，此為 AI 自主除錯過程）
+- 人工判斷與修正：測試偵測不到捲動的問題由 AI 自己排查，本人沒有介入。
 - 採用程度：直接採用
 - 截圖／檔案：docs/ai-evidence/20261106-mintguesss-c53e7785/turn-19.png、docs/ai-evidence/20261106-mintguesss-c53e7785/transcript.md
 - 對應文件章節：F 測試報告

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// 把全組的 AI 使用紀錄彙整成一份 Excel：docs/G-AI使用紀錄.xlsx
-// 來源：docs/ai-evidence/*/rows.md（自動起草、本人確認）＋ docs/ai-log.md（早期手寫紀錄）
+// 把全組的 AI 使用紀錄彙整成一份 Excel：docs/G-AI使用紀錄-軟工期末.xlsx
+// 來源：docs/ai-evidence/*/rows.md（自動起草、本人確認）＋ docs/ai-evidence/ai-log.md（早期手寫紀錄）
 // 用法（專案根目錄）：node scripts/ai-evidence/build-log.mjs
 
 import { execFileSync } from "node:child_process";
@@ -22,14 +22,14 @@ const root = (() => {
   }
 })();
 const evidenceDir = path.join(root, "docs", "ai-evidence");
-const outFile = path.join(root, "docs", "G-AI使用紀錄.xlsx");
+const outFile = path.join(root, "docs", "G-AI使用紀錄-軟工期末.xlsx");
 
 const memberAliases = JSON.parse(fs.readFileSync(path.join(HERE, "members.json"), "utf8"));
 const members = [...new Set(Object.values(memberAliases))];
 
-// 早期手寫的 docs/ai-log.md：日期｜成員｜SE activity｜工具｜輸入摘要｜AI 產出｜人工修正與原因
+// 早期手寫的 docs/ai-evidence/ai-log.md：日期｜成員｜SE activity｜工具｜輸入摘要｜AI 產出｜人工修正與原因
 function legacyRows() {
-  const file = path.join(root, "docs", "ai-log.md");
+  const file = path.join(root, "docs", "ai-evidence", "ai-log.md");
   if (!fs.existsSync(file)) return [];
   const map = { 環境建置: "管理", 需求: "需求", 架構設計: "設計", 設計: "設計", 實作: "程式", 程式: "程式", 實作審查: "審查", 審查: "審查", 測試: "測試", 除錯: "除錯", 文件: "文件", 管理: "管理", 流程確認: "管理", 帳號權限實作與驗證: "程式" };
   const names = (() => {
@@ -57,7 +57,7 @@ function legacyRows() {
       "截圖／檔案": "",
       對應文件章節: "",
       狀態: who === "待填" ? "待確認" : "已確認",
-      來源: "docs/ai-log.md",
+      來源: "docs/ai-evidence/ai-log.md",
     });
   }
   return rows;
@@ -80,16 +80,18 @@ const wb = new ExcelJS.Workbook();
 const font = { name: "Microsoft JhengHei", size: 11 };
 
 // 說明
+const REPO_URL = "https://github.com/Software-engineering-foodflow/foodflow";
 const help = wb.addWorksheet("說明");
 [
   "食序 FoodFlow AI 使用紀錄（文件 G）",
+  { text: `GitHub：${REPO_URL}`, hyperlink: REPO_URL },
   "",
   "本檔由 scripts/ai-evidence/build-log.mjs 自動彙整，不要直接改這份 Excel，改來源後重新產生。",
   "",
   "一、資料怎麼來",
   "• 每次 Claude Code 對話結束，會自動在 docs/ai-evidence/<日期-成員-編號>/ 產生 transcript.md（文字稿）、turn-NN.png（每一輪對話卡片圖）、rows.md（AI 起草的紀錄列）。",
   "• rows.md 由本人檢查：「人工判斷與修正」「採用程度」一定要自己確認，確認後把「狀態」改成「已確認」。",
-  "• 早期手寫在 docs/ai-log.md 的紀錄也會一起彙整。",
+  "• 早期手寫在 docs/ai-evidence/ai-log.md 的紀錄也會一起彙整。",
   "",
   "二、黃底列＝狀態還是「待確認」，交件前要處理完。",
   "",
@@ -97,7 +99,7 @@ const help = wb.addWorksheet("說明");
 ].forEach((t, i) => {
   const cell = help.getCell(`A${i + 1}`);
   cell.value = t;
-  cell.font = i === 0 ? { ...font, size: 14, bold: true } : font;
+  cell.font = i === 0 ? { ...font, size: 14, bold: true } : t.hyperlink ? { ...font, bold: true, color: { argb: "FF0563C1" }, underline: true } : font;
 });
 help.getColumn(1).width = 120;
 

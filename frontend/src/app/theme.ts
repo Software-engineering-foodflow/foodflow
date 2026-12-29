@@ -1,5 +1,5 @@
 /**
- * 全站主題：docs/design/DESIGN.md 的 token 只在這裡寫成 hex（另見 theme.css）。
+ * 全站主題：docs/project-docs/design/DESIGN.md 的 token 只在這裡寫成 hex（另見 theme.css）。
  * 元件取色一律用 Mantine 色票名稱（例如 `forest.8`、`expired.8`）或 `--ff-*` CSS 變數。
  */
 import {
