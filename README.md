@@ -2,12 +2,69 @@
 
 **系統 Demo 影片（YouTube）：<https://www.youtube.com/playlist?list=PLfCAtQE8cG1U>**
 
-餐飲食材庫存與效期預警系統，國立中央大學軟體工程第 17 組期末專案。功能包含批次入庫、FEFO（先到期先出）領用、效期與低庫存預警、報廢與盤點、異動紀錄與統計。
+餐飲食材庫存與效期預警系統，國立中央大學軟體工程第 17 組期末專案。
 
-- **組員：** 黃予岑、謝文佳、田珈榕、郭明儒
-- **技術：** Python 3.13＋FastAPI＋SQLAlchemy、React＋TypeScript＋Vite、PostgreSQL 17（Docker）
-- **專案文件（A～G）：** 見 [docs/](docs/README.md)
-- **需求與協作規則：** [SRS](docs/project-docs/srs.md)、[CONTRIBUTING.md](CONTRIBUTING.md)
+餐廳的食材每批進貨日和到期日都不同，只記總量容易先用到新的、放到舊的過期。FoodFlow 以「批次」管理庫存：進貨時記下每批的到期日與位置，領用時建議先拿最早到期的（FEFO），快到期或庫存不足時在首頁提醒，每一筆增減都留下紀錄。
+
+![預警首頁：過期、今日到期、即期與低庫存](docs/project-docs/images/home-alerts.png)
+
+## 系統畫面
+
+| FEFO 領用：依到期日建議先拿哪幾批 | 進貨審核：員工送審，管理者通過後入庫 |
+| --- | --- |
+| ![領用頁](docs/project-docs/images/issue-fefo.png) | ![進貨審核頁](docs/project-docs/images/receipt-approval.png) |
+
+| 異動與統計：期間進貨、領用與報廢 |
+| --- |
+| ![異動與統計頁](docs/project-docs/images/reports.png) |
+
+## 功能
+
+| 模組 | 可以做什麼 |
+| --- | --- |
+| 帳號與權限 | 登入登出、員工帳號管理，分管理者與一般員工兩種角色 |
+| 基本資料與儲存位置 | 食材、分類、供應商、儲存位置，整批移動位置 |
+| 進貨與批次 | 進貨草稿、送審與審核、確認後建立批次、進貨沖銷 |
+| 批次庫存查詢 | 全店庫存總覽、每批剩餘量與異動歷程 |
+| 食材領用 | FEFO 建議、改拿其他批次須填原因、填錯可沖銷 |
+| 效期與低庫存預警 | 過期、今日到期、即期、低庫存，從首頁直接處理 |
+| 報廢與盤點 | 報廢登記、過期批次全數報廢、盤點差異調整 |
+| 異動紀錄與統計 | 庫存異動查詢、期間進貨／領用／報廢統計 |
+
+## 系統架構
+
+- **前端：** React＋TypeScript＋Vite、Mantine、TanStack Query
+- **後端：** Python 3.13＋FastAPI，分 Router／Service／Repository 三層，SQLAlchemy＋Alembic
+- **資料庫：** PostgreSQL 17（Docker Compose）
+
+庫存的增減都經過同一個 StockLedger，搭配交易與列鎖，避免多人同時領用時扣錯數量。
+
+<details>
+<summary>展開軟體架構圖</summary>
+
+<img src="docs/project-docs/diagrams/d-software-architecture.png" alt="軟體架構圖：前端、API、Service、StockLedger、Repository 與 PostgreSQL" width="720">
+
+</details>
+
+## 專案文件
+
+| 文件 | 內容 |
+| --- | --- |
+| [A 專案管理規劃](docs/A-軟體專案管理規劃文件-軟工期末.pdf) | 專案範疇、時程與分工 |
+| [B 需求分析](docs/B-軟體需求分析文件-軟工期末.pdf) | 需求規格、使用案例、泳道圖、ER 圖、類別圖、循序圖 |
+| [C 軟體設計](docs/C-軟體設計文件-軟工期末.pdf) | 子系統切割與系統架構 |
+| [D 物件設計](docs/D-物件設計文件-軟工期末.pdf) | 各模組類別圖與循序圖 |
+| [E 測試計畫](docs/E-測試計畫-軟工期末.pdf) | 測試範圍與策略 |
+| [F 測試報告](docs/F-專案測試報告-軟工期末.pdf) | 單元、整合、端對端、壓力測試與備份還原結果 |
+| [G AI 使用紀錄](docs/G-AI使用紀錄-軟工期末.xlsx) | 每次使用 AI 的內容與人工判斷，原始對話見 [ai-evidence](docs/ai-evidence/) |
+
+開發過程採用 BMAD 流程，產出的需求、架構與故事放在 [docs/_bmad-output](docs/_bmad-output/)。[SRS](docs/project-docs/srs.md) 是需求的依據，協作規則見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 組員
+
+黃予岑（[@mintguesss](https://github.com/mintguesss)）、謝文佳（[@JOYJOY0122](https://github.com/JOYJOY0122)）、田珈榕（[@ChiaJungTien](https://github.com/ChiaJungTien)）、郭明儒（[@Westgwa](https://github.com/Westgwa)）｜指導教授：許智誠
+
+## 資料夾
 
 | 資料夾 | 內容 |
 | --- | --- |
