@@ -64,7 +64,7 @@ updated: 2026-11-09
 
 ### （六）編製依據與範例差異
 
-- 依據 [GitHub SRS v3.0](https://github.com/Software-engineering-foodflow/foodflow/blob/main/docs/srs.md)、[B 功能需求與功能清單](https://github.com/Software-engineering-foodflow/foodflow/blob/main/docs/b-functional-requirements.md)、[B 系統分析](https://github.com/Software-engineering-foodflow/foodflow/blob/main/docs/b-system-analysis.md)及[團隊分工](https://github.com/Software-engineering-foodflow/foodflow/blob/main/docs/team-tasks.md)，沿用角色、八大模組及功能編號。
+- 依據 [GitHub SRS v3.0](srs.md)、[B 功能需求與功能清單](b-functional-requirements.md)、[B 系統分析](b-system-analysis.md)及[團隊分工](team-tasks.md)，沿用角色、八大模組及功能編號。
 - 使用者提供的 `srs.md` 與專案 [SRS](srs.md)一致；本圖涵蓋其全部 FR-01～FR-18。
 - 參考 `B-軟體需求分析文件-軟工期末-G2.pdf` 的泳道圖（PDF 第 17 頁，頁面標示第 16 頁），採全系統角色責任分區與條件分支，不沿用醫療業務。
 - 謝文佳的分工列出兩張核心案例泳道圖；依本次要求，另補**全系統總覽作為本節主圖**。總覽與核心案例屬不同層次，不增加新的系統功能。
