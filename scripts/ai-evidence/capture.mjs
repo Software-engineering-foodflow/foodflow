@@ -421,7 +421,7 @@ function updateIndex(outDir, row) {
     "",
     "每次 Claude Code 對話結束時自動產生。每個資料夾有 `transcript.md`（完整文字稿）、`rows.md`（AI 起草的紀錄列，要本人確認）與 `turn-NN.png`（紀錄列引用到的對話卡片圖），G 文件直接引用。",
     "",
-    "彙整成 Excel：`node scripts/ai-evidence/build-log.mjs` → `docs/G-AI使用紀錄.xlsx`。",
+    "彙整成 Excel：`node scripts/ai-evidence/build-log.mjs` → `docs/G-AI使用紀錄-軟工期末.xlsx`。",
     "",
     "| 日期 | 成員 | 分支 | 主題（第一個指令） | 輪數 | 資料夾 |",
     "| --- | --- | --- | --- | --- | --- |",

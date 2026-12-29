@@ -13,6 +13,6 @@
 - AI 產出摘要：核對程式、migration 及既有測試，更新 Markdown、Word、圖表來源及匯出圖。驗證需求條文、PlantUML 語法、固定圖框位置與 Word 內嵌圖。
 - 人工判斷與修正：使用者指出直角線間距與標籤壓線問題，要求保留手動排版及原有處理細節，並指定補列 operator_id、按 FEFO 方式拆分 UC-06。確認修改後要求以 main 為基底建立分支並推送。
 - 採用程度：大幅修改
-- 截圖／檔案：docs/b-analysis-sections-3-5.docx、docs/d-object-design-sections-1-2.docx、docs/diagrams/b-sequence-receipt-confirmation.svg。
+- 截圖／檔案：docs/b-analysis-sections-3-5.docx、docs/d-object-design-sections-1-2.docx、docs/project-docs/diagrams/b-sequence-receipt-confirmation.svg。
 - 對應文件章節：B 需求分析與 D 物件設計，FR-06、FR-07、UC-06。
 - 狀態：已確認

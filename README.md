@@ -1,6 +1,21 @@
 # 食序 FoodFlow
 
-餐飲食材庫存與效期預警系統，第 17 組軟體工程期末專案。需求見 [docs/srs.md](docs/srs.md)，協作規則見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+**系統 Demo 影片（YouTube）：<https://www.youtube.com/playlist?list=PLfCAtQE8cG1U>**
+
+餐飲食材庫存與效期預警系統，國立中央大學軟體工程第 17 組期末專案。功能包含批次入庫、FEFO（先到期先出）領用、效期與低庫存預警、報廢與盤點、異動紀錄與統計。
+
+- **組員：** 黃予岑、謝文佳、田珈榕、郭明儒
+- **技術：** Python 3.13＋FastAPI＋SQLAlchemy、React＋TypeScript＋Vite、PostgreSQL 17（Docker）
+- **專案文件（A～G）：** 見 [docs/](docs/README.md)
+- **需求與協作規則：** [SRS](docs/project-docs/srs.md)、[CONTRIBUTING.md](CONTRIBUTING.md)
+
+| 資料夾 | 內容 |
+| --- | --- |
+| `backend/` | 後端程式與測試 |
+| `frontend/` | 前端程式與測試 |
+| `scripts/` | 備份還原、壓力測試、文件與 AI 使用紀錄工具 |
+| `docs/` | A～G 專案文件、BMAD 產出、AI 使用紀錄 |
+| `_bmad/` | BMAD 設定 |
 
 ## 開發環境需求
 
@@ -178,7 +193,7 @@ scripts/restore.sh backups/foodflow-20261109-142535.dump --yes   # 略過確認
 - **失敗時的資料狀態：** `pg_restore` 本身失敗時交易會回復，資料庫維持原狀。若是還原完成後的驗證（`verify-stock` 或筆數比對）失敗，資料庫**已經換成備份的內容**，不是還原前的狀態；要回到還原前，請用第 1 步做的備份再還原一次。
 - 資料存在具名 volume `db-data`，`docker compose restart db` 或重開機後資料仍在；`docker compose down -v` 會刪除 volume，執行前先備份。
 
-模組分層與規則見 [架構主幹](_bmad-output/planning-artifacts/architecture/architecture-foodflow-2026-11-05/ARCHITECTURE-SPINE.md)。寫新模組時可參考 `backend/app/modules/health/`（router → service → repository 的完整範例）；前端參考 `frontend/src/features/health/`。
+模組分層與規則見 [架構主幹](docs/_bmad-output/planning-artifacts/architecture/architecture-foodflow-2026-11-05/ARCHITECTURE-SPINE.md)。寫新模組時可參考 `backend/app/modules/health/`（router → service → repository 的完整範例）；前端參考 `frontend/src/features/health/`。
 
 ## 疑難排解
 
